@@ -69,11 +69,12 @@ function HeadlineCard({ title, big, sub, spark, onExpand }) {
       className="headline-card"
       onClick={onExpand}
       aria-haspopup="dialog"
-      aria-label={`${title}: ${big}. ${sub.replace(/\n/g, ', ')}. Open the full chart.`}
     >
       <span className="headline-expand" aria-hidden="true">⤢</span>
       <div className="headline-title">{title}</div>
+      <span className="visually-hidden">: </span>
       <div className="headline-big">{big}</div>
+      <span className="visually-hidden">, </span>
       {spark && <Sparkline values={spark} />}
       <div className="headline-sub">{sub}</div>
     </button>

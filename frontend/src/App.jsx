@@ -60,6 +60,14 @@ function useHeightReporter() {
 
 const Loading = () => <div className="loading" role="status">Loading district data…</div>
 
+// Fallback while a lazy page chunk loads inside <main>: tall enough to keep
+// the footer below the fold, so it doesn't render in view and then get
+// shoved down when the page arrives (was a 0.50 layout shift). A fixed
+// height, not vh — in the auto-sized iframe vh tracks content height.
+const PageLoading = () => (
+  <div className="loading loading-page" role="status">Loading district data…</div>
+)
+
 function ErrorPanel({ error }) {
   console.error(error)
   return (
@@ -179,7 +187,7 @@ export default function App() {
       </header>
       <main tabIndex={-1}>
         {entry && !isEmbed && isSchool ? (
-          <Suspense fallback={<Loading />}>
+          <Suspense fallback={<PageLoading />}>
             <SchoolPage
               districtCode={districtCode}
               schoolCode={segments[2]}
@@ -189,7 +197,7 @@ export default function App() {
             />
           </Suspense>
         ) : entry && !isEmbed ? (
-          <Suspense fallback={<Loading />}>
+          <Suspense fallback={<PageLoading />}>
             <DistrictPage
               code={districtCode}
               peers={validPeers}

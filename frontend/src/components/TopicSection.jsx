@@ -2,7 +2,7 @@
 // modal, CSV export, data table, suppression + break notes. Shared by the
 // district page (primary = district, peers selectable) and the school
 // page (primary = school, the district itself rides as the one "peer").
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { suppressedYears } from '../lib/chartData'
 import { chartCSV, downloadCSV } from '../lib/csv'
 import { loadSubgroups } from '../lib/data'
@@ -11,6 +11,31 @@ import { buildGroupSeriesList, buildSeriesList } from '../lib/series'
 import ChartLegend from './ChartLegend'
 import ChartModal from './ChartModal'
 import TrendChart from './TrendChart'
+
+// Mount children only once the slot nears the viewport. A district page
+// carries ten charts; rendering them all on load blocked the main thread
+// for ~650ms. The slot reserves the chart's height so jump links and
+// scroll position hold. (In the WordPress iframe the browser measures
+// against the top-level viewport, so this still works when embedded.)
+function LazyMount({ children }) {
+  const ref = useRef(null)
+  const [shown, setShown] = useState(() => !('IntersectionObserver' in window))
+  useEffect(() => {
+    if (shown) return
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) setShown(true)
+    }, { rootMargin: '500px 0px' })
+    io.observe(ref.current)
+    // Printing needs every chart, not just the ones scrolled past.
+    const showAll = () => setShown(true)
+    window.addEventListener('beforeprint', showAll)
+    return () => {
+      io.disconnect()
+      window.removeEventListener('beforeprint', showAll)
+    }
+  }, [shown])
+  return <div ref={ref} className="chart-slot">{shown ? children : null}</div>
+}
 
 export function latestCell(doc, topicId, metric) {
   const years = doc.topics[topicId] ?? {}
@@ -160,18 +185,20 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
       {dimension && !subDoc ? (
         <div className="loading loading-inline" role="status">Loading student groups…</div>
       ) : (
-        <TrendChart
-          topicId={topic.id}
-          kind={meta.kind}
-          seriesList={seriesList}
-          showLabels={!groupMode}
-          focusKey={focusKey}
-          ariaLabel={
-            groupMode
-              ? `${topic.label} — ${meta.label} by ${dimLabel} for ${doc.district.dpi_name}`
-              : `${topic.label} — ${meta.label} trend for ${doc.district.dpi_name}`
-          }
-        />
+        <LazyMount>
+          <TrendChart
+            topicId={topic.id}
+            kind={meta.kind}
+            seriesList={seriesList}
+            showLabels={!groupMode}
+            focusKey={focusKey}
+            ariaLabel={
+              groupMode
+                ? `${topic.label} — ${meta.label} by ${dimLabel} for ${doc.district.dpi_name}`
+                : `${topic.label} — ${meta.label} trend for ${doc.district.dpi_name}`
+            }
+          />
+        </LazyMount>
       )}
 
       {groupMode && (
