@@ -176,7 +176,7 @@ export function fmtValue(value, kind) {
   }
   if (kind === 'percent-change') {
     const s = value.toLocaleString('en-US', { maximumFractionDigits: 1 })
-    return `${value > 0 ? '+' : ''}${s}%`
+    return `${value > 0 ? '+' : ''}${s}%`.replace('-', '−')
   }
   if (kind === 'score') return value.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 })
   // True minus sign, matching the dollars branch (net transfers go negative).

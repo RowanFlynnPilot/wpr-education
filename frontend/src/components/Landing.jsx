@@ -22,11 +22,20 @@ function fmtLatest(latest, kind) {
 // {year,value,suppressed} latests across districts -> min-max at the newest
 // common year, suppressed/absent excluded.
 function regionRange(districts, metric) {
-  const latests = districts.map((d) => d.summary.latest[metric]).filter((l) => l && !l.suppressed)
-  if (!latests.length) return null
-  const year = latests.map((l) => l.year).sort().at(-1)
-  const values = latests.filter((l) => l.year === year).map((l) => l.value)
-  return { year, min: Math.min(...values), max: Math.max(...values) }
+  const rows = districts
+    .map((d) => ({ d, l: d.summary.latest[metric] }))
+    .filter(({ l }) => l && !l.suppressed)
+  if (!rows.length) return null
+  const year = rows.map(({ l }) => l.year).sort().at(-1)
+  const current = rows.filter(({ l }) => l.year === year).sort((a, b) => a.l.value - b.l.value)
+  const values = current.map(({ l }) => l.value)
+  const mid = Math.floor(values.length / 2)
+  // The median says where a typical district sits; the ends of the range
+  // are often very small districts.
+  const median = values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2
+  const who = ({ d, l }) => ({ label: d.label, code: d.dpi_code, value: l.value })
+  return { year, min: values[0], max: values.at(-1), median,
+    lowest: who(current[0]), highest: who(current.at(-1)), n: values.length }
 }
 
 function stateTrend(state, topicId, metric) {
@@ -155,6 +164,13 @@ export default function Landing({ index, state, county }) {
   const combined = enrollLatests.filter((l) => l.year === enrollYear)
     .reduce((sum, l) => sum + l.value, 0)
 
+  // Regional enrollment change, first reported year to newest.
+  const regionCells = regionEnrollmentCells(districts)
+  const regionYears = Object.keys(regionCells).sort()
+  const enrollChange = regionYears.length > 1
+    ? `${fmtValue(Math.round((regionCells[regionYears.at(-1)].value / regionCells[regionYears[0]].value - 1) * 1000) / 10, 'percent-change')} since ${fmtYear(regionYears[0])}`
+    : ''
+
   const act = regionRange(districts, 'composite_avg')
   const grad = regionRange(districts, 'grad_rate_4yr')
   const abs = regionRange(districts, 'chronic_absenteeism_rate')
@@ -174,7 +190,8 @@ export default function Landing({ index, state, county }) {
         <HeadlineCard
           title={`Students enrolled (${fmtYear(enrollYear)})`}
           big={combined.toLocaleString('en-US')}
-          sub={`across ${districts.length} districts in 9 counties`}
+          sub={`across ${districts.length} districts in 9 counties
+${enrollChange}`}
           spark={cellValues(regionEnrollmentCells(districts))}
           onExpand={() => setExpanded({
             title: 'Students enrolled — regional total',
@@ -192,7 +209,7 @@ export default function Landing({ index, state, county }) {
           <HeadlineCard
             title={`ACT composite (${fmtYear(act.year)})`}
             big={`${fmtValue(act.min, 'score')}–${fmtValue(act.max, 'score')}`}
-            sub={`regional range
+            sub={`range · median ${fmtValue(Math.round(act.median * 10) / 10, 'score')}
 Wisconsin ${fmtLatest(stateLatest(state, 'act', 'composite_avg'), 'score')}`}
             spark={stateTrend(state, 'act', 'composite_avg')}
             onExpand={() => setExpanded({
@@ -200,6 +217,7 @@ Wisconsin ${fmtLatest(stateLatest(state, 'act', 'composite_avg'), 'score')}`}
               subtitle: 'Statewide average, grade-11 census ACT',
               topicId: 'act',
               kind: 'score',
+              extremes: { range: act, kind: 'score' },
               seriesList: [wiSeries('act', 'composite_avg')],
             })}
           />
@@ -208,7 +226,7 @@ Wisconsin ${fmtLatest(stateLatest(state, 'act', 'composite_avg'), 'score')}`}
           <HeadlineCard
             title={`4-year graduation (${fmtYear(grad.year)})`}
             big={`${fmtValue(grad.min, 'percent')}–${fmtValue(grad.max, 'percent')}`}
-            sub={`regional range
+            sub={`range · median ${fmtValue(Math.round(grad.median * 10) / 10, 'percent')}
 Wisconsin ${fmtLatest(stateLatest(state, 'graduation', 'grad_rate_4yr'), 'percent')}`}
             spark={stateTrend(state, 'graduation', 'grad_rate_4yr')}
             onExpand={() => setExpanded({
@@ -216,6 +234,7 @@ Wisconsin ${fmtLatest(stateLatest(state, 'graduation', 'grad_rate_4yr'), 'percen
               subtitle: 'Regular diploma, 4-year adjusted cohort rate',
               topicId: 'graduation',
               kind: 'percent',
+              extremes: { range: grad, kind: 'percent' },
               seriesList: [
                 { key: 'nation', label: 'United States', color: '#55524A', dash: '2 4', width: 1.5, cells: nationCells },
                 wiSeries('graduation', 'grad_rate_4yr'),
@@ -227,7 +246,7 @@ Wisconsin ${fmtLatest(stateLatest(state, 'graduation', 'grad_rate_4yr'), 'percen
           <HeadlineCard
             title={`Chronically absent (${fmtYear(abs.year)})`}
             big={`${fmtValue(abs.min, 'percent')}–${fmtValue(abs.max, 'percent')}`}
-            sub={`regional range
+            sub={`range · median ${fmtValue(Math.round(abs.median * 10) / 10, 'percent')}
 Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rate'), 'percent')}`}
             spark={stateTrend(state, 'absenteeism', 'chronic_absenteeism_rate')}
             onExpand={() => setExpanded({
@@ -235,6 +254,7 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
               subtitle: 'Students absent more than 10% of enrolled days',
               topicId: 'absenteeism',
               kind: 'percent',
+              extremes: { range: abs, kind: 'percent' },
               seriesList: [wiSeries('absenteeism', 'chronic_absenteeism_rate')],
             })}
           />
