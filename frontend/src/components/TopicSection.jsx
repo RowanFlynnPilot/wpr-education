@@ -219,7 +219,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
           </button>
           <button
             className="csv-button"
-            aria-label="Back to the at-a-glance summary"
+            aria-label="Top — back to the at-a-glance summary"
             onClick={() => document.querySelector('.snapshot-grid')?.scrollIntoView({
               behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
               block: 'center',
