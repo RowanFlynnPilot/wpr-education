@@ -252,6 +252,10 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   rather than changing the chart palette.
 - Core view: district page with per-topic trend charts — selected district vs.
   statewide vs. selectable county peers.
+- Peer picker: same-county pills, a "Similar size in the region" row (the
+  four out-of-county districts closest in enrollment, from index.json),
+  then the full region behind a disclosure. Capped at 7 comparisons (one
+  per palette color); colliding colors shift to the next free one.
 - School pages (`#/{dpi_code}/school/{school_code}`): same topic sections
   with the school primary and the district as the one comparison line;
   reached from a "Drill into a school" nav on the district page (closed

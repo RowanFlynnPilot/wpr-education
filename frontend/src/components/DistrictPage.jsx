@@ -12,6 +12,8 @@ const peerPillStyle = (color) => {
   return { background: fill, borderColor: fill }
 }
 
+const MAX_PEERS = COLORS.peers.length
+
 // School-type display order for the schools nav.
 const TYPE_ORDER = ['Elementary School', 'Middle School', 'Junior High School',
                     'High School', 'Combined Elementary/Secondary School']
@@ -48,9 +50,55 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
   const togglePeer = (peerCode) =>
     setPeers(peers.includes(peerCode) ? peers.filter((x) => x !== peerCode) : [...peers, peerCode])
 
-  // Stable color per peer district regardless of toggle order.
-  const peerColorOf = (peerCode) =>
-    COLORS.peers[others.findIndex((d) => d.dpi_code === peerCode) % COLORS.peers.length]
+  // Each district has a preferred color (stable regardless of toggle
+  // order), but 46 districts share 7 colors: when two selected peers
+  // would collide, the later-selected one takes the next free color.
+  const peerColors = {}
+  for (const p of peers) {
+    const taken = new Set(Object.values(peerColors))
+    let i = others.findIndex((d) => d.dpi_code === p) % COLORS.peers.length
+    for (let n = 0; n < COLORS.peers.length && taken.has(COLORS.peers[i]); n++) {
+      i = (i + 1) % COLORS.peers.length
+    }
+    peerColors[p] = COLORS.peers[i]
+  }
+  const peerColorOf = (peerCode) => peerColors[peerCode]
+  // One line per palette color: past that the chart is unreadable anyway.
+  const atCap = peers.length >= MAX_PEERS
+
+  // Districts closest in enrollment from the rest of the region — the
+  // comparison most readers want and the hardest to find by name.
+  const sizeOf = (d) => d.summary.latest.total_enrollment?.value
+  const similar = enrollment?.value
+    ? others
+      .filter((d) => d.county !== entry.county && sizeOf(d))
+      .sort((a, b) => Math.abs(sizeOf(a) - enrollment.value) - Math.abs(sizeOf(b) - enrollment.value))
+      .slice(0, 4)
+    : []
+  const regionSelected = peers.filter(
+    (p) => index.districts.find((d) => d.dpi_code === p).county !== entry.county).length
+
+  // Open the full region list when a selected peer is only findable
+  // there — not for picks made from the similar-size row above it.
+  const regionOpen = peers.some((p) =>
+    index.districts.find((d) => d.dpi_code === p).county !== entry.county
+    && !similar.some((d) => d.dpi_code === p))
+
+  const peerPill = (d, label = d.label) => {
+    const on = peers.includes(d.dpi_code)
+    return (
+      <button
+        key={d.dpi_code}
+        className={`pill peer-pill${on ? ' active' : ''}`}
+        aria-pressed={on}
+        disabled={!on && atCap}
+        style={on ? peerPillStyle(peerColorOf(d.dpi_code)) : undefined}
+        onClick={() => togglePeer(d.dpi_code)}
+      >
+        {label}
+      </button>
+    )
+  }
 
   const peerDocs = peers.map((p) => ({
     doc: docs[p],
@@ -79,39 +127,34 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
       <SnapshotGrid topics={visibleTopics} doc={doc} compareDoc={state} compareLabel="Wis." />
       <div className="peer-select">
         <span className="peer-select-label">Compare with {entry.county} County:</span>
-        {others.filter((d) => d.county === entry.county).map((d) => (
-          <button
-            key={d.dpi_code}
-            className={`pill peer-pill${peers.includes(d.dpi_code) ? ' active' : ''}`}
-            aria-pressed={peers.includes(d.dpi_code)}
-            style={peers.includes(d.dpi_code) ? peerPillStyle(peerColorOf(d.dpi_code)) : undefined}
-            onClick={() => togglePeer(d.dpi_code)}
-          >
-            {d.label}
+        {others.filter((d) => d.county === entry.county).map((d) => peerPill(d))}
+        {peers.length > 0 && (
+          <button className="peer-clear" onClick={() => setPeers([])}>
+            Clear {peers.length === 1 ? 'comparison' : `all ${peers.length}`}
           </button>
-        ))}
+        )}
       </div>
-      <details
-        className="peer-more"
-        open={peers.some((p) => index.districts.find((d) => d.dpi_code === p)?.county !== entry.county)}
-      >
-        <summary>Compare across the region</summary>
+      {similar.length > 0 && (
+        <div className="peer-select">
+          <span className="peer-select-label">Similar size in the region:</span>
+          {similar.map((d) => peerPill(d, `${d.label} (${d.county})`))}
+        </div>
+      )}
+      {atCap && (
+        <p className="peer-cap" role="status">
+          {MAX_PEERS} comparisons is the limit — remove one to add another.
+        </p>
+      )}
+      <details className="peer-more" open={regionOpen}>
+        <summary>
+          Compare across the region{regionSelected > 0 && ` (${regionSelected} selected)`}
+        </summary>
         {[...new Set(others.filter((d) => d.county !== entry.county).map((d) => d.county))]
           .sort()
           .map((county) => (
             <div key={county} className="peer-select peer-select-county">
               <span className="peer-select-label">{county}:</span>
-              {others.filter((d) => d.county === county).map((d) => (
-                <button
-                  key={d.dpi_code}
-                  className={`pill peer-pill${peers.includes(d.dpi_code) ? ' active' : ''}`}
-                  aria-pressed={peers.includes(d.dpi_code)}
-                  style={peers.includes(d.dpi_code) ? peerPillStyle(peerColorOf(d.dpi_code)) : undefined}
-                  onClick={() => togglePeer(d.dpi_code)}
-                >
-                  {d.label}
-                </button>
-              ))}
+              {others.filter((d) => d.county === county).map((d) => peerPill(d))}
             </div>
           ))}
       </details>
