@@ -243,6 +243,9 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   First For News"), thick-over-thin double rule under it, and a footer
   with provenance, a DPI non-affiliation line, and
   `Wausau Pilot & Review · 715-301-5539`.
+- Header: the tool title links home (`#/`); a dateline under the double
+  rule shows "Data refreshed {date}" on every page, with "Wausau,
+  Wisconsin" at right (dropped under 420px to stay on one line).
 - District pages open with an "At a glance" snapshot grid (each visible
   topic's default metric, latest year, with Wisconsin's figure where the
   state doc has one) that doubles as the jump nav. Deliberately neutral —

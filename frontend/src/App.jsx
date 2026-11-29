@@ -182,9 +182,18 @@ export default function App() {
             <img className="masthead-wordmark" src={wprWordmark} alt="Wausau Pilot & Review" />
           </a>
           <p className="masthead-tagline">Where Locals Look First For News</p>
-          <h1>Central Wisconsin School Data</h1>
+          {/* The title is the way home from any district or school page. */}
+          <h1><a href="#/">Central Wisconsin School Data</a></h1>
         </div>
       </header>
+      {/* Dateline: how fresh the data is, on every page, not just the footer. */}
+      <p className="dateline">
+        <span>
+          Data refreshed{' '}
+          {new Date(index.generated).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+        </span>
+        <span>Wausau, Wisconsin</span>
+      </p>
       <main tabIndex={-1}>
         {entry && !isEmbed && isSchool ? (
           <Suspense fallback={<PageLoading />}>
