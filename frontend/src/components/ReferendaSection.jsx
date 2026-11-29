@@ -84,7 +84,11 @@ export default function ReferendaSection({ code, districtLabel }) {
           <tbody>
             {events.map((e, i) => (
               <tr key={`${e.vote_date}-${i}`} title={e.brief || undefined}>
-                <td className="mono">{fmtDate(e.vote_date)}</td>
+                <td className="mono">
+                  {fmtDate(e.vote_date)}
+                  {/* Phones hide the Type column; the type rides under the date. */}
+                  <span className="ref-type-inline">{TYPE_LABELS[e.type_code] ?? e.type}</span>
+                </td>
                 <td>{TYPE_LABELS[e.type_code] ?? e.type}</td>
                 <td className="mono">{e.amount != null ? fmtValue(e.amount, 'dollars') : '—'}</td>
                 <td><Result e={e} /></td>

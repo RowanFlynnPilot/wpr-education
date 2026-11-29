@@ -449,6 +449,40 @@ a {
 .referenda-table td:first-child {
   white-space: nowrap;
 }
+.ref-type-inline {
+  display: none;
+}
+/* Phones: four columns pushed Result off-screen. Fold Type under the date
+   so date, amount and result all fit without sideways scrolling. */
+@media (max-width: 560px) {
+  .referenda-table {
+    font-size: 12px;
+  }
+  .referenda-table th,
+  .referenda-table td {
+    padding: 6px 6px;
+  }
+  .referenda-table th:nth-child(2),
+  .referenda-table td:nth-child(2) {
+    display: none;
+  }
+  .ref-type-inline {
+    display: block;
+    font-family: var(--body);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: normal;
+  }
+}
+/* Touch targets: disclosure toggles and chart buttons were 26-30px tall. */
+@media (pointer: coarse), (max-width: 560px) {
+  .app details > summary {
+    padding-block: 9px;
+  }
+  .app .csv-button {
+    min-height: 38px;
+  }
+}
 .ref-passed {
   color: var(--teal-dark);
   font-weight: 600;
