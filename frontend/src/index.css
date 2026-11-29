@@ -1098,7 +1098,8 @@ a {
   text-decoration: underline;
 }
 .data-table-scroll {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: 420px;
   margin-top: 6px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -1129,8 +1130,23 @@ a {
 .data-table tbody tr:last-child th,
 .data-table tbody tr:last-child td {
   border-bottom: 0;
+}
+/* Newest year leads the table. */
+.data-table tbody tr:first-child th,
+.data-table tbody tr:first-child td {
   font-weight: 600;
   color: var(--ink);
+}
+.data-table th:first-child {
+  text-align: left;
+}
+.data-table tbody th .break-badge {
+  margin-right: 6px;
+}
+/* Hard comparability break: everything below this row is the old measure. */
+.data-table tr.row-break th,
+.data-table tr.row-break td {
+  border-bottom: 2px dashed var(--rust);
 }
 .cell-suppressed {
   font-family: var(--body);

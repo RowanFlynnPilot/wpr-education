@@ -183,6 +183,19 @@ export function fmtValue(value, kind) {
   return value.toLocaleString('en-US', { maximumFractionDigits: 0 }).replace('-', '−')
 }
 
+// Table cells: like fmtValue, but with fixed decimals so a column of
+// numbers lines up ("91.0%" under "92.4%", not "91%").
+export function fmtTableValue(value, kind) {
+  if (value == null) return '—'
+  if (kind === 'percent' || kind === 'percent-change') {
+    const s = Math.abs(value).toFixed(1)
+    const sign = value < 0 ? '−' : kind === 'percent-change' && value > 0 ? '+' : ''
+    return `${sign}${s}%`
+  }
+  if (kind === 'score') return value.toFixed(2)
+  return fmtValue(value, kind)
+}
+
 export function breaksFor(topicId) {
   // Chronological, so the numbered chart markers read 1, 2, 3 left to
   // right regardless of the order entries were added to breaks.json.

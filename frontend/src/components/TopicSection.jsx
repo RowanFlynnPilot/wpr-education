@@ -7,7 +7,7 @@ import { suppressedYears } from '../lib/chartData'
 import { chartCSV, downloadCSV } from '../lib/csv'
 import { loadSubgroups } from '../lib/data'
 import { scrollToEl } from '../lib/scroll'
-import { DIMENSIONS, breaksFor, fmtValue, fmtYear, sourceFor } from '../lib/meta'
+import { DIMENSIONS, breaksFor, fmtTableValue, fmtValue, fmtYear, sourceFor } from '../lib/meta'
 import { buildGroupSeriesList, buildSeriesList } from '../lib/series'
 import ChartLegend from './ChartLegend'
 import ChartModal from './ChartModal'
@@ -125,7 +125,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
   const exportCSV = () => {
     const slug = doc.district.dpi_name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
     const suffix = groupMode ? `${dimension}-${metric}` : metric
-    downloadCSV(`wpr-${slug}-${topic.id}-${suffix}.csv`, chartCSV(legendList))
+    downloadCSV(`wpr-${slug}-${topic.id}-${suffix}.csv`, chartCSV(legendList, groupMode ? [] : topicBreaks))
   }
 
   return (
@@ -271,14 +271,27 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
               </tr>
             </thead>
             <tbody>
-              {[...new Set(seriesList.flatMap((s) => Object.keys(s.cells)))].sort().map((year) => (
-                <tr key={year}>
-                  <th scope="row">{fmtYear(year)}</th>
+              {/* Newest year first. A year carrying a methodology marker shows
+                  its chart number; a hard break also rules the table off,
+                  since a table has no dashed line to stop a comparison. */}
+              {[...new Set(seriesList.flatMap((s) => Object.keys(s.cells)))].sort().reverse().map((year) => (
+                <tr
+                  key={year}
+                  className={topicBreaks.some((b) => b.school_year === year && b.type === 'comparability_break') ? 'row-break' : undefined}
+                >
+                  <th scope="row">
+                    {topicBreaks.map((b, i) => b.school_year === year && (
+                      <span key={b.id} className="break-badge" title={b.label}>
+                        {i + 1}<span className="visually-hidden"> {b.label}.</span>
+                      </span>
+                    ))}
+                    {fmtYear(year)}
+                  </th>
                   {legendList.map((s) => {
                     const cell = s.cells[year]
                     return (
                       <td key={s.key} className={cell?.suppressed ? 'cell-suppressed' : ''}>
-                        {!cell ? '—' : cell.suppressed ? 'Suppressed' : fmtValue(cell.value, meta.kind)}
+                        {!cell ? '—' : cell.suppressed ? 'Suppressed' : fmtTableValue(cell.value, meta.kind)}
                       </td>
                     )
                   })}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_SOURCE, TOPICS, breaksFor, dollarShort, fmtValue, sourceFor } from '../meta'
+import { DEFAULT_SOURCE, TOPICS, breaksFor, dollarShort, fmtTableValue, fmtValue, sourceFor } from '../meta'
 import { buildSeriesList } from '../series'
 
 const cell = (v) => ({ value: v, suppressed: false })
@@ -95,5 +95,14 @@ describe('percentAxis', () => {
     const { domain, ticks } = percentAxis([34.1, 52.4])
     expect(domain).toEqual([30, 55])
     expect(ticks).toEqual([30, 35, 40, 45, 50, 55])
+  })
+})
+
+describe('fmtTableValue', () => {
+  it('fixes decimals so table columns align', () => {
+    expect(fmtTableValue(91, 'percent')).toBe('91.0%')
+    expect(fmtTableValue(19, 'score')).toBe('19.00')
+    expect(fmtTableValue(-13.4, 'percent-change')).toBe('−13.4%')
+    expect(fmtTableValue(7590, 'count')).toBe('7,590')
   })
 })
