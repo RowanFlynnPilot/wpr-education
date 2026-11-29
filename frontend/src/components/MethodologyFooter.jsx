@@ -28,7 +28,7 @@ export default function MethodologyFooter({ generated }) {
         change over time. Numbered markers on the charts flag those moments:
       </p>
       <ul>
-        {BREAKS.map((b, i) => (
+        {[...BREAKS].sort((a, b) => a.school_year.localeCompare(b.school_year)).map((b, i) => (
           <li key={b.id}>
             <span className="break-badge">{i + 1}</span>{' '}
             <strong>{b.school_year} — {b.label}.</strong>{' '}
