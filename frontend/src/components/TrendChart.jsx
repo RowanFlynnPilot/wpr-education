@@ -42,39 +42,51 @@ function BreakBadge({ viewBox, n, kind, stack }) {
   )
 }
 
-function ChartTooltip({ active, label, payload, seriesMeta, kind }) {
-  if (!active || !payload?.length) return null
-  const row = payload[0]?.payload ?? {}
-  const seen = new Set()
+// Hover/tap readout for one school year. Rows read in legend order — the
+// district (or school) being viewed first, then peers, Wisconsin, U.S. —
+// the reverse of drawing order. Any methodology marker on that year is
+// spelled out, so the numbered badge explains itself without scrolling;
+// that also gives a year with no data at all (Forward's canceled 2019-20)
+// something to say.
+function ChartTooltip({ active, label, payload, seriesMeta, kind, breaks = [] }) {
+  if (!active) return null
+  const row = payload?.[0]?.payload ?? {}
   const items = []
-  for (const s of seriesMeta) {
-    if (seen.has(s.key)) continue
-    const entry = payload.find((p) => p.dataKey.startsWith(`${s.key}__s`))
-    if (entry != null && entry.value != null) {
+  for (const s of [...seriesMeta].reverse()) {
+    const entry = payload?.find((p) => p.dataKey.startsWith(`${s.key}__s`) && p.value != null)
+    if (entry) {
       items.push({ ...s, text: fmtValue(entry.value, kind) })
-      seen.add(s.key)
     } else if (row[`${s.key}__sup`]) {
       items.push({ ...s, text: 'Suppressed for student privacy', muted: true })
-      seen.add(s.key)
     }
   }
-  if (!items.length) return null
+  const notes = breaks
+    .map((b, i) => ({ ...b, n: i + 1 }))
+    .filter((b) => b.school_year === label)
+  if (!items.length && !notes.length) return null
   return (
     <div className="chart-tooltip">
       <div className="chart-tooltip-year">{label}</div>
-      {items.map((it) => (
-        <div key={it.key} className="chart-tooltip-row">
+      {items.map((it, i) => (
+        <div key={it.key} className={`chart-tooltip-row${i === 0 ? ' primary' : ''}`}>
           <span className="swatch" style={{ background: it.color }} />
           <span className="chart-tooltip-name">{it.label}</span>
           <span className={`chart-tooltip-value${it.muted ? ' muted' : ''}`}>{it.text}</span>
+        </div>
+      ))}
+      {notes.map((b) => (
+        <div key={b.id} className="chart-tooltip-note">
+          <span className="break-badge">{b.n}</span>
+          <span>
+            {b.label}
+            {b.type === 'comparability_break' && ' — not comparable across this line'}
+          </span>
         </div>
       ))}
     </div>
   )
 }
 
-// Compact numeric label for on-chart value annotations: unit lives on the
-// axis, so points carry just the number.
 // A percent axis that can never read past 0-100% (auto-scaling drew "102%"
 // above a 97% graduation rate). Picks the smallest round step that gives
 // at most ~5 intervals and snaps both ends to it, clamped to [0, 100].
@@ -91,6 +103,8 @@ export function percentAxis(values) {
   return { domain: [min, max], ticks }
 }
 
+// Compact numeric label for on-chart value annotations: unit lives on the
+// axis, so points carry just the number.
 function shortNum(v, kind) {
   if (v == null) return ''
   if (kind === 'count') return v.toLocaleString('en-US').replace('-', '−')
@@ -284,7 +298,11 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
             <ReferenceLine y={0} stroke="#8A8578" strokeWidth={1} />
           )}
           <Tooltip
-            content={<ChartTooltip seriesMeta={seriesList} kind={kind} />}
+            content={<ChartTooltip seriesMeta={seriesList} kind={kind} breaks={topicBreaks} />}
+            // recharts hides the wrapper for a year with no data points; our
+            // content still has something to say there (a canceled test year)
+            // and renders nothing when inactive, so keep the wrapper visible.
+            wrapperStyle={{ visibility: 'visible' }}
             cursor={{ stroke: '#8A8578', strokeWidth: 1 }}
           />
           {topicBreaks.map((b, i) => (

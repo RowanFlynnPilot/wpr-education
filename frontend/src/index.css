@@ -1007,6 +1007,24 @@ a {
   font-family: var(--mono);
   font-weight: 600;
 }
+.chart-tooltip-row.primary .chart-tooltip-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+.chart-tooltip-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.chart-tooltip-note .break-badge {
+  flex: none;
+}
 .chart-tooltip-value.muted {
   font-family: var(--body);
   font-style: italic;
