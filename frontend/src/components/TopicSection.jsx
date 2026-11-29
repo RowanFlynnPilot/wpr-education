@@ -12,26 +12,31 @@ import ChartLegend from './ChartLegend'
 import ChartModal from './ChartModal'
 import TrendChart from './TrendChart'
 
-// Mount children only once the slot nears the viewport. A district page
-// carries ten charts; rendering them all on load blocked the main thread
-// for ~650ms. The slot reserves the chart's height so jump links and
-// scroll position hold. (In the WordPress iframe the browser measures
-// against the top-level viewport, so this still works when embedded.)
+// Mount children once the slot nears the viewport — or, failing that, a
+// few seconds after load. A district page carries ten charts; rendering
+// them all at once blocked the main thread for ~650ms. Off-screen charts
+// therefore trickle in one at a time in the background (staggered via a
+// shared counter), so that printing, find-in-page and jump links all see
+// real charts shortly after load without anyone having to scroll. The
+// slot reserves the chart's height so scroll position holds. (In the
+// WordPress iframe the browser measures against the top-level viewport,
+// so the viewport trigger still works when embedded.)
+let lazyQueue = 0
 function LazyMount({ children }) {
   const ref = useRef(null)
   const [shown, setShown] = useState(() => !('IntersectionObserver' in window))
   useEffect(() => {
     if (shown) return
+    const show = () => setShown(true)
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) setShown(true)
+      if (entries.some((e) => e.isIntersecting)) show()
     }, { rootMargin: '500px 0px' })
     io.observe(ref.current)
-    // Printing needs every chart, not just the ones scrolled past.
-    const showAll = () => setShown(true)
-    window.addEventListener('beforeprint', showAll)
+    const timer = setTimeout(show, 2500 + 350 * lazyQueue++)
     return () => {
       io.disconnect()
-      window.removeEventListener('beforeprint', showAll)
+      clearTimeout(timer)
+      lazyQueue = Math.max(0, lazyQueue - 1)
     }
   }, [shown])
   return <div ref={ref} className="chart-slot">{shown ? children : null}</div>
@@ -128,6 +133,8 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         <div>
           <h3>{topic.label}</h3>
           <p className="topic-sublabel">{topic.sublabel}</p>
+          {/* The metric pills are hidden in print; say which one is charted. */}
+          <p className="print-only topic-sublabel">Showing: {meta.label}</p>
         </div>
         <div className="topic-stats">
           <StatBlock title={doc.district.dpi_name} stat={districtStat} kind={defaultMeta.kind} />
