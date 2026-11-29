@@ -400,6 +400,10 @@ a {
   line-height: 1.35;
   color: var(--muted);
 }
+.snapshot-change {
+  color: var(--ink);
+  white-space: nowrap;
+}
 @media (prefers-reduced-motion: reduce) {
   .snapshot-tile {
     transition: none;

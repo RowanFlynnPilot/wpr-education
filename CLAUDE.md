@@ -246,7 +246,10 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
 - District pages open with an "At a glance" snapshot grid (each visible
   topic's default metric, latest year, with Wisconsin's figure where the
   state doc has one) that doubles as the jump nav. Deliberately neutral —
-  no good/bad coloring, since higher is worse for some metrics.
+  no good/bad coloring, since higher is worse for some metrics. Each
+  tile also states the one-year change (`lib/snapshot.js`), omitted when
+  either year is suppressed, the prior year is missing, or a hard
+  comparability break lands on the newest year.
 - Contrast: white text sits on `--teal-dark`, never `--teal` (4.3:1 at
   pill size); active peer pills darken the peer color with `color-mix`
   rather than changing the chart palette.

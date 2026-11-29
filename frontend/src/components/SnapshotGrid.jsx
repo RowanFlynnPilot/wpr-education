@@ -4,8 +4,9 @@
 // compare to their district. Deliberately neutral — no good/bad coloring,
 // since "higher" is worse for some metrics. Raw counts never get a
 // comparison (a school's enrollment next to its district's says nothing).
-import { fmtValue, fmtYear } from '../lib/meta'
+import { breaksFor, fmtValue, fmtYear } from '../lib/meta'
 import { scrollToEl } from '../lib/scroll'
+import { yearChange } from '../lib/snapshot'
 import { latestCell } from './TopicSection'
 
 const jumpTo = (id) => scrollToEl(document.getElementById(id))
@@ -35,6 +36,9 @@ export default function SnapshotGrid({ topics, doc, compareDoc, compareLabel, st
         const other = latestCell(compareDoc, t.id, t.defaultMetric)
         const showOther = other && mine && other.year === mine.year
           && !other.cell.suppressed && meta.kind !== 'count'
+        // One-year change, only where the two years are honestly comparable
+        // (see lib/snapshot.js); a topic no longer reported gets none.
+        const change = stale ? null : yearChange(doc, t.id, t.defaultMetric, meta.kind, breaksFor(t.id))
         // Hidden separators give the stacked spans sentence breaks for
         // screen readers while the accessible name stays the visible text
         // (an aria-label that rewords it breaks voice control).
@@ -53,6 +57,13 @@ export default function SnapshotGrid({ topics, doc, compareDoc, compareLabel, st
               {mine ? `${stale ? 'last reported ' : ''}${fmtYear(mine.year)}` : ''}
               {showOther && (stackCompare ? <br /> : ' · ')}
               {showOther && `${compareLabel} ${fmtValue(other.cell.value, meta.kind)}`}
+              {change && (
+                <>
+                  <span className="visually-hidden">, </span>
+                  <br />
+                  <span className="snapshot-change">{change.text} from {fmtYear(change.from)}</span>
+                </>
+              )}
             </span>
           </button>
         )
