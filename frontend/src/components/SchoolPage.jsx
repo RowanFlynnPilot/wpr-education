@@ -43,7 +43,7 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
       </div>
     )
   }
-  if (!schoolsDoc) return <div className="loading" role="status">Loading school data…</div>
+  if (!schoolsDoc) return <div className="loading loading-page" role="status">Loading school data…</div>
   if (!school) {
     return (
       <div className="error-panel" role="alert">
