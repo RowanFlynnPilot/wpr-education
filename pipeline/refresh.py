@@ -286,6 +286,16 @@ def main() -> None:
                         help="DEV ONLY: rebuild from pipeline/raw/ without downloading")
     args = parser.parse_args()
 
+    # `generated` is when the data was DOWNLOADED from DPI — it drives the
+    # public "Last refreshed" date. A --reuse-raw rebuild must not move it:
+    # re-normalizing August's files in November does not make them fresh.
+    # Checked before anything loads, so a missing record fails immediately.
+    stamp_path = RAW / "downloaded_at.txt"
+    if args.reuse_raw and not stamp_path.exists():
+        raise ValueError(
+            f"--reuse-raw: {stamp_path} is missing, so the download date of "
+            "the cached files is unknown. Run a real refresh.")
+
     validate.check_sources_populated(sources.TOPICS, sources.FILES)
     validate.check_sources_populated(list(sources.XLSX_FILES), sources.XLSX_FILES)
     districts = load_districts()
@@ -297,6 +307,7 @@ def main() -> None:
         paths = load_from_raw()
         xlsx_paths = load_xlsx_from_raw()
         finance_paths, compcost_end, referenda_path = load_finance_from_raw()
+        generated = stamp_path.read_text(encoding="utf-8").strip()
     else:
         print("Downloading", sum(len(y) for y in sources.FILES.values()), "files...")
         paths = download_all()  # wipes RAW first — xlsx downloads must follow
@@ -304,6 +315,8 @@ def main() -> None:
         xlsx_paths = download_xlsx()
         print("Downloading finance workbooks + referenda...")
         finance_paths, compcost_end, referenda_path = download_finance()
+        generated = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        stamp_path.write_text(generated, encoding="utf-8")
     frames = FrameStore(paths)
 
     # Config cross-check against the most recent enrollment file: every
@@ -318,7 +331,6 @@ def main() -> None:
     # Subgroups for every config district (included or not, so flipping a
     # candidate stays a pure config edit) plus statewide. All 507 districts
     # would grow the repo ~10x for pages nobody can route to.
-    generated = datetime.datetime.now(datetime.timezone.utc).isoformat()
     subgroup_codes = {d["dpi_code"] for d in districts} | {STATEWIDE_CODE}
 
     # Schools for the same config districts (statewide excluded — its

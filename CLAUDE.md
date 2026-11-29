@@ -200,6 +200,10 @@ rebuild with `--reuse-raw` and confirm `git diff data` shows only
 `generated` timestamps — key ORDER counts (a 2026-11 cleanup reordered
 school `name`/`type` keys and churned 47 files before it was caught).
 
+`generated` (the public "Last refreshed" date) is the DOWNLOAD time,
+recorded in `pipeline/raw/downloaded_at.txt` by a real refresh and reused
+by `--reuse-raw` — a cached rebuild never moves the date.
+
 Dev only: `python pipeline/refresh.py --reuse-raw` rebuilds from the previous
 run's `pipeline/raw/` cache without downloading — for iterating on
 `normalize.py`. Never use it for a real refresh (it can ship stale data; the

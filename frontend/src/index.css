@@ -419,6 +419,10 @@ a {
 .school-pill-closed {
   opacity: 0.55;
 }
+/* The referenda list is short; show all of it (no data-table scroll box). */
+#referenda .data-table-scroll {
+  max-height: none;
+}
 .referenda-table {
   width: 100%;
   border-collapse: collapse;
@@ -451,6 +455,18 @@ a {
 }
 .ref-type-inline {
   display: none;
+}
+.ref-brief {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 2px;
+  font-family: var(--body);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: normal;
 }
 /* Phones: four columns pushed Result off-screen. Fold Type under the date
    so date, amount and result all fit without sideways scrolling. */

@@ -246,3 +246,19 @@ def test_one_walker_guards_school_files_too(tmp_path):
     p.write_text(json.dumps(doc))
     with pytest.raises(ValueError, match="0360/topics/act"):
         validate.check_school_file(p)
+
+
+# --- Refresh date -----------------------------------------------------------
+
+def test_reuse_raw_refuses_to_invent_a_download_date(tmp_path, monkeypatch):
+    """`generated` drives the public "Last refreshed" line. A rebuild from
+    cached files must reuse the recorded download date, and must refuse to
+    run (rather than stamp today) when that record is missing."""
+    import refresh
+    monkeypatch.setattr(refresh, "RAW", tmp_path)
+    monkeypatch.setattr(refresh, "load_from_raw", lambda: {})
+    monkeypatch.setattr(refresh, "load_xlsx_from_raw", lambda: {})
+    monkeypatch.setattr(refresh, "load_finance_from_raw", lambda: ({}, "2024-25", tmp_path / "r.json"))
+    monkeypatch.setattr(sys, "argv", ["refresh.py", "--reuse-raw"])
+    with pytest.raises(ValueError, match="downloaded_at.txt"):
+        refresh.main()

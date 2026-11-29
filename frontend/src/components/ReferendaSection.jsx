@@ -20,9 +20,14 @@ const fmtDate = (iso) =>
     year: 'numeric', month: 'short', day: 'numeric',
   })
 
-function Result({ e }) {
+// DPI marks a referendum "Before the Vote Date" until results are filed.
+// Once that date has passed, calling it "scheduled" would be false — the
+// vote happened and this data simply predates the result.
+function Result({ e, asOf }) {
   if (e.status === 'Before the Vote Date') {
-    return <span className="ref-upcoming">Vote scheduled</span>
+    return e.vote_date > asOf
+      ? <span className="ref-upcoming">Vote scheduled</span>
+      : <span className="ref-upcoming" title="This vote has been held; the result was not yet filed when this data was pulled.">Result pending</span>
   }
   // Only Passed/Failed get outcome styling — other statuses (Election
   // Cancelled, ...) are not voter decisions. The yes-% renders only when
@@ -44,6 +49,17 @@ function Result({ e }) {
   )
 }
 
+// Today as YYYY-MM-DD in local time, comparable with vote_date strings.
+// Many districts file ballot summaries in ALL CAPS; set those in sentence
+// case so the table doesn't shout. Mixed-case summaries pass through.
+const tidy = (brief) =>
+  /[a-z]/.test(brief) ? brief : brief.charAt(0) + brief.slice(1).toLowerCase()
+
+const today = () => {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
 export default function ReferendaSection({ code, districtLabel }) {
   const [doc, setDoc] = useState(null)
   useEffect(() => {
@@ -55,6 +71,8 @@ export default function ReferendaSection({ code, districtLabel }) {
 
   if (!doc || !doc.referenda.length) return null
   const events = [...doc.referenda].reverse() // newest first
+  const asOf = today()
+  const upcoming = doc.referenda.filter((e) => e.status === 'Before the Vote Date' && e.vote_date > asOf)
   const passed = doc.referenda.filter((e) => e.status === 'Passed').length
   const decided = doc.referenda.filter((e) => ['Passed', 'Failed'].includes(e.status)).length
 
@@ -65,6 +83,7 @@ export default function ReferendaSection({ code, districtLabel }) {
           <h3>Referenda</h3>
           <p className="topic-sublabel">
             Every school-funding ballot question since 1990 — {passed} of {decided} passed
+            {upcoming.length > 0 && ` · next vote ${fmtDate(upcoming[0].vote_date)}`}
           </p>
         </div>
       </div>
@@ -83,24 +102,34 @@ export default function ReferendaSection({ code, districtLabel }) {
           </thead>
           <tbody>
             {events.map((e, i) => (
-              <tr key={`${e.vote_date}-${i}`} title={e.brief || undefined}>
+              <tr key={`${e.vote_date}-${i}`}>
                 <td className="mono">
                   {fmtDate(e.vote_date)}
                   {/* Phones hide the Type column; the type rides under the date. */}
-                  <span className="ref-type-inline">{TYPE_LABELS[e.type_code] ?? e.type}</span>
+                  <span className="ref-type-inline">
+                    {TYPE_LABELS[e.type_code] ?? e.type}
+                    {e.brief && <span className="ref-brief" title={e.brief}>{tidy(e.brief)}</span>}
+                  </span>
                 </td>
-                <td>{TYPE_LABELS[e.type_code] ?? e.type}</td>
-                <td className="mono">{e.amount != null ? fmtValue(e.amount, 'dollars') : '—'}</td>
-                <td><Result e={e} /></td>
+                <td>
+                  {TYPE_LABELS[e.type_code] ?? e.type}
+                  {/* What the question asked, in DPI's words; clamped, full text on hover. */}
+                  {e.brief && <span className="ref-brief" title={e.brief}>{tidy(e.brief)}</span>}
+                </td>
+                {/* 0 means DPI has no amount on file, not a $0 question. */}
+                <td className="mono">{e.amount ? fmtValue(e.amount, 'dollars') : '—'}</td>
+                <td><Result e={e} asOf={asOf} /></td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <p className="derived-note">
-        Amounts are the total authorization sought (debt issued, or revenue-limit
-        authority summed across the years requested). Source: DPI school district
-        referenda database; recent entries are district-reported.
+        Amounts are as recorded by DPI: the debt to be issued for capital
+        questions; the total across the years requested for non-recurring
+        operating questions; and the permanent yearly increase for recurring
+        ones. Descriptions are the districts' ballot summaries. Source: DPI
+        school district referenda database; recent entries are district-reported.
       </p>
     </section>
   )
