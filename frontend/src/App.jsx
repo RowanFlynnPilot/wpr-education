@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import wprBadge from './assets/wpr-typewriter-badge.png'
 import wprWordmark from './assets/wpr-logo.png'
+import ErrorPanel from './components/ErrorPanel'
 import Landing from './components/Landing'
 import MethodologyFooter from './components/MethodologyFooter'
 import { loadCore, loadDocs } from './lib/data'
@@ -67,22 +68,6 @@ const Loading = () => <div className="loading" role="status">Loading district da
 const PageLoading = () => (
   <div className="loading loading-page" role="status">Loading district data…</div>
 )
-
-function ErrorPanel({ error }) {
-  console.error(error)
-  return (
-    <div className="error-panel" role="alert">
-      <h2>Couldn't load the data</h2>
-      <p>
-        Something interrupted the connection while fetching district data
-        ({error.message}). This is usually temporary.
-      </p>
-      <button className="pill" onClick={() => window.location.reload()}>
-        Try again
-      </button>
-    </div>
-  )
-}
 
 export default function App() {
   const [core, setCore] = useState(null)

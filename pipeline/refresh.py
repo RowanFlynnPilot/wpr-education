@@ -250,50 +250,32 @@ def load_districts() -> list[dict]:
     return json.loads((CONFIG / "districts.json").read_text(encoding="utf-8"))["districts"]
 
 
+def _write_family(dirname: str, docs: dict[str, dict], check) -> None:
+    """Rebuild one data/<dirname>/ family from scratch: one {code}.json per
+    doc, each validated as it lands."""
+    out_dir = DATA / dirname
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True)
+    for code, doc in docs.items():
+        path = out_dir / f"{code}.json"
+        path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+        check(path)
+
+
 def write_output(by_district: dict[str, dict], index: dict, state: dict,
                  subgroup_docs: dict[str, dict], school_docs: dict[str, dict],
                  referenda_docs: dict[str, dict]) -> None:
     """Rebuild data/ from scratch, then validate every file before finishing."""
-    districts_dir = DATA / "districts"
-    if districts_dir.exists():
-        shutil.rmtree(districts_dir)
-    districts_dir.mkdir(parents=True)
-
-    for code, doc in by_district.items():
-        path = districts_dir / f"{code}.json"
-        path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
-        validate.check_output_file(path)
+    _write_family("districts", by_district, validate.check_output_file)
 
     state_path = DATA / "state.json"
     state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
     validate.check_output_file(state_path)
 
-    subgroups_dir = DATA / "subgroups"
-    if subgroups_dir.exists():
-        shutil.rmtree(subgroups_dir)
-    subgroups_dir.mkdir(parents=True)
-    for code, doc in subgroup_docs.items():
-        path = subgroups_dir / f"{code}.json"
-        path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
-        validate.check_subgroup_file(path)
-
-    schools_dir = DATA / "schools"
-    if schools_dir.exists():
-        shutil.rmtree(schools_dir)
-    schools_dir.mkdir(parents=True)
-    for code, doc in school_docs.items():
-        path = schools_dir / f"{code}.json"
-        path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
-        validate.check_school_file(path)
-
-    referenda_dir = DATA / "referenda"
-    if referenda_dir.exists():
-        shutil.rmtree(referenda_dir)
-    referenda_dir.mkdir(parents=True)
-    for code, doc in referenda_docs.items():
-        path = referenda_dir / f"{code}.json"
-        path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
-        validate.check_referenda_file(path)
+    _write_family("subgroups", subgroup_docs, validate.check_subgroup_file)
+    _write_family("schools", school_docs, validate.check_school_file)
+    _write_family("referenda", referenda_docs, validate.check_referenda_file)
 
     (DATA / "index.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
 
@@ -388,10 +370,12 @@ def main() -> None:
             f"Districts present in topic data with no districtwide name row "
             f"in any file: {missing_names}")
 
-    def assemble(code: str, name: str) -> dict:
+    def assemble(code: str, name: str, source: dict = by_topic) -> dict:
+        """One district-shaped doc from a per-topic build — the all-students
+        build by default, or the subgroup build (same outer shape)."""
         topics = {}
         for topic in sources.ALL_TOPICS:
-            years = by_topic[topic].get(code)
+            years = source[topic].get(code)
             if years:
                 topics[topic] = {y: years[y] for y in sorted(years)}
         return {
@@ -403,20 +387,8 @@ def main() -> None:
     by_district = {code: assemble(code, names[code]) for code in all_codes}
     state = assemble(STATEWIDE_CODE, "[Statewide]")
 
-    def assemble_subgroups(code: str, name: str) -> dict:
-        topics = {}
-        for topic in sources.ALL_TOPICS:
-            years = subgroups_by_topic[topic].get(code)
-            if years:
-                topics[topic] = {y: years[y] for y in sorted(years)}
-        return {
-            "district": {"dpi_code": code, "dpi_name": name},
-            "generated": generated,
-            "topics": topics,
-        }
-
     subgroup_docs = {
-        code: assemble_subgroups(code, names.get(code, "[Statewide]"))
+        code: assemble(code, names.get(code, "[Statewide]"), subgroups_by_topic)
         for code in sorted(subgroup_codes)
     }
 
@@ -427,6 +399,8 @@ def main() -> None:
         schools: dict[str, dict] = {}
         for topic in sources.ALL_TOPICS:
             for scode, entry in schools_by_topic[topic].get(code, {}).items():
+                # name/type are (re)assigned below; seeding them here fixes
+                # the key ORDER in the written file (name, type, topics).
                 school = schools.setdefault(
                     scode, {"name": entry["name"], "type": entry["type"], "topics": {}})
                 school["name"] = entry["name"]

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { suppressedYears } from '../lib/chartData'
 import { chartCSV, downloadCSV } from '../lib/csv'
 import { loadSubgroups } from '../lib/data'
+import { scrollToEl } from '../lib/scroll'
 import { DIMENSIONS, breaksFor, fmtValue, fmtYear, sourceFor } from '../lib/meta'
 import { buildGroupSeriesList, buildSeriesList } from '../lib/series'
 import ChartLegend from './ChartLegend'
@@ -227,10 +228,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
           <button
             className="csv-button"
             aria-label="Top — back to the at-a-glance summary"
-            onClick={() => document.querySelector('.snapshot-grid')?.scrollIntoView({
-              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-              block: 'center',
-            })}
+            onClick={() => scrollToEl(document.querySelector('.snapshot-grid'), 'center')}
           >
             ↑ Top
           </button>

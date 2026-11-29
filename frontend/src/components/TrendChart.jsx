@@ -11,7 +11,7 @@ import {
   YAxis,
 } from 'recharts'
 import { buildChart } from '../lib/chartData'
-import { fmtValue } from '../lib/meta'
+import { dollarShort, fmtValue } from '../lib/meta'
 
 function BreakBadge({ viewBox, n, kind, stack }) {
   const x = viewBox?.x ?? 0
@@ -75,15 +75,6 @@ function ChartTooltip({ active, label, payload, seriesMeta, kind }) {
 
 // Compact numeric label for on-chart value annotations: unit lives on the
 // axis, so points carry just the number.
-// Compact dollars for ticks and labels: axis space can't fit $1,427,622.
-function dollarShort(v) {
-  const sign = v < 0 ? '−' : ''
-  const a = Math.abs(v)
-  if (a >= 1e6) return `${sign}$${(a / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 })}M`
-  if (a >= 1e3) return `${sign}$${(a / 1e3).toLocaleString('en-US', { maximumFractionDigits: 0 })}K`
-  return `${sign}$${a.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
-}
-
 function shortNum(v, kind) {
   if (v == null) return ''
   if (kind === 'count') return v.toLocaleString('en-US').replace('-', '−')

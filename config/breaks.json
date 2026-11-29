@@ -1,5 +1,5 @@
 {
-  "_comment": "Methodology breaks and annotations, rendered on every trend chart whose topic matches. type 'comparability_break' = values before/after are not directly comparable (chart draws a hard visual break). type 'annotation' = context the reader needs but the series continues. Classify against the metrics actually charted: the 2023-24 cut-score change is TWO entries because it lands differently per topic — an annotation for ACT (we chart score averages, comparable across a cut-score change) but a hard comparability_break for Forward (we chart proficiency-category rates, which the cut scores define). Add an entry every time DPI changes a definition, cut score, or vendor — check the About the Data pages and master errata before each refresh.",
+  "_comment": "Methodology breaks and annotations, rendered on every trend chart whose topic matches. label and detail are READER-FACING (charts, embeds and the footer print them verbatim) — maintainer reminders belong in CLAUDE.md, not here. type 'comparability_break' = values before/after are not directly comparable (chart draws a hard visual break). type 'annotation' = context the reader needs but the series continues. Classify against the metrics actually charted: the 2023-24 cut-score change is TWO entries because it lands differently per topic — an annotation for ACT (we chart score averages, comparable across a cut-score change) but a hard comparability_break for Forward (we chart proficiency-category rates, which the cut scores define). Add an entry every time DPI changes a definition, cut score, or vendor — check the About the Data pages and master errata before each refresh.",
   "breaks": [
     {
       "id": "cutscores-2023-24",
@@ -55,7 +55,7 @@
       "topics": ["act"],
       "type": "annotation",
       "label": "ACT scoring error, scores revised May 2026",
-      "detail": "A vendor scoring error affected spring 2026 online administrations; revised scores were issued in late May 2026. Verify published district values against DPI errata at each refresh until this cohort's data is certified."
+      "detail": "A vendor scoring error affected spring 2026 online administrations; revised scores were issued in late May 2026. Figures for this year will reflect DPI's certified, revised results."
     }
   ]
 }

@@ -637,16 +637,6 @@ a {
   font-weight: 600;
   margin: 0;
 }
-.topic-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-.topic-chip {
-  border-radius: 6px;
-  background: var(--cream);
-}
 .peer-select {
   display: flex;
   flex-wrap: wrap;
@@ -1113,7 +1103,6 @@ a {
 }
 @media print {
   /* Interactive chrome that means nothing on paper. */
-  .topic-nav,
   .peer-select,
   .peer-more,
   .pill-row,
@@ -1219,4 +1208,9 @@ main:focus {
 /* Chart slot reserved before a below-the-fold chart mounts. */
 .chart-slot {
   min-height: 290px;
+}
+
+.break-topic {
+  color: var(--muted);
+  font-weight: 400;
 }

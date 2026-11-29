@@ -24,8 +24,12 @@ subgroup rows use the GROUP_BY labels in DIMENSIONS (drift across years:
 harmonized via GROUP_VALUE_ALIASES with a methodology note frontend-side).
 """
 
+import math
+
 import openpyxl
 import pandas as pd
+
+from sources import year_label
 
 from validate import SUPPRESSION_MARKERS
 
@@ -60,7 +64,13 @@ def to_cell(raw) -> Cell:
             return {"value": None, "suppressed": True}
         raw = stripped
     try:
-        return {"value": float(raw), "suppressed": False}
+        value = float(raw)
+        # float(nan) succeeds: a blank CSV cell arrives as NaN, would pass
+        # the null-iff-suppressed check, and json.dumps would emit a bare
+        # NaN that browsers refuse to parse. A blank is unclassifiable.
+        if math.isnan(value):
+            raise ValueError
+        return {"value": value, "suppressed": False}
     except (TypeError, ValueError):
         raise ValueError(
             f"Unclassifiable cell value {raw!r}: not a number and not a known "
@@ -431,7 +441,7 @@ def _select_schools(df: pd.DataFrame, year: str, topic: str, codes: set[str]) ->
     School, ...) rather than '[All]', so no GRADE_GROUP filter applies;
     bracket pseudo-schools ([Districtwide], [Statewide], any future ones)
     are excluded wholesale."""
-    for col in ("DISTRICT_CODE", "SCHOOL_CODE", "SCHOOL_NAME", "GROUP_BY"):
+    for col in ("DISTRICT_CODE", "SCHOOL_CODE", "SCHOOL_NAME", "GROUP_BY", "GRADE_GROUP"):
         if col not in df.columns:
             raise ValueError(f"{topic} {year}: expected column {col} missing "
                              f"from {list(df.columns)}")
@@ -457,8 +467,7 @@ def _build_schools(topic: str, frames: dict, codes: set[str]) -> dict:
                 metrics = metrics_fn(grp, ctx, strict=False)
                 if not metrics:
                     continue
-                school = out.setdefault(dcode, {}).setdefault(
-                    scode, {"name": None, "type": None, "years": {}})
+                school = out.setdefault(dcode, {}).setdefault(scode, {"years": {}})
                 # Years iterate sorted, so the newest name/type win —
                 # school names drift across years like district names do.
                 school["name"] = grp.iloc[0]["SCHOOL_NAME"]
@@ -525,10 +534,6 @@ def build_open_enrollment(xlsx_paths: dict[str, "object"]) -> dict:
             raise ValueError(f"open_enrollment {year}: only {seen} district rows "
                              "parsed — expected ~421; the file layout likely moved.")
     return out
-
-
-def _fiscal_label(y: int) -> str:
-    return f"{y}-{str(y + 1)[-2:]}"
 
 
 def _fin_num(v, ctx: str):
@@ -629,7 +634,7 @@ def build_finance(paths: dict[str, "object"], compcost_end: str) -> dict:
                 raise ValueError(
                     f"{ctx} year {int(year_raw)}: some cost categories blank "
                     "while others are populated — inspect the workbook.")
-            year = _fiscal_label(int(year_raw))
+            year = year_label(int(year_raw))
             if year > compcost_end:
                 continue  # beyond DPI's published audited range
             cell = {"value": round(sum(costs) / member), "suppressed": False}
@@ -655,7 +660,7 @@ def build_finance(paths: dict[str, "object"], compcost_end: str) -> dict:
         start, _end = label.split("-")
         start_i = int(start)
         full = 1900 + start_i if start_i >= 50 else 2000 + start_i
-        triples.append((_fiscal_label(full), col + 2))
+        triples.append((year_label(full), col + 2))
         col += 3
     if len(triples) < 25:
         raise ValueError(f"finance revenue_limit: only {len(triples)} year triples "

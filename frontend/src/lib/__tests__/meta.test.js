@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest'
+import { DEFAULT_SOURCE, TOPICS, breaksFor, dollarShort, fmtValue, sourceFor } from '../meta'
+import { buildSeriesList } from '../series'
+
+const cell = (v) => ({ value: v, suppressed: false })
+const topic = (id) => TOPICS.find((t) => t.id === id)
+
+describe('fmtValue', () => {
+  it('formats dollars with a true minus sign, never a hyphen', () => {
+    expect(fmtValue(19393, 'dollars')).toBe('$19,393')
+    expect(fmtValue(-2471378, 'dollars')).toBe('−$2,471,378')
+  })
+
+  it('uses a true minus on negative counts (net transfers)', () => {
+    expect(fmtValue(-269, 'count')).toBe('−269')
+    expect(fmtValue(7590, 'count')).toBe('7,590')
+  })
+
+  it('keeps score decimals so 18.95 never rounds to 19', () => {
+    expect(fmtValue(18.95, 'score')).toBe('18.95')
+    expect(fmtValue(19, 'score')).toBe('19.0')
+  })
+
+  it('renders a missing value as a dash, not zero', () => {
+    expect(fmtValue(null, 'percent')).toBe('—')
+  })
+})
+
+describe('dollarShort', () => {
+  it('compacts to K and M for chart axes', () => {
+    expect(dollarShort(950)).toBe('$950')
+    expect(dollarShort(19393)).toBe('$19K')
+    expect(dollarShort(-2471378)).toBe('−$2.5M')
+  })
+})
+
+describe('breaksFor', () => {
+  it('returns breaks in date order so chart markers read 1, 2, 3 left to right', () => {
+    for (const t of TOPICS) {
+      const years = breaksFor(t.id).map((b) => b.school_year)
+      expect(years).toEqual([...years].sort())
+    }
+  })
+
+  it('anchors the Forward COVID note on the canceled year itself', () => {
+    const covid = breaksFor('forward').find((b) => b.id === 'covid-no-test-2019-20')
+    expect(covid.school_year).toBe('2019-20')
+  })
+})
+
+describe('sourceFor', () => {
+  it('credits non-WISEdash topics to their real source', () => {
+    expect(sourceFor(topic('act'))).toBe(DEFAULT_SOURCE)
+    expect(sourceFor(topic('finance'))).not.toBe(DEFAULT_SOURCE)
+    expect(sourceFor(topic('open_enrollment'))).not.toBe(DEFAULT_SOURCE)
+  })
+})
+
+describe('buildSeriesList statewide overlay', () => {
+  const doc = (topics) => ({ district: { dpi_code: '6223', dpi_name: 'Wausau' }, topics })
+  const args = (t, metric, districtTopics, stateTopics) => ({
+    topic: topic(t), metric, doc: doc(districtTopics), stateDoc: doc(stateTopics),
+    peerDocs: [], peerColorOf: () => '#000',
+  })
+
+  it('omits Wisconsin when the state doc has no such topic (finance)', () => {
+    const list = buildSeriesList(args('finance', 'cost_per_member',
+      { finance: { '2024-25': { cost_per_member: cell(19393) } } }, {}))
+    expect(list.map((s) => s.key)).toEqual(['district'])
+  })
+
+  it('still includes Wisconsin where the state doc carries the topic', () => {
+    const years = { '2024-25': { dropout_rate: cell(1) } }
+    const list = buildSeriesList(args('dropouts', 'dropout_rate', { dropouts: years }, { dropouts: years }))
+    expect(list.map((s) => s.key)).toEqual(['state', 'district'])
+  })
+})

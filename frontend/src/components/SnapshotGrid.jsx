@@ -5,13 +5,10 @@
 // since "higher" is worse for some metrics. Raw counts never get a
 // comparison (a school's enrollment next to its district's says nothing).
 import { fmtValue, fmtYear } from '../lib/meta'
+import { scrollToEl } from '../lib/scroll'
 import { latestCell } from './TopicSection'
 
-const jumpTo = (id) =>
-  document.getElementById(id)?.scrollIntoView({
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-    block: 'start',
-  })
+const jumpTo = (id) => scrollToEl(document.getElementById(id))
 
 // stackCompare: put the comparison on its own line — for labels too long
 // to share a line with the year at desktop tile width ("District").

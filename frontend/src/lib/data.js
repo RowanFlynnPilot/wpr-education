@@ -22,51 +22,32 @@ export async function loadCore() {
   return { index, state }
 }
 
-// District docs are fetched per route and cached, so a story-mode embed of
-// one chart pulls only the districts it draws instead of all eight. The
-// cache holds promises, so concurrent requests for the same code share one
-// fetch.
-const docCache = new Map()
-
-// Subgroup docs exist only for config districts + statewide, and are
-// fetched lazily the first time a student-group view opens.
-const subgroupCache = new Map()
-
-export function loadSubgroups(code) {
-  if (!subgroupCache.has(code)) {
-    subgroupCache.set(code, loadJSON(`subgroups/${code}.json`))
+// One cached loader per file family, keyed by district code. The cache
+// holds promises so concurrent requests share one fetch (and StrictMode's
+// double effects don't double-fetch); a failed fetch is evicted so a
+// transient network error isn't remembered for the rest of the session.
+function cachedLoader(dir) {
+  const cache = new Map()
+  return (code) => {
+    if (!cache.has(code)) {
+      const p = loadJSON(`${dir}/${code}.json`)
+      p.catch(() => cache.delete(code))
+      cache.set(code, p)
+    }
+    return cache.get(code)
   }
-  return subgroupCache.get(code)
 }
 
-// School docs (data/schools/{district_code}.json) exist only for config
-// districts; fetched lazily when a district page (schools nav) or school
-// page needs them.
-const schoolCache = new Map()
-
-export function loadSchools(code) {
-  if (!schoolCache.has(code)) {
-    schoolCache.set(code, loadJSON(`schools/${code}.json`))
-  }
-  return schoolCache.get(code)
-}
-
-// Referenda history (data/referenda/{code}.json), config districts only.
-const referendaCache = new Map()
-
-export function loadReferenda(code) {
-  if (!referendaCache.has(code)) {
-    referendaCache.set(code, loadJSON(`referenda/${code}.json`))
-  }
-  return referendaCache.get(code)
-}
+// District docs load per route, so a story embed pulls only the districts
+// it draws. Subgroup, school and referenda docs exist only for config
+// districts and load lazily when a view needs them.
+const loadDistrict = cachedLoader('districts')
+export const loadSubgroups = cachedLoader('subgroups')
+export const loadSchools = cachedLoader('schools')
+export const loadReferenda = cachedLoader('referenda')
 
 export async function loadDocs(codes) {
   const unique = [...new Set(codes)]
-  for (const code of unique) {
-    if (!docCache.has(code)) docCache.set(code, loadJSON(`districts/${code}.json`))
-  }
-  const out = {}
-  for (const code of unique) out[code] = await docCache.get(code)
-  return out
+  const loaded = await Promise.all(unique.map(loadDistrict))
+  return Object.fromEntries(unique.map((code, i) => [code, loaded[i]]))
 }

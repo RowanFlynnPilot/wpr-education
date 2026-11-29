@@ -10,9 +10,10 @@ change, never a pipeline change.
 
 ## What this is
 
-Public-facing tracker of ACT results, graduation/high-school completion,
-dropouts, chronic absenteeism, and enrollment for central Wisconsin school
-districts (branded "Central Wisconsin School Data"), with statewide,
+Public-facing tracker of test scores (Forward, PreACT, ACT, AP),
+graduation, dropouts, chronic absenteeism, enrollment, open enrollment,
+district finance and referenda for central Wisconsin school districts and
+their schools (branded "Central Wisconsin School Data"), with statewide,
 national and peer-district comparison, embedded on wausaupilotandreview.com
 via iframe.
 
@@ -33,7 +34,7 @@ DPI WISEdash statewide CSVs (manual download URLs in pipeline/sources.py)
 
 No scraping. No scheduled Actions. Refresh is a **manual run, twice a year**:
 
-- **Fall:** assessments (ACT; Forward in v1.5)
+- **Fall:** assessments (ACT, Forward, PreACT, AP)
 - **Spring:** enrollment, attendance/absenteeism, graduation/completion, dropouts
 
 Every refresh **re-pulls ALL years for ALL topics.** DPI publishes errata after
@@ -71,7 +72,10 @@ Pipeline output, all committed:
   district, so the landing page renders without fetching district files);
   the frontend's routing source.
 - `data/districts/{dpi_code}.json` — one file per district (ALL Wisconsin
-  districts, not just presented ones), all topics, all years.
+  districts, not just presented ones), all topics, all years. Config
+  districts also carry a `schools` roster (`school_code -> {name, type,
+  last_year}`) so the district page can list its schools without fetching
+  the full schools file.
 - `data/state.json` — statewide totals, same shape as a district file.
 - `data/schools/{dpi_code}.json` — per-school breakdowns for config
   districts only (schema: `schemas/school.schema.json`): `schools ->
@@ -186,6 +190,14 @@ python pipeline/refresh.py
 resulting `data/` diff — the diff itself is the editorial review surface
 (unexpected changes to prior years = errata worth a story).
 
+Tests: `python -m pytest pipeline/tests` (pipeline rules on synthetic
+inputs — suppression, never computing around a redaction, fail-fast
+parsing, the output validator) and `npm test` in `frontend/`. Both gate
+the Pages deploy. After refactoring `normalize.py`/`refresh.py`, also
+rebuild with `--reuse-raw` and confirm `git diff data` shows only
+`generated` timestamps — key ORDER counts (a 2026-11 cleanup reordered
+school `name`/`type` keys and churned 47 files before it was caught).
+
 Dev only: `python pipeline/refresh.py --reuse-raw` rebuilds from the previous
 run's `pipeline/raw/` cache without downloading — for iterating on
 `normalize.py`. Never use it for a real refresh (it can ship stale data; the
@@ -241,9 +253,19 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   two pages; subgroup pills stay district-only.
 - Break annotations from `config/breaks.json` rendered on every applicable
   chart (vertical rule + short label; detail on hover/tap).
-- Subgroup views (race/ethnicity, economic status, disability, EL) where data
-  survives suppression; suppressed panels say so explicitly. Expect heavy
-  suppression in the small districts (Athens, Edgar, Marathon City).
+- Subgroup views (race/ethnicity, economic status, disability, EL) are
+  built and the data ships, but the "Break out by" pills are switched OFF
+  editorially (`DIMENSIONS = []` in `frontend/src/lib/meta.js`; restore
+  entries there to re-enable). Before re-enabling, note finance and
+  open_enrollment have no subgroup data — gate the pills per topic.
+- Loading behavior: charts mount as they near the viewport and the rest
+  trickle in a few seconds after load (`LazyMount` in TopicSection), so
+  the page stays responsive and printing still gets every chart. Lazy
+  page fallbacks are tall (`.loading-page`) to keep the footer from
+  shifting. Lighthouse (mobile, 2026-11-29): 94-99 performance, 100
+  accessibility / best practices / SEO on all four page types.
+- Print stylesheet produces a report: scorecard + first chart on page
+  one, a "Showing: <metric>" line per chart, controls hidden.
 
 ## Environment
 

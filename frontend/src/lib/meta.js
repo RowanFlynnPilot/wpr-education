@@ -156,6 +156,17 @@ export function fmtYear(year) {
   return year.replace('-', '‑')
 }
 
+// Compact dollars for chart ticks and point labels, where "$1,427,622"
+// can't fit. Lives beside fmtValue so currency has one home (same true
+// minus sign, same rounding rules).
+export function dollarShort(v) {
+  const sign = v < 0 ? '−' : ''
+  const a = Math.abs(v)
+  if (a >= 1e6) return `${sign}$${(a / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 })}M`
+  if (a >= 1e3) return `${sign}$${(a / 1e3).toLocaleString('en-US', { maximumFractionDigits: 0 })}K`
+  return `${sign}$${a.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
+}
+
 export function fmtValue(value, kind) {
   if (value == null) return '—'
   if (kind === 'percent') return `${value.toLocaleString('en-US', { maximumFractionDigits: 1 })}%`

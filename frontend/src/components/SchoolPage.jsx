@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { loadSchools } from '../lib/data'
 import { ACCENTS } from '../lib/logos'
 import { COLORS, TOPICS } from '../lib/meta'
+import ErrorPanel from './ErrorPanel'
 import SnapshotGrid from './SnapshotGrid'
 import TopicSection from './TopicSection'
 
@@ -34,15 +35,7 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
     }
   }, [school, entry.label])
 
-  if (error) {
-    return (
-      <div className="error-panel" role="alert">
-        <h2>Couldn't load the school data</h2>
-        <p>Something interrupted the connection ({error.message}). This is usually temporary.</p>
-        <button className="pill" onClick={() => window.location.reload()}>Try again</button>
-      </div>
-    )
-  }
+  if (error) return <ErrorPanel error={error} title="Couldn't load the school data" />
   if (!schoolsDoc) return <div className="loading loading-page" role="status">Loading school data…</div>
   if (!school) {
     return (

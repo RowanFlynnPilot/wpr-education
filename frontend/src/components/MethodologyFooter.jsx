@@ -1,5 +1,7 @@
 import wprBadge from '../assets/wpr-typewriter-badge.png'
-import { BREAKS } from '../lib/meta'
+import { BREAKS, TOPICS } from '../lib/meta'
+
+const topicLabel = (id) => TOPICS.find((t) => t.id === id)?.label ?? id
 
 export default function MethodologyFooter({ generated }) {
   const refreshed = new Date(generated).toLocaleDateString('en-US', {
@@ -12,8 +14,10 @@ export default function MethodologyFooter({ generated }) {
         <strong>Source.</strong> Wisconsin Department of Public Instruction,{' '}
         <a href="https://dpi.wi.gov/wisedash/public/download-files" target="_blank" rel="noreferrer">
           WISEdash certified download files
-        </a>. Data covers public school districts only. Last refreshed{' '}
-        <span className="mono">{refreshed}</span>; DPI data is re-pulled in full twice a
+        </a>, plus DPI's open enrollment, school finance and referenda records
+        (linked below). Data covers public school districts and their schools;
+        private schools are not included. Last refreshed{' '}
+        <span className="mono">{refreshed}</span>; everything is re-pulled in full twice a
         year (assessments each fall, enrollment and engagement topics each spring), so
         prior years can shift when DPI issues corrections.
       </p>
@@ -25,13 +29,13 @@ export default function MethodologyFooter({ generated }) {
       </p>
       <p>
         <strong>Changes that break comparisons.</strong> Testing and reporting rules
-        change over time. Numbered markers on the charts flag those moments:
+        change over time. Markers on the affected charts flag each of these moments:
       </p>
       <ul>
-        {[...BREAKS].sort((a, b) => a.school_year.localeCompare(b.school_year)).map((b, i) => (
+        {[...BREAKS].sort((a, b) => a.school_year.localeCompare(b.school_year)).map((b) => (
           <li key={b.id}>
-            <span className="break-badge">{i + 1}</span>{' '}
-            <strong>{b.school_year} — {b.label}.</strong>{' '}
+            <strong>{b.school_year} — {b.label}</strong>{' '}
+            <span className="break-topic">({b.topics.map(topicLabel).join(', ')} charts)</span>.{' '}
             {b.detail.split(' Extend topics')[0]}
           </li>
         ))}
@@ -41,7 +45,11 @@ export default function MethodologyFooter({ generated }) {
         diplomas. Dropout rate covers grades 7–12. A student is chronically absent if
         enrolled at least 90 days and present for less than 90% of them. ACT figures
         are the census grade-11 statewide administration (not graduating-class ACT
-        averages). Enrollment is the certified third-Friday-of-September headcount.
+        averages). Forward Exam figures are the share of students in grades 3–8
+        scoring in the top two performance levels, all tested grades combined.
+        PreACT is the grade 9–10 companion to the ACT. AP figures cover every
+        Advanced Placement exam taken, with "3+" the score colleges commonly
+        credit. Enrollment is the certified third-Friday-of-September headcount.
       </p>
       <p>
         <strong>The U.S. line.</strong> Some charts carry a dotted "United States"

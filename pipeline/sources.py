@@ -103,9 +103,10 @@ Non-WISEdash xlsx sources (XLSX_FILES below; scouted 2026-08-22):
       ("DIST NO" in 2016-17, "DISTRICT NO" later — matched by prefix),
       DISTRICT NO is 4-digit zero-padded matching our codes, Totals row
       below the data. Columns: PUPIL/AID TRANSFERS IN/OUT + NET (net
-      columns are live formulas in older files — we read values via
-      openpyxl data_only and compute nets ourselves when components are
-      numeric). Counts under 20 are redacted "*" in recent files but NOT
+      columns are live formulas in older files — read as cached values
+      via openpyxl data_only. Cells are used VERBATIM: we never compute a
+      net ourselves, because DPI sometimes redacts NET while a component
+      stays visible and computing it would un-redact). Counts under 20 are redacted "*" in recent files but NOT
       in early ones (redaction policy arrival is a breaks.json entry; aid
       dollars are never redacted). These are FTE-based aid-membership
       transfers as of the July final aid payment, not September
@@ -126,9 +127,15 @@ _BASE = "https://dpi.wi.gov/sites/default/files/wise/downloads"
 _IMCE = "https://dpi.wi.gov/sites/default/files/imce/zip"
 
 
+def year_label(y: int) -> str:
+    """School-year label for the year starting in fall y: 2005 -> "2005-06".
+    The single definition of the join key shared by every topic."""
+    return f"{y}-{str(y + 1)[-2:]}"
+
+
 def _years(first: int, last: int) -> list[str]:
-    """School-year labels first..last inclusive, e.g. 2005 -> "2005-06"."""
-    return [f"{y}-{str(y + 1)[-2:]}" for y in range(first, last + 1)]
+    """School-year labels first..last inclusive."""
+    return [year_label(y) for y in range(first, last + 1)]
 
 
 # topic -> {school_year -> direct ZIP URL}
