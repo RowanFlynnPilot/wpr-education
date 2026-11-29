@@ -29,7 +29,9 @@ describe('fmtValue', () => {
 describe('dollarShort', () => {
   it('compacts to K and M for chart axes', () => {
     expect(dollarShort(950)).toBe('$950')
-    expect(dollarShort(19393)).toBe('$19K')
+    expect(dollarShort(19393)).toBe('$19.4K')
+    expect(dollarShort(12500)).toBe('$12.5K')
+    expect(dollarShort(761000)).toBe('$761K')
     expect(dollarShort(-2471378)).toBe('−$2.5M')
   })
 })
@@ -73,5 +75,25 @@ describe('buildSeriesList statewide overlay', () => {
     const years = { '2024-25': { dropout_rate: cell(1) } }
     const list = buildSeriesList(args('dropouts', 'dropout_rate', { dropouts: years }, { dropouts: years }))
     expect(list.map((s) => s.key)).toEqual(['state', 'district'])
+  })
+})
+
+import { percentAxis } from '../../components/TrendChart'
+
+describe('percentAxis', () => {
+  it('never extends past 100%', () => {
+    const { domain, ticks } = percentAxis([88.6, 93.7, 97.2])
+    expect(domain[1]).toBeLessThanOrEqual(100)
+    expect(Math.max(...ticks)).toBeLessThanOrEqual(100)
+  })
+
+  it('never drops below 0%', () => {
+    expect(percentAxis([0.2, 0.4, 1.8]).domain[0]).toBe(0)
+  })
+
+  it('covers the data with evenly spaced round ticks', () => {
+    const { domain, ticks } = percentAxis([34.1, 52.4])
+    expect(domain).toEqual([30, 55])
+    expect(ticks).toEqual([30, 35, 40, 45, 50, 55])
   })
 })

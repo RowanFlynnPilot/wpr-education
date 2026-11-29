@@ -163,7 +163,8 @@ export function dollarShort(v) {
   const sign = v < 0 ? '−' : ''
   const a = Math.abs(v)
   if (a >= 1e6) return `${sign}$${(a / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 })}M`
-  if (a >= 1e3) return `${sign}$${(a / 1e3).toLocaleString('en-US', { maximumFractionDigits: 0 })}K`
+  // One decimal under $100K so axis ticks like $12.5K don't round to $13K.
+  if (a >= 1e3) return `${sign}$${(a / 1e3).toLocaleString('en-US', { maximumFractionDigits: a < 1e5 ? 1 : 0 })}K`
   return `${sign}$${a.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
 }
 

@@ -75,6 +75,22 @@ function ChartTooltip({ active, label, payload, seriesMeta, kind }) {
 
 // Compact numeric label for on-chart value annotations: unit lives on the
 // axis, so points carry just the number.
+// A percent axis that can never read past 0-100% (auto-scaling drew "102%"
+// above a 97% graduation rate). Picks the smallest round step that gives
+// at most ~5 intervals and snaps both ends to it, clamped to [0, 100].
+export function percentAxis(values) {
+  if (!values.length) return null
+  const lo = Math.min(...values)
+  const hi = Math.max(...values)
+  const step = [0.5, 1, 2, 5, 10, 20, 25].find((st) => (hi - lo) / st <= 5) ?? 25
+  const min = Math.max(0, Math.floor(lo / step) * step)
+  let max = Math.min(100, Math.ceil(hi / step) * step)
+  if (max === min) max = Math.min(100, min + step)
+  const ticks = []
+  for (let t = min; t <= max + 1e-9; t += step) ticks.push(+t.toFixed(1))
+  return { domain: [min, max], ticks }
+}
+
 function shortNum(v, kind) {
   if (v == null) return ''
   if (kind === 'count') return v.toLocaleString('en-US').replace('-', '−')
@@ -97,6 +113,13 @@ function shortNum(v, kind) {
 export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size = 'normal', showLabels = true, focusKey = null }) {
   const { rows, seriesKeys, topicBreaks } = buildChart(topicId, seriesList)
   const large = size === 'large'
+
+  // Every plotted value, for axis decisions below.
+  const allValues = seriesList.flatMap((sr) =>
+    Object.values(sr.cells).filter((c) => !c.suppressed).map((c) => c.value))
+  const pctAxis = kind === 'percent' ? percentAxis(allValues) : null
+  // Net transfers and percent-change views swing through zero; mark it.
+  const crossesZero = allValues.some((v) => v < 0) && allValues.some((v) => v > 0)
 
   const stackOf = topicBreaks.map((b, i) =>
     topicBreaks.slice(0, i).filter((o) => o.school_year === b.school_year).length,
@@ -254,8 +277,12 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
             tickFormatter={fmtTick}
             tickLine={false}
             axisLine={false}
-            domain={['auto', 'auto']}
+            domain={pctAxis ? pctAxis.domain : ['auto', 'auto']}
+            ticks={pctAxis?.ticks}
           />
+          {crossesZero && (
+            <ReferenceLine y={0} stroke="#8A8578" strokeWidth={1} />
+          )}
           <Tooltip
             content={<ChartTooltip seriesMeta={seriesList} kind={kind} />}
             cursor={{ stroke: '#8A8578', strokeWidth: 1 }}
