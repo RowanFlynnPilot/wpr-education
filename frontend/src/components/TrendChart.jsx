@@ -86,7 +86,7 @@ function dollarShort(v) {
 
 function shortNum(v, kind) {
   if (v == null) return ''
-  if (kind === 'count') return v.toLocaleString('en-US')
+  if (kind === 'count') return v.toLocaleString('en-US').replace('-', '−')
   if (kind === 'dollars') return dollarShort(v)
   if (kind === 'score') {
     // ACT averages are published to 2 decimals; rounding 18.95 to "19"
@@ -129,7 +129,7 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
     fill: '#6B675C',
   }
   const fmtTick = (v) =>
-    kind === 'count' ? v.toLocaleString('en-US')
+    kind === 'count' ? v.toLocaleString('en-US').replace('-', '−')
       : kind === 'dollars' ? dollarShort(v)
       : kind === 'score' ? v
       : `${v}%`

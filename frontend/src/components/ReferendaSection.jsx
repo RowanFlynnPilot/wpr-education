@@ -36,7 +36,8 @@ function Result({ e }) {
       {e.status}
       {total > 0 && (
         <span className="ref-votes">
-          {' '}({Math.round((100 * e.yes_votes) / total)}% yes)
+          {/* One decimal: whole-number rounding printed "Failed (50% yes)". */}
+          {' '}({((100 * e.yes_votes) / total).toFixed(1)}% yes)
         </span>
       )}
     </span>
