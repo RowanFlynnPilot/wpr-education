@@ -68,7 +68,10 @@ export default function EmbedPage({ code, topicId, metric, peers, index, state, 
           {topicBreaks.map((b, i) => (
             <li key={b.id} className={`break-note ${b.type}`}>
               <span className="break-badge">{i + 1}</span>
-              <span><strong>{fmtYear(b.school_year)}:</strong> {b.label}.</span>
+              <span>
+                <strong>{fmtYear(b.school_year)}:</strong> {b.label}.
+                {b.type === 'comparability_break' && ' Results before and after this line are not comparable.'}
+              </span>
             </li>
           ))}
         </ul>

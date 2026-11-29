@@ -146,7 +146,10 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
   const nonNull = primaryVals.map((v, i) => (v == null ? null : i)).filter((i) => i != null)
   const labelSet = new Set()
   if (large && nonNull.length) {
-    const step = Math.max(1, Math.ceil(nonNull.length / 9))
+    // Narrow screens (story embeds on phones) get about half the labels —
+    // nine labels on a 375px chart pile onto each other.
+    const maxLabels = window.innerWidth < 520 ? 4 : 9
+    const step = Math.max(1, Math.ceil(nonNull.length / maxLabels))
     nonNull.forEach((idx, j) => {
       if (j % step === 0) labelSet.add(idx)
     })

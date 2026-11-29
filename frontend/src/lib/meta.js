@@ -172,7 +172,10 @@ export function fmtValue(value, kind) {
 }
 
 export function breaksFor(topicId) {
+  // Chronological, so the numbered chart markers read 1, 2, 3 left to
+  // right regardless of the order entries were added to breaks.json.
   return BREAKS.filter((b) => b.topics.includes(topicId))
+    .sort((a, b) => a.school_year.localeCompare(b.school_year))
 }
 
 // Colors: WPR design system.
