@@ -1,7 +1,8 @@
 import { ACCENTS, LOGOS } from '../lib/logos'
-import { COLORS, TOPICS, fmtValue, fmtYear } from '../lib/meta'
+import { COLORS, TOPICS } from '../lib/meta'
 import ReferendaSection from './ReferendaSection'
-import TopicSection, { latestCell } from './TopicSection'
+import SnapshotGrid from './SnapshotGrid'
+import TopicSection from './TopicSection'
 
 // Active peer pills carry white text, and several peer line colors are
 // under AA as a fill at 11.5px — darken the fill (same hue) rather than
@@ -10,12 +11,6 @@ const peerPillStyle = (color) => {
   const fill = `color-mix(in srgb, ${color} 76%, #000)`
   return { background: fill, borderColor: fill }
 }
-
-const jumpTo = (id) =>
-  document.getElementById(id)?.scrollIntoView({
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-    block: 'start',
-  })
 
 // School-type display order for the schools nav.
 const TYPE_ORDER = ['Elementary School', 'Middle School', 'Junior High School',
@@ -70,31 +65,7 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
         )}
         <h2 className="district-title">{entry.label} School District</h2>
       </div>
-      {/* At a glance: each topic's headline number next to Wisconsin's,
-          doubling as the jump nav. Deliberately neutral — no good/bad
-          coloring, since "higher" is worse for some metrics. */}
-      <nav className="snapshot-grid" aria-label="At a glance — jump to topic">
-        {visibleTopics.map((t) => {
-          const meta = t.metrics[t.defaultMetric]
-          const mine = latestCell(doc, t.id, t.defaultMetric)
-          const wi = latestCell(state, t.id, t.defaultMetric)
-          const showWi = wi && mine && wi.year === mine.year && !wi.cell.suppressed && meta.kind !== 'count'
-          return (
-            <button key={t.id} className="snapshot-tile" onClick={() => jumpTo(t.id)}>
-              <span className="snapshot-label">{t.label}</span>
-              <span className="snapshot-value">
-                {!mine ? '—' : mine.cell.suppressed ? 'Suppressed' : fmtValue(mine.cell.value, meta.kind)}
-              </span>
-              <span className="snapshot-sub">
-                {meta.label}
-                <br />
-                {mine ? fmtYear(mine.year) : ''}
-                {showWi && ` · Wis. ${fmtValue(wi.cell.value, meta.kind)}`}
-              </span>
-            </button>
-          )
-        })}
-      </nav>
+      <SnapshotGrid topics={visibleTopics} doc={doc} compareDoc={state} compareLabel="Wis." />
       <div className="peer-select">
         <span className="peer-select-label">Compare with {entry.county} County:</span>
         {others.filter((d) => d.county === entry.county).map((d) => (

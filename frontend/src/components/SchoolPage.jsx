@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { loadSchools } from '../lib/data'
 import { ACCENTS } from '../lib/logos'
 import { COLORS, TOPICS } from '../lib/meta'
+import SnapshotGrid from './SnapshotGrid'
 import TopicSection from './TopicSection'
 
 export default function SchoolPage({ districtCode, schoolCode, index, state, docs }) {
@@ -74,6 +75,7 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
         <h2 className="district-title">{school.name}</h2>
         <span className="school-type">{school.type}</span>
       </div>
+      <SnapshotGrid topics={visibleTopics} doc={doc} compareDoc={districtDoc} compareLabel="District" stackCompare />
       <p className="overlay-note">
         Each chart shows {school.name} with the {entry.label} district-wide line
         for context; rate and score charts add Wisconsin. School-level groups
