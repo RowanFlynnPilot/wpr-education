@@ -912,6 +912,29 @@ a {
 .legend-item:hover {
   color: var(--ink);
 }
+.legend-item.primary {
+  color: var(--ink);
+  font-weight: 600;
+}
+.legend-button {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 3px 8px;
+  margin: -3px -8px;
+  cursor: pointer;
+}
+.legend-button.pinned {
+  border-color: var(--line);
+  background: var(--cream);
+  color: var(--ink);
+}
+@media (pointer: coarse), (max-width: 560px) {
+  .legend-button {
+    padding-block: 8px;
+    margin-block: -4px;
+  }
+}
 /* Legend-hover focus dims other series; ease the change */
 .trend-chart path,
 .trend-chart circle,
