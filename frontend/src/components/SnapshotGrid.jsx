@@ -24,8 +24,15 @@ export default function SnapshotGrid({ topics, doc, compareDoc, compareLabel, st
         const other = latestCell(compareDoc, t.id, t.defaultMetric)
         const showOther = other && mine && other.year === mine.year
           && !other.cell.suppressed && meta.kind !== 'count'
+        // Spoken name: the visual tile is stacked spans that would otherwise
+        // read as one run-together string.
+        const value = !mine ? 'no data' : mine.cell.suppressed
+          ? 'suppressed for student privacy' : fmtValue(mine.cell.value, meta.kind)
+        const spoken = `${t.label}: ${value}, ${meta.label}${mine ? `, ${mine.year}` : ''}.`
+          + (showOther ? ` ${compareLabel === 'Wis.' ? 'Wisconsin' : compareLabel} ${fmtValue(other.cell.value, meta.kind)}.` : '')
+          + ' Jump to chart.'
         return (
-          <button key={t.id} className="snapshot-tile" onClick={() => jumpTo(t.id)}>
+          <button key={t.id} className="snapshot-tile" aria-label={spoken} onClick={() => jumpTo(t.id)}>
             <span className="snapshot-label">{t.label}</span>
             <span className="snapshot-value">
               {!mine ? '—' : mine.cell.suppressed ? 'Suppressed' : fmtValue(mine.cell.value, meta.kind)}

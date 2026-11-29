@@ -158,7 +158,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
       )}
 
       {dimension && !subDoc ? (
-        <div className="loading loading-inline">Loading student groups…</div>
+        <div className="loading loading-inline" role="status">Loading student groups…</div>
       ) : (
         <TrendChart
           topicId={topic.id}

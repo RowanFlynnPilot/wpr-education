@@ -63,7 +63,13 @@ const cellValues = (cells) =>
 
 function HeadlineCard({ title, big, sub, spark, onExpand }) {
   return (
-    <button type="button" className="headline-card" onClick={onExpand} aria-haspopup="dialog">
+    <button
+      type="button"
+      className="headline-card"
+      onClick={onExpand}
+      aria-haspopup="dialog"
+      aria-label={`${title}: ${big}. ${sub.replace(/\n/g, ', ')}. Open the full chart.`}
+    >
       <span className="headline-expand" aria-hidden="true">⤢</span>
       <div className="headline-title">{title}</div>
       <div className="headline-big">{big}</div>
@@ -208,7 +214,7 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
       <p className="spark-note">Small lines show the statewide trend (regional total for enrollment) — tap a card for the full chart.</p>
 
       {expanded && (
-        <Suspense fallback={<div className="loading">Loading chart…</div>}>
+        <Suspense fallback={<div className="loading" role="status">Loading chart…</div>}>
           <KpiModal {...expanded} onClose={() => setExpanded(null)} />
         </Suspense>
       )}
@@ -239,6 +245,9 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
+      <p className="visually-hidden" role="status">
+        {q ? `${matches.length} district${matches.length === 1 ? '' : 's'} match` : ''}
+      </p>
       {q && (
         <div className="search-results" role="list">
           {matches.map((d) => (

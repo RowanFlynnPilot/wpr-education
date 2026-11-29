@@ -35,7 +35,7 @@ export default function EmbedPage({ code, topicId, metric, peers, index, state, 
   const topicBreaks = breaksFor(topic.id)
 
   return (
-    <div className="embed-page">
+    <main className="embed-page">
       <div className="embed-head" style={accent ? { borderBottomColor: accent } : undefined}>
         <div className="embed-brand">
           <img className="embed-badge" src={wprBadge} alt="" />
@@ -83,6 +83,6 @@ export default function EmbedPage({ code, topicId, metric, peers, index, state, 
           Explore all districts &amp; topics →
         </a>
       </p>
-    </div>
+    </main>
   )
 }

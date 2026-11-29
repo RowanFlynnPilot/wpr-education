@@ -1161,3 +1161,8 @@ a {
   border-radius: 50%;
   border: 1px solid var(--line);
 }
+
+/* main takes programmatic focus on route changes; no ring for that. */
+main:focus {
+  outline: none;
+}

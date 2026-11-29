@@ -58,7 +58,7 @@ function useHeightReporter() {
   }, [])
 }
 
-const Loading = () => <div className="loading">Loading district data…</div>
+const Loading = () => <div className="loading" role="status">Loading district data…</div>
 
 function ErrorPanel({ error }) {
   console.error(error)
@@ -116,8 +116,23 @@ export default function App() {
       : 'Central Wisconsin School Data — Wausau Pilot & Review'
   }, [entry, route.path])
 
+  // Only the page's own district blocks rendering. Comparison districts
+  // join when their files arrive (validPeers filters on loaded docs), so
+  // toggling a peer never blanks the page, loses scroll, or drops focus.
+  const ready = !!core && (!entry || !!docs[districtCode])
+
+  // After navigating to a different page (not on first load), move focus
+  // to its content once it has rendered — keyboard and screen-reader users
+  // otherwise stay parked on a link that no longer exists. Waits for
+  // `ready` because the page's docs may still be loading at hashchange.
+  const focusedPath = useRef(route.path)
+  useEffect(() => {
+    if (!ready || focusedPath.current === route.path) return
+    focusedPath.current = route.path
+    document.querySelector('main')?.focus({ preventScroll: true })
+  }, [ready, route.path])
+
   if (error) return <div className="app"><ErrorPanel error={error} /></div>
-  const ready = core && needed.every((code) => docs[code])
   if (!ready) return <Loading />
 
   const { index, state } = core
@@ -162,7 +177,7 @@ export default function App() {
           <h1>Central Wisconsin School Data</h1>
         </div>
       </header>
-      <main>
+      <main tabIndex={-1}>
         {entry && !isEmbed && isSchool ? (
           <Suspense fallback={<Loading />}>
             <SchoolPage
