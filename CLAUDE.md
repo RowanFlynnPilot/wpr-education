@@ -277,6 +277,10 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   page fallbacks are tall (`.loading-page`) to keep the footer from
   shifting. Lighthouse (mobile, 2026-11-29): 94-99 performance, 100
   accessibility / best practices / SEO on all four page types.
+- Methodology footer: source, suppression and the break rule stay
+  visible; the break list, definitions, U.S.-line, open enrollment and
+  finance notes sit in `<details>` (1,625px -> 563px tall). They are
+  opened on `beforeprint` so the printed report still carries them all.
 - Print stylesheet produces a report: scorecard + first chart on page
   one, a "Showing: <metric>" line per chart, controls hidden.
 

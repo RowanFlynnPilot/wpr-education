@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import wprBadge from '../assets/wpr-typewriter-badge.png'
 import { BREAKS, TOPICS } from '../lib/meta'
 
@@ -7,8 +8,30 @@ export default function MethodologyFooter({ generated }) {
   const refreshed = new Date(generated).toLocaleDateString('en-US', {
     year: 'numeric', month: 'long', day: 'numeric',
   })
+  // The reference sections are collapsed on screen (the footer used to be
+  // nine paragraphs under every page) but a printed report needs them
+  // all: open them for printing, then put back whatever was closed.
+  const ref = useRef(null)
+  useEffect(() => {
+    let closed = []
+    const open = () => {
+      closed = [...ref.current.querySelectorAll('details:not([open])')]
+      closed.forEach((d) => { d.open = true })
+    }
+    const restore = () => {
+      closed.forEach((d) => { d.open = false })
+      closed = []
+    }
+    window.addEventListener('beforeprint', open)
+    window.addEventListener('afterprint', restore)
+    return () => {
+      window.removeEventListener('beforeprint', open)
+      window.removeEventListener('afterprint', restore)
+    }
+  }, [])
+  const breaks = [...BREAKS].sort((a, b) => a.school_year.localeCompare(b.school_year))
   return (
-    <footer className="methodology">
+    <footer className="methodology" ref={ref}>
       <h2>About this data</h2>
       <p>
         <strong>Source.</strong> Wisconsin Department of Public Instruction,{' '}
@@ -29,19 +52,26 @@ export default function MethodologyFooter({ generated }) {
       </p>
       <p>
         <strong>Changes that break comparisons.</strong> Testing and reporting rules
-        change over time. Markers on the affected charts flag each of these moments:
+        change over time. Numbered markers on the affected charts flag each of
+        these moments, and a year-to-year change is never shown across one that
+        makes the two years incomparable.
       </p>
-      <ul>
-        {[...BREAKS].sort((a, b) => a.school_year.localeCompare(b.school_year)).map((b) => (
-          <li key={b.id}>
-            <strong>{b.school_year} — {b.label}</strong>{' '}
-            <span className="break-topic">({b.topics.map(topicLabel).join(', ')} charts)</span>.{' '}
-            {b.detail.split(' Extend topics')[0]}
-          </li>
-        ))}
-      </ul>
+      <details>
+        <summary>All {breaks.length} changes flagged on the charts</summary>
+        <ul>
+          {breaks.map((b) => (
+            <li key={b.id}>
+              <strong>{b.school_year} — {b.label}</strong>{' '}
+              <span className="break-topic">({b.topics.map(topicLabel).join(', ')} charts)</span>.{' '}
+              {b.detail}
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details>
+        <summary>How each measure is defined</summary>
       <p>
-        <strong>Definitions.</strong> Graduation is the 4-year cohort rate for regular
+        Graduation is the 4-year cohort rate for regular
         diplomas. Dropout rate covers grades 7–12. A student is chronically absent if
         enrolled at least 90 days and present for less than 90% of them. ACT figures
         are the census grade-11 statewide administration (not graduating-class ACT
@@ -51,8 +81,11 @@ export default function MethodologyFooter({ generated }) {
         Advanced Placement exam taken, with "3+" the score colleges commonly
         credit. Enrollment is the certified third-Friday-of-September headcount.
       </p>
+      </details>
+      <details>
+        <summary>Why only some charts have a U.S. line</summary>
       <p>
-        <strong>The U.S. line.</strong> Some charts carry a dotted "United States"
+        Some charts carry a dotted "United States"
         line; most deliberately don't. Graduation gets one because the national
         figure (
         <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_219.46.asp" target="_blank" rel="noreferrer">
@@ -70,8 +103,11 @@ export default function MethodologyFooter({ generated }) {
         than Wisconsin's percentage-based rate. National data also runs one to
         three years behind DPI's, so the U.S. line ends earlier.
       </p>
+      </details>
+      <details>
+        <summary>Open enrollment figures</summary>
       <p>
-        <strong>Open enrollment.</strong> Transfer figures come from DPI's July
+        Transfer figures come from DPI's July
         final aid-payment file (
         <a href="https://dpi.wi.gov/open-enrollment/data/aid-adjustments" target="_blank" rel="noreferrer">
           pupil transfers and aid adjustments
@@ -81,8 +117,11 @@ export default function MethodologyFooter({ generated }) {
         transfers aren't necessarily to or from its neighbors — statewide
         virtual charter schools draw students from anywhere in Wisconsin.
       </p>
+      </details>
+      <details>
+        <summary>Finance and referenda figures</summary>
       <p>
-        <strong>Finance.</strong> Cost per member sums the audited cost categories
+        Cost per member sums the audited cost categories
         in DPI's{' '}
         <a href="https://dpi.wi.gov/sfs/statistical/cost-revenue/section-d" target="_blank" rel="noreferrer">
           comparative cost data
@@ -95,7 +134,8 @@ export default function MethodologyFooter({ generated }) {
         </a>
         . Membership counts differ from enrollment headcounts — don't mix the two.
       </p>
-      <p>
+      </details>
+      <p className="methodology-last">
         <strong>Logos.</strong> School logos are the districts' own marks, shown
         small for identification only, from each district's official website.
       </p>

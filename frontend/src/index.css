@@ -1290,6 +1290,24 @@ a {
   flex-direction: column;
   gap: 6px;
 }
+.methodology details {
+  border-top: 1px solid var(--line);
+}
+.methodology summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 9px 0;
+}
+.methodology summary:hover {
+  color: var(--teal-dark);
+}
+.methodology details[open] {
+  padding-bottom: 10px;
+}
+.methodology .methodology-last {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
 .methodology .credit {
   display: flex;
   align-items: center;
