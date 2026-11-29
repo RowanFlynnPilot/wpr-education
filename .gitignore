@@ -2,3 +2,6 @@ __pycache__/
 pipeline/raw/
 frontend/node_modules/
 frontend/dist/
+
+# Local-only kickoff prompt; never meant for the repo
+claude-code-initial-prompt.md
