@@ -22,7 +22,7 @@ const typeRank = (t) => {
   return i === -1 ? TYPE_ORDER.length : i
 }
 
-export default function DistrictPage({ code, peers, index, state, docs }) {
+export default function DistrictPage({ code, peers, failedPeerLabels = [], onRetryPeers, index, state, docs }) {
   const doc = docs[code]
   const entry = index.districts.find((d) => d.dpi_code === code)
   const others = index.districts.filter((d) => d.dpi_code !== code)
@@ -139,6 +139,12 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
           <span className="peer-select-label">Similar size in the region:</span>
           {similar.map((d) => peerPill(d, `${d.label} (${d.county})`))}
         </div>
+      )}
+      {failedPeerLabels.length > 0 && (
+        <p className="peer-cap peer-failed" role="alert">
+          Couldn't load {failedPeerLabels.join(', ')} for comparison.{' '}
+          <button className="peer-clear" onClick={onRetryPeers}>Try again</button>
+        </p>
       )}
       {atCap && (
         <p className="peer-cap" role="status">

@@ -32,8 +32,10 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
   useEffect(() => {
     if (school) {
       document.title = `${school.name} — ${entry.label} — Central Wisconsin School Data`
+    } else if (schoolsDoc) {
+      document.title = 'School not found — Central Wisconsin School Data'
     }
-  }, [school, entry.label])
+  }, [school, schoolsDoc, entry.label])
 
   if (error) return <ErrorPanel error={error} title="Couldn't load the school data" />
   if (!schoolsDoc) return <div className="loading loading-page" role="status">Loading school data…</div>

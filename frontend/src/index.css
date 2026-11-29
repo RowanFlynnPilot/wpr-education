@@ -1146,6 +1146,24 @@ a {
   font-size: 13.5px;
   margin: 0 0 12px;
 }
+/* A wrong link is not a failure: neutral rule, not the rust one. */
+.error-panel-notfound {
+  border-left-color: var(--teal-dark);
+}
+.error-panel a.pill {
+  display: inline-block;
+  text-decoration: none;
+}
+.error-panel .error-detail {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.peer-failed {
+  color: var(--ink);
+}
 
 /* Per-chart data table */
 .visually-hidden {

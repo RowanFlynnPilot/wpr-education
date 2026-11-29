@@ -6,7 +6,7 @@ import { ACCENTS } from '../lib/logos'
 import { COLORS, TOPICS, breaksFor, fmtYear, sourceFor } from '../lib/meta'
 import { buildSeriesList } from '../lib/series'
 import ChartLegend from './ChartLegend'
-import ErrorPanel from './ErrorPanel'
+import ErrorPanel, { NotFoundPanel } from './ErrorPanel'
 import TrendChart from './TrendChart'
 
 // Story mode: one district, one topic, one chart, minimal chrome — made to
@@ -14,7 +14,7 @@ import TrendChart from './TrendChart'
 // Route: #/embed/{dpi_code}/{topic}?metric=...&peers=...
 // With ?school={school_code} the chart is that school's, with its district
 // as the comparison line (same rules as the school page).
-export default function EmbedPage({ code, topicId, metric, schoolCode, peers, index, state, docs }) {
+export default function EmbedPage({ code, topicId, metric, schoolCode, peers, failedPeerLabels = [], index, state, docs }) {
   const [schoolsDoc, setSchoolsDoc] = useState(null)
   const [schoolError, setSchoolError] = useState(null)
   useEffect(() => {
@@ -29,15 +29,30 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, in
   const meta = topic.metrics[chosenMetric]
   const entry = index.districts.find((d) => d.dpi_code === code)
   const school = schoolCode ? schoolsDoc?.schools?.[schoolCode] : null
+  const toolHref = `${window.location.pathname}#/${code}`
   if (schoolCode && schoolError) return <ErrorPanel error={schoolError} title="Couldn't load the school data" />
   if (schoolCode && !schoolsDoc) return <div className="loading" role="status">Loading school data…</div>
   if (schoolCode && !school) {
-    return <div className="error-panel" role="alert"><h2>School not found</h2></div>
+    return (
+      <NotFoundPanel title="School not found" href={toolHref} linkLabel={`Open ${entry.label} in the full tool`} newTab>
+        No school with code {schoolCode} in {entry.label} School District.
+      </NotFoundPanel>
+    )
   }
   const doc = school
     ? { district: { dpi_code: schoolCode, dpi_name: school.name }, topics: school.topics }
     : docs[code]
   const subjectLabel = school ? school.name : entry.label
+  // A real topic this district or school simply has no rows for (no AP
+  // program, a K-8 district and graduation): say so, don't draw an empty chart.
+  if (Object.keys(doc.topics[topic.id] ?? {}).length === 0) {
+    return (
+      <NotFoundPanel title={`No ${topic.label} data for ${subjectLabel}`} href={toolHref} linkLabel={`Open ${entry.label} in the full tool`} newTab>
+        DPI publishes no {topic.label} figures for {subjectLabel}, so there
+        is no chart to show.
+      </NotFoundPanel>
+    )
+  }
 
   const others = index.districts.filter((d) => d.dpi_code !== code)
   const peerColorOf = (peerCode) =>
@@ -90,6 +105,12 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, in
       {supYears.length > 0 && (
         <p className="suppression-note">
           {subjectLabel} data for {supYears.join(', ')}: <strong>suppressed for student privacy</strong>.
+        </p>
+      )}
+
+      {failedPeerLabels.length > 0 && (
+        <p className="suppression-note" role="alert">
+          Couldn't load {failedPeerLabels.join(', ')} for comparison — reload the page to try again.
         </p>
       )}
 

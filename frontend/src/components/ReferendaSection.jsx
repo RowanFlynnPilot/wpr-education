@@ -1,8 +1,8 @@
 // Referenda history table for one district — every school-funding ballot
 // question since 1990 from DPI's WiSFPR database. An event list, not a
 // trend chart; upcoming votes (status "Before the Vote Date") are shown
-// as scheduled. Loads lazily; a load failure hides the section (the
-// district page is complete without it).
+// as scheduled. Loads lazily; a load failure shows a retry note in the
+// section's place (a silently missing section reads as "no referenda").
 import { useEffect, useState } from 'react'
 import { loadReferenda } from '../lib/data'
 import { fmtValue } from '../lib/meta'
@@ -62,13 +62,31 @@ const today = () => {
 
 export default function ReferendaSection({ code, districtLabel }) {
   const [doc, setDoc] = useState(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let alive = true
     setDoc(null)
-    loadReferenda(code).then((d) => alive && setDoc(d), console.error)
+    setFailed(false)
+    loadReferenda(code).then(
+      (d) => alive && setDoc(d),
+      (e) => { console.error(e); if (alive) setFailed(true) },
+    )
     return () => { alive = false }
-  }, [code])
+  }, [code, attempt])
 
+  // A failed load is not "no referenda": say the section is missing.
+  if (failed) {
+    return (
+      <section className="topic-section" id="referenda">
+        <div className="topic-head"><div><h3>Referenda</h3></div></div>
+        <p className="derived-note" role="alert">
+          Couldn't load the referenda history just now.{' '}
+          <button className="peer-clear" onClick={() => setAttempt((n) => n + 1)}>Try again</button>
+        </p>
+      </section>
+    )
+  }
   if (!doc || !doc.referenda.length) return null
   const events = [...doc.referenda].reverse() // newest first
   const asOf = today()

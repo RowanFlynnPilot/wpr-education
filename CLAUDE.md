@@ -284,6 +284,16 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   visible; the break list, definitions, U.S.-line, open enrollment and
   finance notes sit in `<details>` (1,625px -> 563px tall). They are
   opened on `beforeprint` so the printed report still carries them all.
+- Error states (`components/ErrorPanel.jsx`, `lib/errors.js`): three
+  failure tiers — index/state missing is fatal (masthead still renders);
+  a district file failing breaks that page only and clears on
+  navigation; a comparison district or the referenda file failing shows
+  an inline note with "Try again". Links to a district, school, page,
+  embed topic or embed metric that doesn't exist get a "not found" panel
+  — never a silent fall-through to the landing page or to a different
+  chart. An `ErrorBoundary` (keyed by route) catches render crashes and
+  lazy-chunk failures; a chunk that vanished in a redeploy is reported
+  as "needs a reload".
 - Print stylesheet produces a report: scorecard + first chart on page
   one, a "Showing: <metric>" line per chart, controls hidden.
 
