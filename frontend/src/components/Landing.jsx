@@ -1,4 +1,5 @@
-import { Suspense, lazy, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
+import { loadDocs } from '../lib/data'
 import { COLORS, TOPICS, fmtValue, fmtYear } from '../lib/meta'
 import { ACCENTS, LOGOS } from '../lib/logos'
 import { NATIONAL_DOC, metricSeries } from '../lib/series'
@@ -90,6 +91,21 @@ export default function Landing({ index, state, county }) {
   const districts = index.districts
   const [expanded, setExpanded] = useState(null)
   const [query, setQuery] = useState('')
+
+  // Warm the district page while the reader is still choosing: its code
+  // (incl. the chart library, ~108KB gzipped) loads when the browser is
+  // idle, and a district's data file loads the moment a card is hovered,
+  // focused or touched. Both are cached, so the click itself is instant.
+  useEffect(() => {
+    const warm = () => { import('./DistrictPage'); import('./TrendChart') }
+    if ('requestIdleCallback' in window) {
+      const id = requestIdleCallback(warm, { timeout: 4000 })
+      return () => cancelIdleCallback(id)
+    }
+    const t = setTimeout(warm, 2500)
+    return () => clearTimeout(t)
+  }, [])
+  const warmDistrict = (code) => () => { loadDocs([code]).catch(() => {}) }
 
   // Name matches first (starts-with before contains); county matches only
   // on prefix, so "ath" finds Athens without dragging in all of Marathon.
@@ -283,6 +299,9 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
                     key={d.dpi_code}
                     className="district-card"
                     href={`#/${d.dpi_code}`}
+                    onPointerEnter={warmDistrict(d.dpi_code)}
+                    onFocus={warmDistrict(d.dpi_code)}
+                    onTouchStart={warmDistrict(d.dpi_code)}
                     style={ACCENTS[d.dpi_code] ? { borderLeftColor: ACCENTS[d.dpi_code] } : undefined}
                   >
                     <div className="district-card-head">

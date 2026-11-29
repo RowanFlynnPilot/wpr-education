@@ -4,16 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%233A867C'/%3E%3Cpolyline points='13,44 25,31 34,37 51,19' fill='none' stroke='%23F6F2E9' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='51' cy='19' r='4' fill='%23F6F2E9'/%3E%3C/svg%3E" />
-    <meta name="description" content="ACT scores, graduation, dropouts, absenteeism and enrollment for school districts across Marathon County and central Wisconsin, from certified DPI data. A Wausau Pilot & Review tracker." />
+    <meta name="description" content="Test scores, graduation, attendance, enrollment, spending and referendum history for 47 school districts and their schools across central Wisconsin, from Wisconsin DPI data. A Wausau Pilot &amp; Review tracker." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wausau Pilot &amp; Review" />
     <meta property="og:title" content="Central Wisconsin School Data" />
-    <meta property="og:description" content="ACT scores, graduation, dropouts, attendance and enrollment for 47 school districts across nine central Wisconsin counties, compared with Wisconsin. From certified DPI data." />
+    <meta property="og:description" content="Test scores, graduation, attendance, enrollment, spending and referendum history for 47 school districts and their schools across nine central Wisconsin counties, compared with Wisconsin." />
     <meta property="og:url" content="https://rowanflynnpilot.github.io/wpr-education/" />
     <meta property="og:image" content="https://rowanflynnpilot.github.io/wpr-education/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Start the two always-needed data files and the two above-the-fold
+         fonts downloading alongside the JS instead of after it runs. -->
+    <link rel="preload" as="fetch" href="./index.json" crossorigin />
+    <link rel="preload" as="fetch" href="./state.json" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/fraunces-600.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/public-sans-400.woff2" crossorigin />
     <title>Central Wisconsin School Data — Wausau Pilot &amp; Review</title>
   </head>
   <body>
