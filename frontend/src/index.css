@@ -161,13 +161,32 @@ a {
 }
 
 /* Masthead */
+/* WPR flag: seal + wordmark + tagline, tool title beneath, closed by the
+   newspaper double rule (thick over thin) every WPR surface carries. */
 .masthead {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
-  border-bottom: 3px solid var(--teal);
+  border-bottom: 4px solid var(--teal);
   padding: 6px 0 12px;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
+}
+.masthead::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  border-bottom: 1px solid var(--teal);
+}
+.masthead-tagline {
+  margin: 0 0 3px;
+  font-family: var(--body);
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 .masthead-badge {
   flex: none;
@@ -335,6 +354,58 @@ a {
 .search-empty {
   font-size: 12.5px;
   color: var(--muted);
+}
+/* District "At a glance": headline number per topic, doubling as jump nav. */
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.snapshot-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px 8px;
+  cursor: pointer;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+.snapshot-tile:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+.snapshot-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.snapshot-value {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--teal-dark);
+  line-height: 1.2;
+}
+.snapshot-sub {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .snapshot-tile {
+    transition: none;
+  }
+  .snapshot-tile:hover {
+    transform: none;
+  }
 }
 .school-pill {
   display: inline-flex;
@@ -586,9 +657,10 @@ a {
   cursor: pointer;
   min-height: 38px; /* comfortable touch target in the iframe */
 }
+/* teal-dark, not teal: white 11.5px text on #3a867c is 4.3:1 (under AA). */
 .pill.active {
-  background: var(--teal);
-  border-color: var(--teal);
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
   color: #fff;
 }
 

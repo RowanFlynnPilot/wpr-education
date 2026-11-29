@@ -149,12 +149,16 @@ export default function App() {
           target="_blank"
           rel="noreferrer"
           className="masthead-badge"
-          aria-label="Wausau Pilot & Review"
+          aria-hidden="true"
+          tabIndex={-1}
         >
           <img src={wprBadge} alt="" />
         </a>
         <div className="masthead-text">
-          <img className="masthead-wordmark" src={wprWordmark} alt="Wausau Pilot & Review" />
+          <a href="https://wausaupilotandreview.com" target="_blank" rel="noreferrer">
+            <img className="masthead-wordmark" src={wprWordmark} alt="Wausau Pilot & Review" />
+          </a>
+          <p className="masthead-tagline">Where Locals Look First For News</p>
           <h1>Central Wisconsin School Data</h1>
         </div>
       </header>

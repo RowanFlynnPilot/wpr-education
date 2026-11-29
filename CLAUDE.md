@@ -219,7 +219,19 @@ enrollment, finance, referenda + school-level data added 2026-08-22).
 React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
 
 - WPR design system: teal `#3A867C`, cream `#F6F2E9`, Fraunces (display),
-  Public Sans (body), JetBrains Mono (data).
+  Public Sans (body), JetBrains Mono (data) — the "Follow the Money"
+  system in the `wpr-brand` skill. Brand invariants applied 2026-11-28:
+  flag (seal + linked wordmark + the exact tagline "Where Locals Look
+  First For News"), thick-over-thin double rule under it, and a footer
+  with provenance, a DPI non-affiliation line, and
+  `Wausau Pilot & Review · 715-301-5539`.
+- District pages open with an "At a glance" snapshot grid (each visible
+  topic's default metric, latest year, with Wisconsin's figure where the
+  state doc has one) that doubles as the jump nav. Deliberately neutral —
+  no good/bad coloring, since higher is worse for some metrics.
+- Contrast: white text sits on `--teal-dark`, never `--teal` (4.3:1 at
+  pill size); active peer pills darken the peer color with `color-mix`
+  rather than changing the chart palette.
 - Core view: district page with per-topic trend charts — selected district vs.
   statewide vs. selectable county peers.
 - School pages (`#/{dpi_code}/school/{school_code}`): same topic sections

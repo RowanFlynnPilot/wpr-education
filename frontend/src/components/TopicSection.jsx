@@ -12,7 +12,7 @@ import ChartLegend from './ChartLegend'
 import ChartModal from './ChartModal'
 import TrendChart from './TrendChart'
 
-function latestCell(doc, topicId, metric) {
+export function latestCell(doc, topicId, metric) {
   const years = doc.topics[topicId] ?? {}
   const have = Object.keys(years).filter((y) => metric in years[y]).sort()
   if (!have.length) return null

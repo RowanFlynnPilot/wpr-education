@@ -94,8 +94,12 @@ export default function MethodologyFooter({ generated }) {
       <p className="credit">
         <img className="credit-badge" src={wprBadge} alt="" />
         <span>
-          A <a href="https://wausaupilotandreview.com" target="_blank" rel="noreferrer">Wausau Pilot &amp; Review</a>{' '}
-          project — more news, less fluff, all local. Code and data are public on{' '}
+          Data via Wisconsin DPI public files · refreshed twice a year. Not
+          affiliated with or endorsed by the Wisconsin Department of Public
+          Instruction or any school district shown.
+          <br />
+          <a href="https://wausaupilotandreview.com" target="_blank" rel="noreferrer">Wausau Pilot &amp; Review</a>{' '}
+          · 715-301-5539 · Code and data are public on{' '}
           <a href="https://github.com/RowanFlynnPilot/wpr-education" target="_blank" rel="noreferrer">GitHub</a>.
         </span>
       </p>

@@ -1,7 +1,21 @@
 import { ACCENTS, LOGOS } from '../lib/logos'
-import { COLORS, TOPICS } from '../lib/meta'
+import { COLORS, TOPICS, fmtValue, fmtYear } from '../lib/meta'
 import ReferendaSection from './ReferendaSection'
-import TopicSection from './TopicSection'
+import TopicSection, { latestCell } from './TopicSection'
+
+// Active peer pills carry white text, and several peer line colors are
+// under AA as a fill at 11.5px — darken the fill (same hue) rather than
+// touching the chart palette.
+const peerPillStyle = (color) => {
+  const fill = `color-mix(in srgb, ${color} 76%, #000)`
+  return { background: fill, borderColor: fill }
+}
+
+const jumpTo = (id) =>
+  document.getElementById(id)?.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: 'start',
+  })
 
 // School-type display order for the schools nav.
 const TYPE_ORDER = ['Elementary School', 'Middle School', 'Junior High School',
@@ -56,19 +70,30 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
         )}
         <h2 className="district-title">{entry.label} School District</h2>
       </div>
-      <nav className="topic-nav" aria-label="Jump to topic">
-        {visibleTopics.map((t) => (
-          <button
-            key={t.id}
-            className="pill topic-chip"
-            onClick={() => document.getElementById(t.id)?.scrollIntoView({
-              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-              block: 'start',
-            })}
-          >
-            {t.label}
-          </button>
-        ))}
+      {/* At a glance: each topic's headline number next to Wisconsin's,
+          doubling as the jump nav. Deliberately neutral — no good/bad
+          coloring, since "higher" is worse for some metrics. */}
+      <nav className="snapshot-grid" aria-label="At a glance — jump to topic">
+        {visibleTopics.map((t) => {
+          const meta = t.metrics[t.defaultMetric]
+          const mine = latestCell(doc, t.id, t.defaultMetric)
+          const wi = latestCell(state, t.id, t.defaultMetric)
+          const showWi = wi && mine && wi.year === mine.year && !wi.cell.suppressed && meta.kind !== 'count'
+          return (
+            <button key={t.id} className="snapshot-tile" onClick={() => jumpTo(t.id)}>
+              <span className="snapshot-label">{t.label}</span>
+              <span className="snapshot-value">
+                {!mine ? '—' : mine.cell.suppressed ? 'Suppressed' : fmtValue(mine.cell.value, meta.kind)}
+              </span>
+              <span className="snapshot-sub">
+                {meta.label}
+                <br />
+                {mine ? fmtYear(mine.year) : ''}
+                {showWi && ` · Wis. ${fmtValue(wi.cell.value, meta.kind)}`}
+              </span>
+            </button>
+          )
+        })}
       </nav>
       <div className="peer-select">
         <span className="peer-select-label">Compare with {entry.county} County:</span>
@@ -77,7 +102,7 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
             key={d.dpi_code}
             className={`pill peer-pill${peers.includes(d.dpi_code) ? ' active' : ''}`}
             aria-pressed={peers.includes(d.dpi_code)}
-            style={peers.includes(d.dpi_code) ? { background: peerColorOf(d.dpi_code), borderColor: peerColorOf(d.dpi_code) } : undefined}
+            style={peers.includes(d.dpi_code) ? peerPillStyle(peerColorOf(d.dpi_code)) : undefined}
             onClick={() => togglePeer(d.dpi_code)}
           >
             {d.label}
@@ -99,7 +124,7 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
                   key={d.dpi_code}
                   className={`pill peer-pill${peers.includes(d.dpi_code) ? ' active' : ''}`}
                   aria-pressed={peers.includes(d.dpi_code)}
-                  style={peers.includes(d.dpi_code) ? { background: peerColorOf(d.dpi_code), borderColor: peerColorOf(d.dpi_code) } : undefined}
+                  style={peers.includes(d.dpi_code) ? peerPillStyle(peerColorOf(d.dpi_code)) : undefined}
                   onClick={() => togglePeer(d.dpi_code)}
                 >
                   {d.label}
@@ -122,6 +147,7 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
                 title={stale ? `No longer reporting — data through ${last}` : undefined}
               >
                 {s.name}
+                {stale && <span className="visually-hidden"> (no longer reporting; data through {last})</span>}
               </a>
             )
           })}
