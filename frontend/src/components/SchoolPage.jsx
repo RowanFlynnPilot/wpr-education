@@ -78,7 +78,7 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
       <SnapshotGrid topics={visibleTopics} doc={doc} compareDoc={districtDoc} compareLabel="District" stackCompare />
       <p className="overlay-note">
         Each chart shows {school.name} with the {entry.label} district-wide line
-        for context; rate and score charts add Wisconsin. School-level groups
+        for context (raw counts show the school alone); rate and score charts add Wisconsin. School-level groups
         are small, so expect more privacy suppression than district views.
       </p>
 
@@ -91,6 +91,7 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
           peerDocs={peerDocs}
           peerColorOf={peerColorOf}
           subgroupCode={null}
+          isSchool
           modalSubtitle={`${school.name} · ${entry.label} School District · ${topic.sublabel}`}
         />
       ))}

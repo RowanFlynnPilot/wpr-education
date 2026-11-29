@@ -35,8 +35,11 @@ function StatBlock({ title, stat, kind }) {
 // subgroupCode: which subgroup file backs the "Break out by" pills —
 // null disables them (school pages: subgroup files are district-level).
 // modalSubtitle: expanded-chart subtitle; defaults to the district form.
+// isSchool: the primary line is a school and the one "peer" is its district —
+// raw-count charts then drop the district line (7,590 students would
+// flatten a 291-student school) and the statewide count stat.
 export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColorOf,
-                                       subgroupCode, modalSubtitle }) {
+                                       subgroupCode, modalSubtitle, isSchool = false }) {
   const [metric, setMetric] = useState(topic.defaultMetric)
   const [expanded, setExpanded] = useState(false)
   const [focusKey, setFocusKey] = useState(null)
@@ -67,7 +70,10 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
   const groupMode = dimension && subDoc
   const seriesList = groupMode
     ? buildGroupSeriesList({ topic, metric, subDoc, dimension })
-    : buildSeriesList({ topic, metric, doc, stateDoc, peerDocs, peerColorOf })
+    : buildSeriesList({
+        topic, metric, doc, stateDoc, peerColorOf,
+        peerDocs: isSchool && meta.kind === 'count' ? [] : peerDocs,
+      })
   // Compare-districts mode draws state -> peers -> district, so the legend
   // reverses to read district-first; group mode is already in display order.
   const legendList = groupMode ? seriesList : [...seriesList].reverse()
@@ -100,7 +106,9 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         </div>
         <div className="topic-stats">
           <StatBlock title={doc.district.dpi_name} stat={districtStat} kind={defaultMeta.kind} />
-          <StatBlock title="Wisconsin" stat={stateStat} kind={defaultMeta.kind} />
+          {!(isSchool && defaultMeta.kind === 'count') && (
+            <StatBlock title="Wisconsin" stat={stateStat} kind={defaultMeta.kind} />
+          )}
         </div>
       </div>
 
@@ -253,7 +261,9 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         <p className="derived-note">
           {groupMode
             ? "Percent change is computed against each group's own first year of data."
-            : `Percent change is computed against each district's own first year of data (${fmtYear('2005-06')} for every district shown and the state).`}
+            : isSchool
+              ? "Percent change is computed against each line's own first year of data — the school's first reported year, which can be later than the district's."
+              : `Percent change is computed against each district's own first year of data (${fmtYear('2005-06')} for every district shown and the state).`}
         </p>
       )}
 
