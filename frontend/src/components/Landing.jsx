@@ -127,10 +127,12 @@ export default function Landing({ index, state, county }) {
   return (
     <div className="landing">
       <p className="lede">
-        How are central Wisconsin's public schools doing? Explore ACT scores,
-        graduation, dropouts, attendance and enrollment for {districts.length} districts
-        across Marathon County and its eight neighbors — every number from
-        certified Wisconsin DPI data, compared against the statewide picture.
+        How are central Wisconsin's public schools doing? Explore test scores
+        from third grade through the ACT, graduation, attendance, enrollment,
+        spending and referendum history for {districts.length} districts — and
+        their individual schools — across Marathon County and its eight
+        neighbors. Every number comes from Wisconsin DPI data, set against the
+        statewide picture.
       </p>
 
       <div className="headline-grid">
@@ -155,7 +157,8 @@ export default function Landing({ index, state, county }) {
           <HeadlineCard
             title={`ACT composite (${fmtYear(act.year)})`}
             big={`${fmtValue(act.min, 'score')}–${fmtValue(act.max, 'score')}`}
-            sub={`regional range · statewide ${fmtLatest(stateLatest(state, 'act', 'composite_avg'), 'score')}`}
+            sub={`regional range
+Wisconsin ${fmtLatest(stateLatest(state, 'act', 'composite_avg'), 'score')}`}
             spark={stateTrend(state, 'act', 'composite_avg')}
             onExpand={() => setExpanded({
               title: 'ACT composite — Wisconsin',
@@ -170,7 +173,8 @@ export default function Landing({ index, state, county }) {
           <HeadlineCard
             title={`4-year graduation (${fmtYear(grad.year)})`}
             big={`${fmtValue(grad.min, 'percent')}–${fmtValue(grad.max, 'percent')}`}
-            sub={`regional range · statewide ${fmtLatest(stateLatest(state, 'graduation', 'grad_rate_4yr'), 'percent')}`}
+            sub={`regional range
+Wisconsin ${fmtLatest(stateLatest(state, 'graduation', 'grad_rate_4yr'), 'percent')}`}
             spark={stateTrend(state, 'graduation', 'grad_rate_4yr')}
             onExpand={() => setExpanded({
               title: '4-year graduation — Wisconsin & U.S.',
@@ -188,7 +192,8 @@ export default function Landing({ index, state, county }) {
           <HeadlineCard
             title={`Chronically absent (${fmtYear(abs.year)})`}
             big={`${fmtValue(abs.min, 'percent')}–${fmtValue(abs.max, 'percent')}`}
-            sub={`regional range · statewide ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rate'), 'percent')}`}
+            sub={`regional range
+Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rate'), 'percent')}`}
             spark={stateTrend(state, 'absenteeism', 'chronic_absenteeism_rate')}
             onExpand={() => setExpanded({
               title: 'Chronic absenteeism — Wisconsin',
