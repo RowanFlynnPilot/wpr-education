@@ -3,7 +3,7 @@
     "dpi_code": "2639",
     "dpi_name": "Iola-Scandinavia"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1753,6 +1753,32 @@
         },
         "net_aid": {
           "value": -646716.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 40.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 125.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -85.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 381554.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1189786.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -808232.0,
           "suppressed": false
         }
       }

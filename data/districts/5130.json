@@ -3,7 +3,7 @@
     "dpi_code": "5130",
     "dpi_name": "Sevastopol"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": 625179.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 158.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 84.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 74.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1638111.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 824297.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 813814.0,
           "suppressed": false
         }
       }

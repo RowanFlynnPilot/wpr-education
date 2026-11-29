@@ -3,7 +3,7 @@
     "dpi_code": "2460",
     "dpi_name": "Hartland-Lakeside J3"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -949,6 +949,32 @@
         },
         "net_aid": {
           "value": -385969.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 119.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 129.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -10.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1077509.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1220587.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -143078.0,
           "suppressed": false
         }
       }

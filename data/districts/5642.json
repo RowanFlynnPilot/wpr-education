@@ -3,7 +3,7 @@
     "dpi_code": "5642",
     "dpi_name": "Sturgeon Bay"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -428844.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 169.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 217.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -48.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1696947.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 2202030.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -505083.0,
           "suppressed": false
         }
       }

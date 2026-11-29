@@ -3,7 +3,7 @@
     "dpi_code": "0070",
     "dpi_name": "Algoma"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -306214.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 40.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 81.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -41.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 395399.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 810998.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -415599.0,
           "suppressed": false
         }
       }

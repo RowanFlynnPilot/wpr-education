@@ -3,7 +3,7 @@
     "dpi_code": "2128",
     "dpi_name": "Gillett"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1865,6 +1865,32 @@
         },
         "net_aid": {
           "value": -387350.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 31.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 83.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -52.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 279937.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 757959.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -478022.0,
           "suppressed": false
         }
       }

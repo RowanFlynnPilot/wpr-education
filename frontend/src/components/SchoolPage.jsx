@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react'
 import { loadSchools } from '../lib/data'
 import { ACCENTS } from '../lib/logos'
-import { COLORS, TOPICS } from '../lib/meta'
+import { COLORS, TOPICS, fmtYear } from '../lib/meta'
 import ErrorPanel from './ErrorPanel'
 import SnapshotGrid from './SnapshotGrid'
 import TopicSection from './TopicSection'
@@ -58,6 +58,20 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
   const peerColorOf = () => COLORS.peers[0]
   const visibleTopics = TOPICS.filter((t) => Object.keys(school.topics[t.id] ?? {}).length > 0)
 
+  // Sibling schools, for switching without a trip back to the district
+  // page. A school whose data ends before the district's newest year has
+  // closed (or been renamed): say so on its page and park it in its own
+  // group in the switcher.
+  const lastYearOf = (sc) =>
+    Object.values(sc.topics).flatMap((years) => Object.keys(years)).sort().at(-1)
+  const siblings = Object.entries(schoolsDoc.schools)
+    .map(([scode, sc]) => ({ scode, name: sc.name, last: lastYearOf(sc) }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+  const newestYear = siblings.map((x) => x.last).sort().at(-1)
+  const closedThrough = lastYearOf(school) < newestYear ? lastYearOf(school) : null
+  const openSiblings = siblings.filter((x) => x.last === newestYear)
+  const closedSiblings = siblings.filter((x) => x.last < newestYear)
+
   return (
     <div className="district-page">
       <a className="back-link" href={`#/${districtCode}`}>← {entry.label} School District</a>
@@ -68,6 +82,34 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
         <h2 className="district-title">{school.name}</h2>
         <span className="school-type">{school.type}</span>
       </div>
+      {closedThrough && (
+        <p className="suppression-note">
+          <strong>This school is no longer reporting.</strong> Its data ends
+          in {fmtYear(closedThrough)} — it has closed, merged or been renamed.
+          The charts below are its history.
+        </p>
+      )}
+      {siblings.length > 1 && (
+        <div className="county-picker school-switch">
+          <label htmlFor="school-switch">Switch school</label>
+          <select
+            id="school-switch"
+            value={schoolCode}
+            onChange={(e) => { window.location.hash = `#/${districtCode}/school/${e.target.value}` }}
+          >
+            <optgroup label={`${entry.label} schools`}>
+              {openSiblings.map((x) => <option key={x.scode} value={x.scode}>{x.name}</option>)}
+            </optgroup>
+            {closedSiblings.length > 0 && (
+              <optgroup label="No longer reporting">
+                {closedSiblings.map((x) => (
+                  <option key={x.scode} value={x.scode}>{x.name} (through {x.last})</option>
+                ))}
+              </optgroup>
+            )}
+          </select>
+        </div>
+      )}
       <SnapshotGrid topics={visibleTopics} doc={doc} compareDoc={districtDoc} compareLabel="District" stackCompare />
       <p className="overlay-note">
         Each chart shows {school.name} with the {entry.label} district-wide line
@@ -77,7 +119,7 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
 
       {visibleTopics.map((topic) => (
         <TopicSection
-          key={topic.id}
+          key={`${schoolCode}-${topic.id}`}
           topic={topic}
           doc={doc}
           stateDoc={state}

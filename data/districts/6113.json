@@ -3,7 +3,7 @@
     "dpi_code": "6113",
     "dpi_name": "Waterford Graded J1"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -949,6 +949,32 @@
         },
         "net_aid": {
           "value": 649707.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 132.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 126.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 6.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1332926.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1141882.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 191044.0,
           "suppressed": false
         }
       }

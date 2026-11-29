@@ -3,7 +3,7 @@
     "dpi_code": "0105",
     "dpi_name": "Almond-Bancroft"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1865,6 +1865,32 @@
         },
         "net_aid": {
           "value": -595314.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 33.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 121.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -88.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 322258.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1160519.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -838261.0,
           "suppressed": false
         }
       }

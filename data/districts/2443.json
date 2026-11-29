@@ -3,7 +3,7 @@
     "dpi_code": "2443",
     "dpi_name": "Hartford J1"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -949,6 +949,32 @@
         },
         "net_aid": {
           "value": -2903728.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 55.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 408.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -353.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 522781.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 3921153.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -3398372.0,
           "suppressed": false
         }
       }

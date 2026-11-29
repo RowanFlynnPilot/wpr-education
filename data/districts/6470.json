@@ -3,7 +3,7 @@
     "dpi_code": "6470",
     "dpi_name": "Whitnall"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": 2581640.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 446.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 180.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 266.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 4468051.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1785787.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 2682264.0,
           "suppressed": false
         }
       }

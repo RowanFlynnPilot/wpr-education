@@ -3,7 +3,7 @@
     "dpi_code": "2885",
     "dpi_name": "Lake Geneva J1"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -933,6 +933,32 @@
         },
         "net_aid": {
           "value": 313185.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 271.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 256.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 15.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 2573454.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 2504990.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 68464.0,
           "suppressed": false
         }
       }

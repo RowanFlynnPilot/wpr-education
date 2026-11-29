@@ -106,13 +106,16 @@ export default function App() {
     // school -> district must reset it even though `entry` is unchanged.
     // A county deep link (#/?county=Wood) names the county, so bookmarks
     // and shared links are distinguishable.
+    // School pages title themselves (school name); setting the district
+    // title here would overwrite it when switching between schools.
+    if (isSchool && entry) return
     const countyView = !entry && core?.index.districts.some((d) => d.county === route.county)
     document.title = entry
       ? `${entry.label} — Central Wisconsin School Data`
       : countyView
         ? `${route.county} County — Central Wisconsin School Data`
         : 'Central Wisconsin School Data — Wausau Pilot & Review'
-  }, [entry, route.path, route.county, core])
+  }, [entry, route.path, route.county, core, isSchool])
 
   // Only the page's own district blocks rendering. Comparison districts
   // join when their files arrive (validPeers filters on loaded docs), so

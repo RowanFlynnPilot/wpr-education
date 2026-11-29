@@ -3,7 +3,7 @@
     "dpi_code": "5258",
     "dpi_name": "Sharon J11"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -933,6 +933,32 @@
         },
         "net_aid": {
           "value": -194864.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 20.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 49.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -29.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 182095.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 455837.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -273742.0,
           "suppressed": false
         }
       }

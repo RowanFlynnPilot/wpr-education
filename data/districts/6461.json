@@ -3,7 +3,7 @@
     "dpi_code": "6461",
     "dpi_name": "Whitewater Unified"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -1851680.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 57.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 276.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -219.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 547264.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 2722876.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -2175612.0,
           "suppressed": false
         }
       }

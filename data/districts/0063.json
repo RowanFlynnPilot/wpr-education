@@ -3,7 +3,7 @@
     "dpi_code": "0063",
     "dpi_name": "Albany"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1781,6 +1781,32 @@
         },
         "net_aid": {
           "value": -998981.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 22.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 139.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -117.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 231259.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1400929.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -1169670.0,
           "suppressed": false
         }
       }

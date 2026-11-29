@@ -3,7 +3,7 @@
     "dpi_code": "1407",
     "dpi_name": "Denmark"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": 1122531.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 181.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 53.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 128.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1739178.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 523426.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 1215752.0,
           "suppressed": false
         }
       }

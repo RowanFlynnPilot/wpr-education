@@ -3,7 +3,7 @@
     "dpi_code": "2303",
     "dpi_name": "Greenfield"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -1219586.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 379.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 518.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -139.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 3711898.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 5133490.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -1421592.0,
           "suppressed": false
         }
       }

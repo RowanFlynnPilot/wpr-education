@@ -3,7 +3,7 @@
     "dpi_code": "4872",
     "dpi_name": "Ripon Area"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": 2159390.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 215.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 107.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 108.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1974107.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1032961.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 941146.0,
           "suppressed": false
         }
       }

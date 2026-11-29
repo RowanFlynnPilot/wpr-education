@@ -3,7 +3,7 @@
     "dpi_code": "4330",
     "dpi_name": "Phelps"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1767,6 +1767,32 @@
         },
         "net_aid": {
           "value": -159608.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 20.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 37.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -17.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 206392.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 363452.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -157060.0,
           "suppressed": false
         }
       }

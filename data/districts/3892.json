@@ -3,7 +3,7 @@
     "dpi_code": "3892",
     "dpi_name": "Neenah Joint"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -3270956.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 230.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 551.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -321.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 2156444.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 5192043.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -3035599.0,
           "suppressed": false
         }
       }

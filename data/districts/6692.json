@@ -3,7 +3,7 @@
     "dpi_code": "6692",
     "dpi_name": "Wittenberg-Birnamwood"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": 453189.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 191.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 124.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 67.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1898156.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1207695.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 690461.0,
           "suppressed": false
         }
       }

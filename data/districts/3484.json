@@ -3,7 +3,7 @@
     "dpi_code": "3484",
     "dpi_name": "Mercer"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1837,6 +1837,32 @@
         },
         "net_aid": {
           "value": -290090.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": null,
+          "suppressed": true
+        },
+        "pupils_out": {
+          "value": 37.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": null,
+          "suppressed": true
+        },
+        "aid_in": {
+          "value": 99479.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 355522.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -256043.0,
           "suppressed": false
         }
       }

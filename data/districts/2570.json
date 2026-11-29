@@ -3,7 +3,7 @@
     "dpi_code": "2570",
     "dpi_name": "Holy Hill Area"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2018-19": {
@@ -489,6 +489,32 @@
         },
         "net_aid": {
           "value": -65625.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 60.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 55.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 5.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 561456.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 543487.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 17969.0,
           "suppressed": false
         }
       }

@@ -3,7 +3,7 @@
     "dpi_code": "3675",
     "dpi_name": "Monona Grove"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": 3512216.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 488.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 178.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 310.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 4982484.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1616800.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 3345786.0,
           "suppressed": false
         }
       }

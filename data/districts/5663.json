@@ -3,7 +3,7 @@
     "dpi_code": "5663",
     "dpi_name": "Superior"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -1286033.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 51.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 237.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -186.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 520487.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 2122471.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -1601984.0,
           "suppressed": false
         }
       }

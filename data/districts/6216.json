@@ -3,7 +3,7 @@
     "dpi_code": "6216",
     "dpi_name": "Waupun"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -1138212.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 98.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 216.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -118.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 938984.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 2086726.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -1147742.0,
           "suppressed": false
         }
       }

@@ -1195,6 +1195,7 @@ a {
   .back-link,
   .data-table,
   .picker-row,
+  .school-switch,
   .search-results,
   .headline-expand,
   .spark-note,
@@ -1298,4 +1299,11 @@ main:focus {
 .break-topic {
   color: var(--muted);
   font-weight: 400;
+}
+
+.school-switch {
+  margin-bottom: 12px;
+}
+.school-switch select {
+  max-width: min(100%, 340px);
 }

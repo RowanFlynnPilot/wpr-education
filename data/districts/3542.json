@@ -3,7 +3,7 @@
     "dpi_code": "3542",
     "dpi_name": "Stone Bank"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -949,6 +949,32 @@
         },
         "net_aid": {
           "value": 211515.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 84.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 51.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 33.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 829607.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 499038.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 330569.0,
           "suppressed": false
         }
       }

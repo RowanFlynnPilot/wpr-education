@@ -3,7 +3,7 @@
     "dpi_code": "0126",
     "dpi_name": "Tomorrow River"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "referenda": [
     {
       "vote_date": "1992-12-09",
@@ -159,7 +159,7 @@
       "vote_date": "2022-04-05",
       "type_code": "ID",
       "type": "Issue Debt",
-      "amount": 21300000.0,
+      "amount": 25700000.0,
       "brief": "Construction of additions for science, technology, art, general, agricultural science and technical education classrooms, administrative and support spaces; renovations of existing spaces, safety and security improvements; infrastructure replacements/upgrades; acquisition of related furnishings, fixtures and equipment.",
       "yes_votes": 1047,
       "no_votes": 737,
@@ -169,7 +169,7 @@
       "vote_date": "2022-04-05",
       "type_code": "ID",
       "type": "Issue Debt",
-      "amount": 4400000.0,
+      "amount": 0.0,
       "brief": "Renovations to school building to update middle school classrooms, family and consumer science and library spaces; infrastructure replacements/upgrades; and acquisition of related furnishings, fixtures and equipment.",
       "yes_votes": 1109,
       "no_votes": 670,
@@ -191,19 +191,9 @@
       "type": "Non-Recurring Referendum",
       "amount": 3300000.0,
       "brief": "EXCEED REVENUE LIMIT BY $1,100,000 PER YEAR FOR THREE YEARS FOR NON-RECURRING PURPOSES",
-      "yes_votes": 0,
-      "no_votes": 0,
-      "status": "Before the Vote Date"
-    },
-    {
-      "vote_date": "2026-11-03",
-      "type_code": "NR",
-      "type": "Non-Recurring Referendum",
-      "amount": 0.0,
-      "brief": "EXCEED REVENUE LIMIT BY $1,100,000 PER YEAR FOR THREE YEARS FOR NON-RECURRING PURPOSES",
-      "yes_votes": 0,
-      "no_votes": 0,
-      "status": "Before the Vote Date"
+      "yes_votes": 1153,
+      "no_votes": 1603,
+      "status": "Failed"
     }
   ]
 }

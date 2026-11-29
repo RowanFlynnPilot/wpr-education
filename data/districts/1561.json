@@ -3,7 +3,7 @@
     "dpi_code": "1561",
     "dpi_name": "Edgar"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1669,6 +1669,32 @@
         },
         "net_aid": {
           "value": 144943.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 74.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 62.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 12.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 750455.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 601863.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 148592.0,
           "suppressed": false
         }
       }

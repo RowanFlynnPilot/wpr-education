@@ -3,7 +3,7 @@
     "dpi_code": "4686",
     "dpi_name": "Raymond #14"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -949,6 +949,32 @@
         },
         "net_aid": {
           "value": 727723.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 127.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 46.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 81.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1332045.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 469355.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 862690.0,
           "suppressed": false
         }
       }

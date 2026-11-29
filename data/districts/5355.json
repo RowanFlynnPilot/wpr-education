@@ -3,7 +3,7 @@
     "dpi_code": "5355",
     "dpi_name": "Shorewood"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": 1843639.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 214.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 28.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 186.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 2195604.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 241386.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 1954218.0,
           "suppressed": false
         }
       }

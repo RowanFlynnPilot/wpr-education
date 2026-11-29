@@ -3,7 +3,7 @@
     "dpi_code": "6384",
     "dpi_name": "Weyauwega-Fremont"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "referenda": [
     {
       "vote_date": "1997-06-10",
@@ -94,6 +94,16 @@
       "yes_votes": 1999,
       "no_votes": 1716,
       "status": "Passed"
+    },
+    {
+      "vote_date": "2026-11-03",
+      "type_code": "ID",
+      "type": "Issue Debt",
+      "amount": 8450000.0,
+      "brief": "$8.45 Capital Referendum",
+      "yes_votes": 1566,
+      "no_votes": 1727,
+      "status": "Failed"
     }
   ]
 }

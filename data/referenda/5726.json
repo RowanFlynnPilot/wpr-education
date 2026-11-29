@@ -3,7 +3,7 @@
     "dpi_code": "5726",
     "dpi_name": "Thorp"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "referenda": [
     {
       "vote_date": "2006-04-04",
@@ -74,6 +74,16 @@
       "yes_votes": 299,
       "no_votes": 528,
       "status": "Failed"
+    },
+    {
+      "vote_date": "2026-11-03",
+      "type_code": "ID",
+      "type": "Issue Debt",
+      "amount": 8500000.0,
+      "brief": "Facility maintenance project",
+      "yes_votes": 826,
+      "no_votes": 460,
+      "status": "Passed"
     }
   ]
 }

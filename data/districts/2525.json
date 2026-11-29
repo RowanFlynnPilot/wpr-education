@@ -3,7 +3,7 @@
     "dpi_code": "2525",
     "dpi_name": "Herman-Neosho-Rubicon"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2016-17": {
@@ -629,6 +629,32 @@
         },
         "net_aid": {
           "value": -303180.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 50.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 89.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -39.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 497018.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 877372.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -380354.0,
           "suppressed": false
         }
       }

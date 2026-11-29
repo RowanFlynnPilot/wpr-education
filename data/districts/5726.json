@@ -3,7 +3,7 @@
     "dpi_code": "5726",
     "dpi_name": "Thorp"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1711,6 +1711,32 @@
         },
         "net_aid": {
           "value": -38833.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 72.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 74.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -2.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 753767.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 733402.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 20365.0,
           "suppressed": false
         }
       }

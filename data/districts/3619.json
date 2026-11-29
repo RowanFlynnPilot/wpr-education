@@ -3,7 +3,7 @@
     "dpi_code": "3619",
     "dpi_name": "Milwaukee"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -27572696.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 2201.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 5399.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -3198.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 22442785.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 50979552.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -28536767.0,
           "suppressed": false
         }
       }

@@ -385,6 +385,12 @@ Known state of the data:
   the two 2025-26 breaks already in `config/breaks.json` will annotate it.
   2025-26 Forward lands ~fall 2026 the same way.
 
+**REFRESH 2026-11-29.** Full re-pull: no previously published value
+changed in any district or state file, and no WISEdash topic had a new
+year (2025-26 ACT/Forward/PreACT/AP, graduation, attendance: all still
+404). New: open enrollment 2025-26 (added to `sources.XLSX_FILES`) and
+the Nov. 3, 2026 referendum results.
+
 Next tasks, in order:
 
 1. Newsroom review of the expanded roster with Shereen (any districts to

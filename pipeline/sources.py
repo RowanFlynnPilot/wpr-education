@@ -97,7 +97,7 @@ Year coverage per topic (all years registered below):
 
 Non-WISEdash xlsx sources (XLSX_FILES below; scouted 2026-08-22):
 
-  open_enrollment  2016-17 .. 2024-25  (9; DPI Open Enrollment program's
+  open_enrollment  2016-17 .. 2025-26  (10; 2025-26 added 2026-11-29; DPI Open Enrollment program's
       "Pupil Transfers and Aid Adjustments" annual xlsx — NOT a WISEdash
       download. One sheet, all districts, header on spreadsheet row 5
       ("DIST NO" in 2016-17, "DISTRICT NO" later — matched by prefix),
@@ -181,7 +181,7 @@ _OE = "https://dpi.wi.gov/sites/default/files/imce/open-enrollment/xlsx"
 XLSX_FILES: dict[str, dict[str, str]] = {
     "open_enrollment": {
         y: f"{_OE}/{y}-pupils-and-aid-transfers-in-and-out.xlsx"
-        for y in _years(2016, 2024)
+        for y in _years(2016, 2025)
     },
 }
 

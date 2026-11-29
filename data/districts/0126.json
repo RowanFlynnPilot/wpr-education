@@ -3,7 +3,7 @@
     "dpi_code": "0126",
     "dpi_name": "Tomorrow River"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1879,6 +1879,32 @@
         },
         "net_aid": {
           "value": 3343896.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 502.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 59.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 443.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 4655650.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 544608.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 4111042.0,
           "suppressed": false
         }
       }

@@ -3,7 +3,7 @@
     "dpi_code": "3640",
     "dpi_name": "Minocqua J1"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -949,6 +949,32 @@
         },
         "net_aid": {
           "value": -45031.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 103.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 98.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 5.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1044797.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 966295.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 78502.0,
           "suppressed": false
         }
       }

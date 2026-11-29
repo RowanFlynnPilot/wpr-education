@@ -3,7 +3,7 @@
     "dpi_code": "4235",
     "dpi_name": "Paris J1"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -933,6 +933,32 @@
         },
         "net_aid": {
           "value": 1001751.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 132.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": null,
+          "suppressed": true
+        },
+        "net_pupils": {
+          "value": null,
+          "suppressed": true
+        },
+        "aid_in": {
+          "value": 1352228.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 83459.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 1268769.0,
           "suppressed": false
         }
       }

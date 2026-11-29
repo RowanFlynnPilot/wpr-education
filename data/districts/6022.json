@@ -3,7 +3,7 @@
     "dpi_code": "6022",
     "dpi_name": "Walworth J1"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -933,6 +933,32 @@
         },
         "net_aid": {
           "value": 25244.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 125.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 139.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -14.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1287489.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1292802.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -5313.0,
           "suppressed": false
         }
       }

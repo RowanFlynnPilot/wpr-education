@@ -3,7 +3,7 @@
     "dpi_code": "3871",
     "dpi_name": "Necedah Area"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1893,6 +1893,32 @@
         },
         "net_aid": {
           "value": -29634.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 80.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 82.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -2.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 838080.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 781467.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 56613.0,
           "suppressed": false
         }
       }

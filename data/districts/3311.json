@@ -3,7 +3,7 @@
     "dpi_code": "3311",
     "dpi_name": "Marinette"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1879,6 +1879,32 @@
         },
         "net_aid": {
           "value": -1887476.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 52.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 281.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -229.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 500130.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 2750847.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -2250717.0,
           "suppressed": false
         }
       }

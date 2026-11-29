@@ -3,7 +3,7 @@
     "dpi_code": "5593",
     "dpi_name": "Stanley-Boyd Area"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -143521.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 98.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 125.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -27.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1002591.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 1209386.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -206795.0,
           "suppressed": false
         }
       }

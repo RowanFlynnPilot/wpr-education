@@ -3,7 +3,7 @@
     "dpi_code": "0777",
     "dpi_name": "Burlington Area"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -2817089.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 207.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 458.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -251.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1861702.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 4536312.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -2674610.0,
           "suppressed": false
         }
       }

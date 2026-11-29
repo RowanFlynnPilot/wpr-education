@@ -3,7 +3,7 @@
     "dpi_code": "2289",
     "dpi_name": "Green Bay Area Public"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -16200111.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 464.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 2449.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -1985.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 4413687.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 23273153.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -18859466.0,
           "suppressed": false
         }
       }

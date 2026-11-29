@@ -3,7 +3,7 @@
     "dpi_code": "4690",
     "dpi_name": "North Cape"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -933,6 +933,32 @@
         },
         "net_aid": {
           "value": -60151.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 40.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 51.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -11.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 405635.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 491314.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -85679.0,
           "suppressed": false
         }
       }

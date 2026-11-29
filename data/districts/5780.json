@@ -3,7 +3,7 @@
     "dpi_code": "5780",
     "dpi_name": "Trevor-Wilmot Consolidated"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -907,6 +907,32 @@
         },
         "net_aid": {
           "value": -14128.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 72.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 71.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 1.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 749941.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 722705.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 27236.0,
           "suppressed": false
         }
       }

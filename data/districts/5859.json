@@ -3,7 +3,7 @@
     "dpi_code": "5859",
     "dpi_name": "Union Grove J1"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "forward": {
       "2015-16": {
@@ -933,6 +933,32 @@
         },
         "net_aid": {
           "value": 2272103.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 288.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 43.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 245.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 2958500.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 421679.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 2536821.0,
           "suppressed": false
         }
       }

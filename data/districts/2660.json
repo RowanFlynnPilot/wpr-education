@@ -3,7 +3,7 @@
     "dpi_code": "2660",
     "dpi_name": "Ithaca"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1767,6 +1767,32 @@
         },
         "net_aid": {
           "value": 672888.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 111.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 57.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 54.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 1169615.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 574651.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 594964.0,
           "suppressed": false
         }
       }

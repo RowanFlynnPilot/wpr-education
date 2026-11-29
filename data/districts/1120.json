@@ -3,7 +3,7 @@
     "dpi_code": "1120",
     "dpi_name": "Clayton"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1697,6 +1697,32 @@
         },
         "net_aid": {
           "value": -431.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 48.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 58.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -10.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 449479.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 512761.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -63282.0,
           "suppressed": false
         }
       }

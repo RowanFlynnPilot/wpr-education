@@ -3,7 +3,7 @@
     "dpi_code": "4613",
     "dpi_name": "Pulaski Community"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": -891463.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 292.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 362.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": -70.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 2818252.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 3410062.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": -591810.0,
           "suppressed": false
         }
       }

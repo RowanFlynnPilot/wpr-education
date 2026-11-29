@@ -3,7 +3,7 @@
     "dpi_code": "4305",
     "dpi_name": "Peshtigo"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": 1370861.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 226.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 61.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 165.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 2250648.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 545903.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 1704745.0,
           "suppressed": false
         }
       }

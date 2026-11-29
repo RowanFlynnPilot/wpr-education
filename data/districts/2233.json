@@ -3,7 +3,7 @@
     "dpi_code": "2233",
     "dpi_name": "Grantsburg"
   },
-  "generated": "2026-08-22T14:45:23+00:00",
+  "generated": "2026-11-29T16:02:25.365008+00:00",
   "topics": {
     "act": {
       "2014-15": {
@@ -1907,6 +1907,32 @@
         },
         "net_aid": {
           "value": 11044338.0,
+          "suppressed": false
+        }
+      },
+      "2025-26": {
+        "pupils_in": {
+          "value": 1508.0,
+          "suppressed": false
+        },
+        "pupils_out": {
+          "value": 28.0,
+          "suppressed": false
+        },
+        "net_pupils": {
+          "value": 1480.0,
+          "suppressed": false
+        },
+        "aid_in": {
+          "value": 13012066.0,
+          "suppressed": false
+        },
+        "aid_out": {
+          "value": 275171.0,
+          "suppressed": false
+        },
+        "net_aid": {
+          "value": 12736895.0,
           "suppressed": false
         }
       }
