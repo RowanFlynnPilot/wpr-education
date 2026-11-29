@@ -167,7 +167,8 @@ export function fmtValue(value, kind) {
     return `${value > 0 ? '+' : ''}${s}%`
   }
   if (kind === 'score') return value.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 })
-  return value.toLocaleString('en-US', { maximumFractionDigits: 0 })
+  // True minus sign, matching the dollars branch (net transfers go negative).
+  return value.toLocaleString('en-US', { maximumFractionDigits: 0 }).replace('-', '−')
 }
 
 export function breaksFor(topicId) {

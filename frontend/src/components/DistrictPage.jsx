@@ -35,6 +35,8 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
   // Schools whose data ends before the district's newest year are closed
   // (or renamed) — kept browsable as history, but visually parked.
   const newestYear = schools.map(([, s]) => s.last_year).sort().at(-1)
+  const openSchools = schools.filter(([, s]) => s.last_year === newestYear)
+  const closedSchools = schools.filter(([, s]) => s.last_year < newestYear)
 
   // Peer selection lives in the hash (#/6223?peers=4970,0196) so a specific
   // comparison is shareable and embeddable. Assigning location.hash fires
@@ -105,24 +107,40 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
           ))}
       </details>
       {schools.length > 0 && (
-        <div className="peer-select school-nav">
-          <span className="peer-select-label">Drill into a school:</span>
-          {schools.map(([scode, s]) => {
-            const last = s.last_year
-            const stale = last < newestYear
-            return (
-              <a
-                key={scode}
-                className={`pill school-pill${stale ? ' school-pill-closed' : ''}`}
-                href={`#/${code}/school/${scode}`}
-                title={stale ? `No longer reporting — data through ${last}` : undefined}
-              >
-                {s.name}
-                {stale && <span className="visually-hidden"> (no longer reporting; data through {last})</span>}
-              </a>
-            )
-          })}
-        </div>
+        // A disclosure, grouped by school type: big districts list 20+
+        // schools, which pushed the first chart most of a screen down.
+        // Small districts (a handful of schools) start open.
+        <details className="peer-more" open={openSchools.length <= 6}>
+          <summary>
+            Drill into a school ({openSchools.length} school{openSchools.length === 1 ? '' : 's'})
+          </summary>
+          {[...new Set(openSchools.map(([, s]) => s.type))].map((type) => (
+            <div key={type} className="peer-select peer-select-county">
+              <span className="peer-select-label">{type.replace(/ School$/, '')}:</span>
+              {openSchools.filter(([, s]) => s.type === type).map(([scode, s]) => (
+                <a key={scode} className="pill school-pill" href={`#/${code}/school/${scode}`}>
+                  {s.name}
+                </a>
+              ))}
+            </div>
+          ))}
+          {closedSchools.length > 0 && (
+            <div className="peer-select peer-select-county">
+              <span className="peer-select-label">No longer reporting:</span>
+              {closedSchools.map(([scode, s]) => (
+                <a
+                  key={scode}
+                  className="pill school-pill school-pill-closed"
+                  href={`#/${code}/school/${scode}`}
+                  title={`Data through ${s.last_year}`}
+                >
+                  {s.name}
+                  <span className="visually-hidden"> (data through {s.last_year})</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </details>
       )}
       <p className="overlay-note">Rate and score charts show Wisconsin statewide as a dashed line; raw-count charts stay district-scale.</p>
 

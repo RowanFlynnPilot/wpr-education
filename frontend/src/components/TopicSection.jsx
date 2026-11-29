@@ -182,6 +182,16 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
           <button className="csv-button" onClick={exportCSV}>
             ↓ CSV
           </button>
+          <button
+            className="csv-button"
+            aria-label="Back to the at-a-glance summary"
+            onClick={() => document.querySelector('.snapshot-grid')?.scrollIntoView({
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+              block: 'center',
+            })}
+          >
+            ↑ Top
+          </button>
         </div>
       </div>
 
