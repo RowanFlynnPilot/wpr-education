@@ -1,42 +1,65 @@
-// Per-chart CSV export: exactly the series the reader is looking at.
-// Suppressed cells export as the word "suppressed" — never blank, never 0 —
-// so downstream spreadsheets can't mistake redaction for data.
+// Per-chart CSV export: exactly the series the reader is looking at, in a
+// file that still explains itself after it leaves the page.
+//
+// - Suppressed cells export as the word "suppressed" — never blank, never 0
+//   — so downstream spreadsheets can't mistake redaction for data.
+// - metric / unit / source columns repeat on every row. Redundant on
+//   purpose: the file stays one tidy table (no comment lines for a parser
+//   to trip on) and a row pasted elsewhere still says what it measures.
+// - breaks: the topic's methodology entries. A methodology_note column
+//   carries each year's note, and a hard comparability break says so in
+//   words — a spreadsheet has no dashed line to stop a subtraction.
+
+const UNITS = {
+  percent: 'percent',
+  'percent-change': 'percent change',
+  score: 'score',
+  count: 'count',
+  dollars: 'US dollars',
+}
 
 function esc(field) {
   const s = String(field)
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }
 
-// breaks (optional): the topic's methodology entries. When given, a
-// trailing methodology_note column carries each year's note, and a hard
-// comparability break says so in words — a spreadsheet has no dashed line
-// to stop someone subtracting across it.
-export function chartCSV(seriesList, breaks = []) {
+export function chartCSV(seriesList, { breaks = [], metric, kind, source } = {}) {
   const years = [...new Set(seriesList.flatMap((s) => Object.keys(s.cells)))].sort()
-  const header = ['school_year', ...seriesList.map((s) => s.label)]
-  if (breaks.length) header.push('methodology_note')
-  const rows = years.map((year) => {
-    const row = [
-      year,
-      ...seriesList.map((s) => {
-        const cell = s.cells[year]
-        if (!cell) return ''
-        return cell.suppressed ? 'suppressed' : cell.value
-      }),
-    ]
-    if (breaks.length) {
-      row.push(breaks.filter((b) => b.school_year === year).map((b) =>
+  const meta = [
+    metric && ['metric', metric],
+    kind && ['unit', UNITS[kind] ?? kind],
+  ].filter(Boolean)
+  const tail = [
+    breaks.length && ['methodology_note', null],
+    source && ['source', source],
+  ].filter(Boolean)
+  const header = ['school_year', ...meta.map((m) => m[0]), ...seriesList.map((s) => s.label),
+    ...tail.map((t) => t[0])]
+  const rows = years.map((year) => [
+    year,
+    ...meta.map((m) => m[1]),
+    ...seriesList.map((s) => {
+      const cell = s.cells[year]
+      if (!cell) return ''
+      return cell.suppressed ? 'suppressed' : cell.value
+    }),
+    ...tail.map(([name, value]) => (name === 'methodology_note'
+      ? breaks.filter((b) => b.school_year === year).map((b) =>
         b.type === 'comparability_break'
           ? `${b.label} - NOT COMPARABLE with earlier years`
-          : b.label).join('; '))
-    }
-    return row
-  })
+          : b.label).join('; ')
+      : value)),
+  ])
   return [header, ...rows].map((r) => r.map(esc).join(',')).join('\n') + '\n'
 }
 
+// Lowercase, hyphenated, ASCII-only file name piece.
+export const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 export function downloadCSV(filename, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }))
+  // Leading BOM so Excel reads the file as UTF-8 (labels carry en dashes
+  // and apostrophes that otherwise turn to mojibake).
+  const url = URL.createObjectURL(new Blob(['\ufeff', text], { type: 'text/csv;charset=utf-8' }))
   const a = document.createElement('a')
   a.href = url
   a.download = filename

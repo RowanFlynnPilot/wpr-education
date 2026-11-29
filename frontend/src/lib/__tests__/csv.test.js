@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chartCSV } from '../csv'
+import { chartCSV, slugify } from '../csv'
 
 describe('chartCSV', () => {
   it('writes suppressed as a word, missing as blank, and escapes labels', () => {
@@ -25,11 +25,32 @@ describe('chartCSV', () => {
         '2022-23': { value: 41.2, suppressed: false },
         '2023-24': { value: 52.4, suppressed: false },
       } }],
-      [{ school_year: '2023-24', type: 'comparability_break', label: 'DPI changed performance cut scores' }],
+      { breaks: [{ school_year: '2023-24', type: 'comparability_break', label: 'DPI changed performance cut scores' }] },
     )
     const lines = csv.trimEnd().split(/\n/)
     expect(lines[0]).toBe('school_year,Wausau,methodology_note')
     expect(lines[1]).toBe('2022-23,41.2,')
     expect(lines[2]).toBe('2023-24,52.4,DPI changed performance cut scores - NOT COMPARABLE with earlier years')
+  })
+
+  it('describes itself: metric, unit and source ride on every row', () => {
+    const csv = chartCSV(
+      [{ label: 'Wausau', cells: { '2024-25': { value: -2471378, suppressed: false } } }],
+      { metric: 'Open enrollment: Net aid impact', kind: 'dollars', source: 'Wisconsin DPI, OE files.' },
+    )
+    const lines = csv.trimEnd().split(/\n/)
+    expect(lines[0]).toBe('school_year,metric,unit,Wausau,source')
+    expect(lines[1]).toBe('2024-25,Open enrollment: Net aid impact,US dollars,-2471378,"Wisconsin DPI, OE files."')
+  })
+
+  it('keeps the plain shape when no options are given', () => {
+    const csv = chartCSV([{ label: 'A', cells: { '2024-25': { value: 1, suppressed: false } } }])
+    expect(csv).toBe('school_year,A\n2024-25,1\n')
+  })
+})
+
+describe('slugify', () => {
+  it('makes safe file name pieces', () => {
+    expect(slugify('D.C. Everest Area — East High')).toBe('d-c-everest-area-east-high')
   })
 })

@@ -4,7 +4,7 @@
 // page (primary = school, the district itself rides as the one "peer").
 import { useEffect, useRef, useState } from 'react'
 import { suppressedYears } from '../lib/chartData'
-import { chartCSV, downloadCSV } from '../lib/csv'
+import { chartCSV, downloadCSV, slugify } from '../lib/csv'
 import { loadSubgroups } from '../lib/data'
 import { scrollToEl } from '../lib/scroll'
 import { DIMENSIONS, breaksFor, fmtTableValue, fmtValue, fmtYear, sourceFor } from '../lib/meta'
@@ -66,11 +66,13 @@ function StatBlock({ title, stat, kind }) {
 // subgroupCode: which subgroup file backs the "Break out by" pills —
 // null disables them (school pages: subgroup files are district-level).
 // modalSubtitle: expanded-chart subtitle; defaults to the district form.
+// fileLabel: name used in CSV filenames (school pages pass district +
+// school, since school names repeat across districts).
 // isSchool: the primary line is a school and the one "peer" is its district —
 // raw-count charts then drop the district line (7,590 students would
 // flatten a 291-student school) and the statewide count stat.
 export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColorOf,
-                                       subgroupCode, modalSubtitle, isSchool = false }) {
+                                       subgroupCode, modalSubtitle, isSchool = false, fileLabel }) {
   const [metric, setMetric] = useState(topic.defaultMetric)
   const [expanded, setExpanded] = useState(false)
   const [focusKey, setFocusKey] = useState(null)
@@ -123,9 +125,18 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
   const dimLabel = DIMENSIONS.find((d) => d.id === dimension)?.label
 
   const exportCSV = () => {
-    const slug = doc.district.dpi_name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
     const suffix = groupMode ? `${dimension}-${metric}` : metric
-    downloadCSV(`wpr-${slug}-${topic.id}-${suffix}.csv`, chartCSV(legendList, groupMode ? [] : topicBreaks))
+    downloadCSV(
+      `wpr-${slugify(fileLabel ?? doc.district.dpi_name)}-${topic.id}-${suffix}.csv`,
+      chartCSV(legendList, {
+        breaks: groupMode ? [] : topicBreaks,
+        metric: `${topic.label}: ${meta.label}`,
+        kind: meta.kind,
+        // The U.S. column, when present, is NCES data, not DPI's.
+        source: sourceFor(topic) + (legendList.some((sr) => sr.key === 'nation')
+          ? ' United States: NCES Digest of Education Statistics.' : ''),
+      }),
+    )
   }
 
   return (
