@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { suppressedYears } from '../lib/chartData'
 import { chartCSV, downloadCSV, slugify } from '../lib/csv'
 import { loadSubgroups } from '../lib/data'
+import { embedSnippet, embedUrl } from '../lib/embed'
 import { scrollToEl } from '../lib/scroll'
 import { DIMENSIONS, breaksFor, fmtTableValue, fmtValue, fmtYear, sourceFor } from '../lib/meta'
 import { buildGroupSeriesList, buildSeriesList } from '../lib/series'
@@ -66,16 +67,37 @@ function StatBlock({ title, stat, kind }) {
 // subgroupCode: which subgroup file backs the "Break out by" pills —
 // null disables them (school pages: subgroup files are district-level).
 // modalSubtitle: expanded-chart subtitle; defaults to the district form.
+// embed: { districtCode, peers, school } — enables the Embed button, which
+// copies a story-embed snippet for the metric currently shown.
 // fileLabel: name used in CSV filenames (school pages pass district +
 // school, since school names repeat across districts).
 // isSchool: the primary line is a school and the one "peer" is its district —
 // raw-count charts then drop the district line (7,590 students would
 // flatten a 291-student school) and the statewide count stat.
 export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColorOf,
-                                       subgroupCode, modalSubtitle, isSchool = false, fileLabel }) {
+                                       subgroupCode, modalSubtitle, isSchool = false, fileLabel, embed }) {
   const [metric, setMetric] = useState(topic.defaultMetric)
   const [expanded, setExpanded] = useState(false)
   const [focusKey, setFocusKey] = useState(null)
+  const [copied, setCopied] = useState(false)
+  const copyEmbed = async () => {
+    const base = `${window.location.origin}${window.location.pathname}`
+    const url = embedUrl(base, embed.districtCode, topic.id, {
+      metric: metric === topic.defaultMetric ? '' : metric,
+      peers: embed.peers,
+      school: embed.school,
+    })
+    const snippet = embedSnippet(url, `${doc.district.dpi_name}: ${topic.label} — ${topic.metrics[metric].label}`)
+    try {
+      await navigator.clipboard.writeText(snippet)
+    } catch {
+      // Clipboard can be blocked inside a third-party iframe: show the
+      // snippet so it can be copied by hand.
+      window.prompt('Copy this embed code:', snippet)
+    }
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2500)
+  }
   // null = compare-districts mode; a dimension id = student-group mode.
   const [dimension, setDimension] = useState(null)
   const [subDoc, setSubDoc] = useState(null)
@@ -236,6 +258,12 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
           <button className="csv-button" onClick={exportCSV}>
             ↓ CSV
           </button>
+          {embed && !groupMode && (
+            <button className="csv-button" onClick={copyEmbed}>
+              {copied ? '✓ Copied' : '</> Embed'}
+            </button>
+          )}
+          <span className="visually-hidden" role="status">{copied ? 'Embed code copied.' : ''}</span>
           <button
             className="csv-button"
             aria-label="Top — back to the at-a-glance summary"

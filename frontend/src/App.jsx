@@ -17,11 +17,17 @@ const EmbedPage = lazy(() => import('./components/EmbedPage'))
 //   #/6223?peers=4970,0196          district page, peers preselected
 //   #/6223/school/0400              one school within a district
 //   #/embed/6223/act?metric=...     story mode: one chart, minimal chrome
+//   #/embed/6223/act?school=0360    story mode for one school
 function parseHash() {
   const [path, query] = window.location.hash.replace(/^#\/?/, '').split('?')
   const params = new URLSearchParams(query || '')
   const peers = (params.get('peers') || '').split(',').filter(Boolean)
-  return { path, peers, metric: params.get('metric') || '', county: params.get('county') || '' }
+  return {
+    path, peers,
+    metric: params.get('metric') || '',
+    county: params.get('county') || '',
+    school: params.get('school') || '',
+  }
 }
 
 function useHashRoute() {
@@ -147,6 +153,7 @@ export default function App() {
             code={districtCode}
             topicId={segments[2]}
             metric={route.metric}
+            schoolCode={route.school}
             peers={validPeers}
             index={index}
             state={state}

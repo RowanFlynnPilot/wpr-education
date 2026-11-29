@@ -325,7 +325,13 @@ e.g. `#/embed/6223/act` (Wausau ACT composite),
 DCE enrollment change). Topic ids: act, forward, preact, ap, graduation,
 dropouts, absenteeism, enrollment, open_enrollment, finance; metric ids
 are in `frontend/src/lib/meta.js` (omit `metric` for the topic's
-default). Story embeds auto-size via the
+default). Add `?school={school_code}` for one school's chart
+(`#/embed/6223/act?school=0360` — East High, with the district as the
+comparison line except on raw counts; `peers` is ignored there). Every
+chart on district and school pages has an "</> Embed" button that copies
+the iframe snippet for the metric and peers on screen
+(`frontend/src/lib/embed.js`), so nobody has to hand-build these URLs.
+The source line carries "Data as of {refresh date}". Story embeds auto-size via the
 same height postMessage; static fallback ~750px. They render the chart
 with full year labels and per-point values, plus break notes and a
 source line linking back to the full tool.

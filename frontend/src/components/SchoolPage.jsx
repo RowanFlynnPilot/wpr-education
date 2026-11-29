@@ -127,6 +127,7 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
           peerColorOf={peerColorOf}
           subgroupCode={null}
           isSchool
+          embed={{ districtCode, school: schoolCode }}
           fileLabel={`${entry.label} ${school.name}`}
           modalSubtitle={`${school.name} · ${entry.label} School District · ${topic.sublabel}`}
         />

@@ -1,28 +1,56 @@
+import { useEffect, useState } from 'react'
 import wprBadge from '../assets/wpr-typewriter-badge.png'
+import { loadSchools } from '../lib/data'
 import { suppressedYears } from '../lib/chartData'
 import { ACCENTS } from '../lib/logos'
 import { COLORS, TOPICS, breaksFor, fmtYear, sourceFor } from '../lib/meta'
 import { buildSeriesList } from '../lib/series'
 import ChartLegend from './ChartLegend'
+import ErrorPanel from './ErrorPanel'
 import TrendChart from './TrendChart'
 
 // Story mode: one district, one topic, one chart, minimal chrome — made to
 // sit inside an article next to the paragraph it illustrates.
 // Route: #/embed/{dpi_code}/{topic}?metric=...&peers=...
-export default function EmbedPage({ code, topicId, metric, peers, index, state, docs }) {
+// With ?school={school_code} the chart is that school's, with its district
+// as the comparison line (same rules as the school page).
+export default function EmbedPage({ code, topicId, metric, schoolCode, peers, index, state, docs }) {
+  const [schoolsDoc, setSchoolsDoc] = useState(null)
+  const [schoolError, setSchoolError] = useState(null)
+  useEffect(() => {
+    if (!schoolCode) return
+    let alive = true
+    loadSchools(code).then((d) => alive && setSchoolsDoc(d), (e) => alive && setSchoolError(e))
+    return () => { alive = false }
+  }, [code, schoolCode])
+
   const topic = TOPICS.find((t) => t.id === topicId) ?? TOPICS[0]
   const chosenMetric = metric && topic.metrics[metric] ? metric : topic.defaultMetric
   const meta = topic.metrics[chosenMetric]
-  const doc = docs[code]
   const entry = index.districts.find((d) => d.dpi_code === code)
+  const school = schoolCode ? schoolsDoc?.schools?.[schoolCode] : null
+  if (schoolCode && schoolError) return <ErrorPanel error={schoolError} title="Couldn't load the school data" />
+  if (schoolCode && !schoolsDoc) return <div className="loading" role="status">Loading school data…</div>
+  if (schoolCode && !school) {
+    return <div className="error-panel" role="alert"><h2>School not found</h2></div>
+  }
+  const doc = school
+    ? { district: { dpi_code: schoolCode, dpi_name: school.name }, topics: school.topics }
+    : docs[code]
+  const subjectLabel = school ? school.name : entry.label
 
   const others = index.districts.filter((d) => d.dpi_code !== code)
   const peerColorOf = (peerCode) =>
     COLORS.peers[others.findIndex((d) => d.dpi_code === peerCode) % COLORS.peers.length]
-  const peerDocs = peers.map((p) => ({
-    doc: docs[p],
-    label: index.districts.find((d) => d.dpi_code === p).label,
-  }))
+  // A school is compared with its own district (except on raw counts,
+  // where the district's scale would flatten it); a district with the
+  // peers named in the URL.
+  const peerDocs = school
+    ? (meta.kind === 'count' ? [] : [{ doc: docs[code], label: `${entry.label} (district)` }])
+    : peers.map((p) => ({
+      doc: docs[p],
+      label: index.districts.find((d) => d.dpi_code === p).label,
+    }))
 
   // In an article, the chart is the district's — tint the primary line and
   // fill with the district's own accent (page-chrome colors stay WPR teal
@@ -42,9 +70,11 @@ export default function EmbedPage({ code, topicId, metric, peers, index, state, 
           <span className="masthead-kicker">Wausau Pilot &amp; Review</span>
         </div>
         <h1 className="embed-title">
-          {entry.label}: {topic.label} — {meta.label}
+          {subjectLabel}: {topic.label} — {meta.label}
         </h1>
-        <p className="topic-sublabel">{topic.sublabel}</p>
+        <p className="topic-sublabel">
+          {school && `${entry.label} School District · `}{topic.sublabel}
+        </p>
       </div>
 
       <TrendChart
@@ -52,14 +82,14 @@ export default function EmbedPage({ code, topicId, metric, peers, index, state, 
         kind={meta.kind}
         seriesList={seriesList}
         size="large"
-        ariaLabel={`${topic.label} — ${meta.label} trend for ${entry.label}`}
+        ariaLabel={`${topic.label} — ${meta.label} trend for ${subjectLabel}`}
       />
 
       <ChartLegend series={[...seriesList].reverse()} />
 
       {supYears.length > 0 && (
         <p className="suppression-note">
-          {entry.label} data for {supYears.join(', ')}: <strong>suppressed for student privacy</strong>.
+          {subjectLabel} data for {supYears.join(', ')}: <strong>suppressed for student privacy</strong>.
         </p>
       )}
 
@@ -78,8 +108,14 @@ export default function EmbedPage({ code, topicId, metric, peers, index, state, 
       )}
 
       <p className="embed-source">
-        Source: {sourceFor(topic)}{' '}·{' '}
-        <a href={`${window.location.pathname}#/${code}`} target="_blank" rel="noreferrer">
+        Source: {sourceFor(topic)} Data as of{' '}
+        {new Date(index.generated).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+        {' '}·{' '}
+        <a
+          href={`${window.location.pathname}#/${code}${school ? `/school/${schoolCode}` : ''}`}
+          target="_blank"
+          rel="noreferrer"
+        >
           Explore all districts &amp; topics →
         </a>
       </p>

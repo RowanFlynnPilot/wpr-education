@@ -162,6 +162,7 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
           peerDocs={peerDocs}
           peerColorOf={peerColorOf}
           subgroupCode={code}
+          embed={{ districtCode: code, peers }}
         />
       ))}
       <ReferendaSection code={code} districtLabel={entry.label} />
