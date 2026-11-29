@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { loadDocs } from '../lib/data'
+import { searchIndex } from '../lib/search'
 import { COLORS, TOPICS, fmtValue, fmtYear } from '../lib/meta'
 import { ACCENTS, LOGOS } from '../lib/logos'
 import { NATIONAL_DOC, metricSeries } from '../lib/series'
@@ -83,9 +84,28 @@ function HeadlineCard({ title, big, sub, spark, onExpand }) {
 
 // The county focus lives in the hash (#/?county=Wood) so a selection
 // survives back-navigation from a district page and can be deep-linked
-// in embeds. Marathon (the flagship) is the clean-hash default.
+// in embeds. Marathon (the flagship) is the default for a first visit.
+// The choice is also remembered across visits, so a Wood County reader
+// lands on Wood County next time. An explicit ?county= in the URL always
+// wins. Storage can be blocked inside a third-party iframe — then the
+// picker simply doesn't remember.
+const COUNTY_KEY = 'wpr-education:county'
+const storedCounty = () => {
+  try { return window.localStorage.getItem(COUNTY_KEY) ?? '' } catch { return '' }
+}
 const setCountyHash = (county) => {
-  window.location.hash = county === 'Marathon' ? '#/' : `#/?county=${encodeURIComponent(county)}`
+  try { window.localStorage.setItem(COUNTY_KEY, county) } catch { /* not remembered */ }
+  // Always explicit, Marathon included: with another county remembered, a
+  // bare '#/' would show that one, so picking Marathon must say so.
+  window.location.hash = `#/?county=${encodeURIComponent(county)}`
+}
+
+// "18.8–21.06" for a multi-district county, a single figure for one.
+function rangeText(range, kind) {
+  if (!range) return null
+  return range.min === range.max
+    ? fmtValue(range.min, kind)
+    : `${fmtValue(range.min, kind)}–${fmtValue(range.max, kind)}`
 }
 
 export default function Landing({ index, state, county }) {
@@ -108,18 +128,8 @@ export default function Landing({ index, state, county }) {
   }, [])
   const warmDistrict = (code) => () => { loadDocs([code]).catch(() => {}) }
 
-  // Name matches first (starts-with before contains); county matches only
-  // on prefix, so "ath" finds Athens without dragging in all of Marathon.
-  const q = query.trim().toLowerCase()
-  const byLabel = q
-    ? districts
-        .filter((d) => d.label.toLowerCase().includes(q))
-        .sort((a, b) => b.label.toLowerCase().startsWith(q) - a.label.toLowerCase().startsWith(q))
-    : []
-  const byCounty = q
-    ? districts.filter((d) => !byLabel.includes(d) && d.county.toLowerCase().startsWith(q))
-    : []
-  const matches = [...byLabel, ...byCounty].slice(0, 8)
+  const q = query.trim()
+  const matches = searchIndex(districts, q)
 
   const wiSeries = (topicId, metric) => ({
     key: 'state',
@@ -134,7 +144,9 @@ export default function Landing({ index, state, county }) {
   // Marathon leads (the flagship county), the rest alphabetical.
   const counties = [...new Set(districts.map((d) => d.county))]
     .sort((a, b) => (a === 'Marathon' ? -1 : b === 'Marathon' ? 1 : a.localeCompare(b)))
-  const selected = county === 'all' || counties.includes(county) ? county : 'Marathon'
+  const validCounty = (c) => c === 'all' || counties.includes(c)
+  const remembered = storedCounty()
+  const selected = validCounty(county) ? county : validCounty(remembered) ? remembered : 'Marathon'
   const shownCounties = selected === 'all' ? counties : [selected]
 
   const enrollLatests = districts.map((d) => d.summary.latest.total_enrollment)
@@ -256,23 +268,32 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
         <input
           className="district-search"
           type="search"
-          placeholder="…or search all 47 districts"
-          aria-label="Search districts by name or county"
+          placeholder="…or search a district or school"
+          aria-label="Search districts and schools by name, or districts by county"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            // Enter opens the top result; Escape clears.
+            if (e.key === 'Enter' && matches.length) window.location.hash = matches[0].href
+            if (e.key === 'Escape') setQuery('')
+          }}
         />
       </div>
       <p className="visually-hidden" role="status">
-        {q ? `${matches.length} district${matches.length === 1 ? '' : 's'} match` : ''}
+        {q ? `${matches.length} result${matches.length === 1 ? '' : 's'}${matches.length ? `. Press Enter to open ${matches[0].label}.` : ''}` : ''}
       </p>
       {q && (
         <div className="search-results" role="list">
-          {matches.map((d) => (
-            <a key={d.dpi_code} role="listitem" className="pill search-hit" href={`#/${d.dpi_code}`}>
-              {d.label} <span className="search-hit-county">{d.county}</span>
+          {matches.map((h) => (
+            <a key={h.key} role="listitem" className="pill search-hit" href={h.href}>
+              {h.label} <span className="search-hit-county">{h.kind === 'school' ? `school · ${h.sub}` : h.sub}</span>
             </a>
           ))}
-          {!matches.length && <span className="search-empty">No district matches "{query.trim()}"</span>}
+          {!matches.length && (
+            <span className="search-empty">
+              No district or school matches "{q}" — try fewer letters, or a county name.
+            </span>
+          )}
         </div>
       )}
 
@@ -282,6 +303,10 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
           .map((d) => d.summary.latest.total_enrollment)
           .filter((l) => l && !l.suppressed && l.year === enrollYear)
           .reduce((sum, l) => sum + l.value, 0)
+        // The headline cards above stay region-wide; this line gives the
+        // selected county its own spread.
+        const countyAct = rangeText(regionRange(local, 'composite_avg'), 'score')
+        const countyGrad = rangeText(regionRange(local, 'grad_rate_4yr'), 'percent')
         return (
           <section key={county} className="county-section">
             <div className="county-head">
@@ -289,12 +314,24 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
               <span className="county-meta">
                 {local.length} district{local.length === 1 ? '' : 's'} ·{' '}
                 {countyEnroll.toLocaleString('en-US')} students
+                {countyAct && <> · ACT {countyAct}</>}
+                {countyGrad && <> · graduation {countyGrad}</>}
               </span>
             </div>
             <div className="district-grid">
               {local.map((d) => {
                 const s = d.summary
                 const trend = Object.keys(s.enrollment_trend).sort().map((y) => s.enrollment_trend[y])
+                // Say what the sparkline shows: the change from the first
+                // reported year to the newest (suppressed years skipped).
+                const trendYears = Object.keys(s.enrollment_trend).sort()
+                  .filter((y) => s.enrollment_trend[y] != null)
+                const first = s.enrollment_trend[trendYears[0]]
+                const last = s.enrollment_trend[trendYears.at(-1)]
+                const change = trendYears.length > 1 && first
+                  ? fmtValue(Math.round((last / first - 1) * 1000) / 10, 'percent-change')
+                  : null
+                const since = trendYears.length ? `’${trendYears[0].slice(2, 4)}` : ''
                 return (
                   <a
                     key={d.dpi_code}
@@ -320,12 +357,20 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
                     </dl>
                     <div className="district-card-spark">
                       <Sparkline values={trend} color={ACCENTS[d.dpi_code] ?? '#3A867C'} />
-                      <span className="spark-caption">enrollment since ’05</span>
+                      <span className="spark-caption">
+                        {change ? <>enrollment<br /><strong>{change}</strong> since {since}</> : `enrollment since ${since}`}
+                      </span>
                     </div>
                   </a>
                 )
               })}
             </div>
+            <p className="card-years">
+              Enrollment is {fmtYear(enrollYear)}
+              {act && <>; ACT {fmtYear(act.year)}</>}
+              {grad && <>; graduation rate {fmtYear(grad.year)}</>}
+              . A dash means the district has no such data (a K–8 district has no ACT).
+            </p>
           </section>
         )
       })}

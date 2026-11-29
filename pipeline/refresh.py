@@ -479,12 +479,24 @@ def main() -> None:
             },
         }
 
+    def open_schools(code: str) -> list[list[str]]:
+        """[[school_code, name], ...] for schools still reporting in the
+        district's newest year — the landing page's school search index
+        (closed schools stay reachable from the district page)."""
+        roster = by_district[code].get("schools", {})
+        if not roster:
+            return []
+        newest = max(s["last_year"] for s in roster.values())
+        return sorted(([scode, s["name"]] for scode, s in roster.items()
+                       if s["last_year"] == newest), key=lambda pair: pair[1])
+
     index = {
         "generated": generated,
         "districts": [
             {"dpi_code": d["dpi_code"], "dpi_name": d["dpi_name"],
              "label": d["label"], "county": d["county"],
-             "summary": summarize(d["dpi_code"])}
+             "summary": summarize(d["dpi_code"]),
+             "schools": open_schools(d["dpi_code"])}
             for d in included
         ],
     }

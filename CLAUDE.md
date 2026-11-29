@@ -69,8 +69,10 @@ Pipeline output, all committed:
 
 - `data/index.json` — presented districts (from config, with `county` and
   a landing summary: enrollment trend + latest headline metrics per
-  district, so the landing page renders without fetching district files);
-  the frontend's routing source.
+  district, so the landing page renders without fetching district files,
+  plus `schools`: `[[school_code, name], ...]` for schools still reporting
+  — the landing search index, `frontend/src/lib/search.js`); the
+  frontend's routing source.
 - `data/districts/{dpi_code}.json` — one file per district (ALL Wisconsin
   districts, not just presented ones), all topics, all years. Config
   districts also carry a `schools` roster (`school_code -> {name, type,

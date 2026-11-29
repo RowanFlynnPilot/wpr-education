@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-27T01:22:16.054579+00:00",
+  "generated": "2026-11-29T08:40:05.730503+00:00",
   "districts": [
     {
       "dpi_code": "0196",
@@ -52,7 +52,29 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Athens Elementary"
+        ],
+        [
+          "0040",
+          "Athens High"
+        ],
+        [
+          "0060",
+          "Athens Middle"
+        ],
+        [
+          "0100",
+          "Maple Grove Charter School"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "4970",
@@ -105,7 +127,57 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0190",
+          "D C Everest 4K Community Partnership"
+        ],
+        [
+          "0035",
+          "D C Everest High"
+        ],
+        [
+          "0400",
+          "D C Everest Idea School"
+        ],
+        [
+          "0030",
+          "D C Everest Junior High"
+        ],
+        [
+          "0200",
+          "D C Everest Middle"
+        ],
+        [
+          "0050",
+          "Evergreen Elementary"
+        ],
+        [
+          "0060",
+          "Hatley Elementary"
+        ],
+        [
+          "0130",
+          "Mountain Bay Elementary"
+        ],
+        [
+          "0140",
+          "Odyssey Elementary"
+        ],
+        [
+          "0070",
+          "Riverside Elementary"
+        ],
+        [
+          "0080",
+          "Rothschild Elementary"
+        ],
+        [
+          "0120",
+          "Weston Elementary"
+        ]
+      ]
     },
     {
       "dpi_code": "1561",
@@ -158,7 +230,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Edgar Elementary"
+        ],
+        [
+          "0040",
+          "Edgar High"
+        ],
+        [
+          "0023",
+          "Edgar Middle"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "3304",
@@ -211,7 +301,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Marathon Elementary"
+        ],
+        [
+          "0040",
+          "Marathon High"
+        ],
+        [
+          "0210",
+          "Marathon Venture Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "3787",
@@ -264,7 +368,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0080",
+          "Mosinee Elementary"
+        ],
+        [
+          "0100",
+          "Mosinee High"
+        ],
+        [
+          "0120",
+          "Mosinee Middle"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "5467",
@@ -317,7 +439,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0020",
+          "Spencer Elementary"
+        ],
+        [
+          "0040",
+          "Spencer Junior High/High"
+        ]
+      ]
     },
     {
       "dpi_code": "5628",
@@ -370,7 +506,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0025",
+          "Stratford Elementary"
+        ],
+        [
+          "0040",
+          "Stratford High"
+        ],
+        [
+          "0230",
+          "Stratford Middle"
+        ]
+      ]
     },
     {
       "dpi_code": "6223",
@@ -423,7 +577,81 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0360",
+          "East High"
+        ],
+        [
+          "0400",
+          "Enrich Excel Achieve Learning Academy"
+        ],
+        [
+          "0060",
+          "Franklin Elementary"
+        ],
+        [
+          "0080",
+          "G D Jones Elementary"
+        ],
+        [
+          "0205",
+          "Horace Mann Middle"
+        ],
+        [
+          "0180",
+          "John Marshall Elementary"
+        ],
+        [
+          "0200",
+          "John Muir Middle"
+        ],
+        [
+          "0220",
+          "Lincoln Early Learning Academy"
+        ],
+        [
+          "0260",
+          "Maine Elementary"
+        ],
+        [
+          "0160",
+          "Red Granite Charter School Inc"
+        ],
+        [
+          "0280",
+          "Rib Mountain Elementary"
+        ],
+        [
+          "0300",
+          "Riverview Elementary"
+        ],
+        [
+          "0130",
+          "South Mountain Elementary"
+        ],
+        [
+          "0320",
+          "Stettin Elementary"
+        ],
+        [
+          "0340",
+          "Thomas Jefferson Elementary"
+        ],
+        [
+          "0150",
+          "Wausau Area Montessori Charter School"
+        ],
+        [
+          "0800",
+          "Wausau Area Virtual Education"
+        ],
+        [
+          "0380",
+          "West High"
+        ]
+      ]
     },
     {
       "dpi_code": "0007",
@@ -476,7 +704,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Abbotsford Elementary"
+        ],
+        [
+          "0040",
+          "Abbotsford Middle/Senior High"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "1162",
@@ -529,7 +771,29 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Colby Elementary"
+        ],
+        [
+          "0040",
+          "Colby High"
+        ],
+        [
+          "0210",
+          "Colby Middle"
+        ],
+        [
+          "0120",
+          "Little Stars Pre-School"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "2226",
@@ -582,7 +846,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Granton Elementary"
+        ],
+        [
+          "0040",
+          "Granton High"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "2394",
@@ -635,7 +913,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0040",
+          "Greenwood Elementary"
+        ],
+        [
+          "0060",
+          "Greenwood High"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "3206",
@@ -688,7 +980,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Loyal Elementary"
+        ],
+        [
+          "0060",
+          "Loyal High"
+        ],
+        [
+          "0040",
+          "Loyal Middle School"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "3899",
@@ -741,7 +1051,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Neillsville Elementary"
+        ],
+        [
+          "0040",
+          "Neillsville High"
+        ],
+        [
+          "0030",
+          "Neillsville Middle"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "4207",
@@ -794,7 +1122,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Owen-Withee Elementary"
+        ],
+        [
+          "0060",
+          "Owen-Withee High"
+        ],
+        [
+          "0040",
+          "Owen-Withee Junior High"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "5726",
@@ -847,7 +1193,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0020",
+          "Thorp Elementary"
+        ],
+        [
+          "0040",
+          "Thorp High"
+        ]
+      ]
     },
     {
       "dpi_code": "0140",
@@ -900,7 +1260,29 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0070",
+          "Antigo High"
+        ],
+        [
+          "0050",
+          "Antigo Middle"
+        ],
+        [
+          "0180",
+          "North Elementary"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0280",
+          "West Elementary"
+        ]
+      ]
     },
     {
       "dpi_code": "1582",
@@ -953,7 +1335,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Elcho Elementary"
+        ],
+        [
+          "0040",
+          "Elcho High"
+        ],
+        [
+          "0250",
+          "Elcho Middle"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "6440",
@@ -1006,7 +1406,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0020",
+          "White Lake Elementary"
+        ],
+        [
+          "0040",
+          "White Lake High"
+        ],
+        [
+          "0250",
+          "White Lake Middle"
+        ]
+      ]
     },
     {
       "dpi_code": "3500",
@@ -1059,7 +1477,37 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0800",
+          "Bridges Virtual Academy"
+        ],
+        [
+          "0190",
+          "Kate Goodrich Elementary"
+        ],
+        [
+          "0400",
+          "Merrill Adult Diploma Academy"
+        ],
+        [
+          "0140",
+          "Merrill High"
+        ],
+        [
+          "0240",
+          "Pine River School for Young Learners (PRSYL)"
+        ],
+        [
+          "0260",
+          "Prairie River Middle"
+        ],
+        [
+          "0220",
+          "Washington Elementary"
+        ]
+      ]
     },
     {
       "dpi_code": "5754",
@@ -1112,7 +1560,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0180",
+          "Tomahawk Elementary"
+        ],
+        [
+          "0200",
+          "Tomahawk High"
+        ],
+        [
+          "0220",
+          "Tomahawk Middle"
+        ]
+      ]
     },
     {
       "dpi_code": "0105",
@@ -1165,7 +1631,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Almond-Bancroft Elementary"
+        ],
+        [
+          "0040",
+          "Almond-Bancroft High"
+        ],
+        [
+          "0250",
+          "Almond-Bancroft Middle"
+        ]
+      ]
     },
     {
       "dpi_code": "4963",
@@ -1218,7 +1698,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Rosholt Elementary"
+        ],
+        [
+          "0040",
+          "Rosholt High"
+        ],
+        [
+          "0060",
+          "Rosholt Middle"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "5607",
@@ -1271,7 +1769,77 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0050",
+          "Bannach Elementary"
+        ],
+        [
+          "0010",
+          "Benjamin Franklin Junior High"
+        ],
+        [
+          "0310",
+          "Charles F Fernandez Center Alt Learning"
+        ],
+        [
+          "0140",
+          "Jefferson Elementary"
+        ],
+        [
+          "0320",
+          "Juvenile Detention"
+        ],
+        [
+          "0160",
+          "Kennedy Elementary"
+        ],
+        [
+          "0190",
+          "Madison Elementary"
+        ],
+        [
+          "0200",
+          "McDill Elementary"
+        ],
+        [
+          "0100",
+          "McKinley Center"
+        ],
+        [
+          "0240",
+          "P J Jacobs Junior High"
+        ],
+        [
+          "0250",
+          "Plover-Whiting Elementary"
+        ],
+        [
+          "0110",
+          "Point 4 the Future"
+        ],
+        [
+          "0290",
+          "Point of Discovery School"
+        ],
+        [
+          "0260",
+          "Roosevelt Elementary"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0270",
+          "Stevens Point Area Senior High"
+        ],
+        [
+          "0280",
+          "Washington Elementary"
+        ]
+      ]
     },
     {
       "dpi_code": "0126",
@@ -1324,7 +1892,29 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Amherst Elementary"
+        ],
+        [
+          "0060",
+          "Amherst High"
+        ],
+        [
+          "0080",
+          "Amherst Middle"
+        ],
+        [
+          "0100",
+          "Tomorrow River Community Charter"
+        ],
+        [
+          "0140",
+          "Tomorrow River Virtual Charter School (TRVCS)"
+        ]
+      ]
     },
     {
       "dpi_code": "0602",
@@ -1377,7 +1967,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Bonduel Elementary"
+        ],
+        [
+          "0040",
+          "Bonduel High"
+        ],
+        [
+          "0021",
+          "Bonduel Middle"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "0623",
@@ -1430,7 +2038,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Bowler Elementary"
+        ],
+        [
+          "0040",
+          "Bowler High"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "2415",
@@ -1481,7 +2103,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0100",
+          "Gresham Elementary"
+        ],
+        [
+          "0400",
+          "Gresham High"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "5264",
@@ -1534,7 +2170,33 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0230",
+          "Brener Elementary"
+        ],
+        [
+          "0150",
+          "Hillcrest Primary School"
+        ],
+        [
+          "0110",
+          "LEADS Primary Charter School"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0070",
+          "Shawano Community Middle"
+        ],
+        [
+          "0280",
+          "Shawano High"
+        ]
+      ]
     },
     {
       "dpi_code": "5740",
@@ -1587,7 +2249,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0020",
+          "Tigerton Elementary"
+        ],
+        [
+          "0040",
+          "Tigerton High"
+        ]
+      ]
     },
     {
       "dpi_code": "6692",
@@ -1640,7 +2316,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Birnamwood Elementary"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0120",
+          "Wittenberg Elementary"
+        ],
+        [
+          "0140",
+          "Wittenberg-Birnamwood High"
+        ]
+      ]
     },
     {
       "dpi_code": "2135",
@@ -1693,7 +2387,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0040",
+          "Gilman Elementary"
+        ],
+        [
+          "0060",
+          "Gilman High"
+        ],
+        [
+          "9419",
+          "eSucceed Virtual School"
+        ]
+      ]
     },
     {
       "dpi_code": "3409",
@@ -1746,7 +2454,29 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0180",
+          "Medford Elementary"
+        ],
+        [
+          "0220",
+          "Medford High"
+        ],
+        [
+          "0240",
+          "Medford Middle"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0320",
+          "Stetsonville Elementary"
+        ]
+      ]
     },
     {
       "dpi_code": "4795",
@@ -1799,7 +2529,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0100",
+          "Rib Lake Elementary"
+        ],
+        [
+          "0060",
+          "Rib Lake High"
+        ],
+        [
+          "0080",
+          "Rib Lake Middle"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "1141",
@@ -1852,7 +2600,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0100",
+          "Clintonville Elementary School"
+        ],
+        [
+          "0040",
+          "Clintonville High"
+        ],
+        [
+          "0020",
+          "Clintonville Middle"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "2639",
@@ -1905,7 +2671,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Iola-Scandinavia Elementary"
+        ],
+        [
+          "0040",
+          "Iola-Scandinavia High"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "3276",
@@ -1958,7 +2738,25 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0040",
+          "Little Wolf High"
+        ],
+        [
+          "0060",
+          "Manawa Elementary"
+        ],
+        [
+          "0080",
+          "Manawa Middle"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "3318",
@@ -2011,7 +2809,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0080",
+          "Marion Elementary"
+        ],
+        [
+          "0100",
+          "Marion High"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "3955",
@@ -2064,7 +2876,41 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0430",
+          "Catalyst Academy"
+        ],
+        [
+          "0040",
+          "Lincoln Elementary"
+        ],
+        [
+          "0080",
+          "New London High"
+        ],
+        [
+          "0140",
+          "New London Middle"
+        ],
+        [
+          "0090",
+          "Parkview Elementary"
+        ],
+        [
+          "0100",
+          "Readfield Elementary"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0120",
+          "Sugar Bush Elementary"
+        ]
+      ]
     },
     {
       "dpi_code": "6195",
@@ -2117,7 +2963,33 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0180",
+          "Chain Exploration Center"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0170",
+          "Waupaca Community 4-Year Old Kindergarten"
+        ],
+        [
+          "0140",
+          "Waupaca High"
+        ],
+        [
+          "0070",
+          "Waupaca Learning Center Elementary"
+        ],
+        [
+          "0150",
+          "Waupaca Middle"
+        ]
+      ]
     },
     {
       "dpi_code": "6384",
@@ -2170,7 +3042,33 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0040",
+          "Fremont Elementary"
+        ],
+        [
+          "0200",
+          "Fremont STEM Academy Inc."
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0080",
+          "Weyauwega Elementary"
+        ],
+        [
+          "0100",
+          "Weyauwega High"
+        ],
+        [
+          "0120",
+          "Weyauwega Middle"
+        ]
+      ]
     },
     {
       "dpi_code": "0203",
@@ -2223,7 +3121,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0040",
+          "Auburndale Elementary"
+        ],
+        [
+          "0060",
+          "Auburndale High"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "3339",
@@ -2276,7 +3188,45 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0040",
+          "Grant Elementary"
+        ],
+        [
+          "0080",
+          "Lincoln Elementary"
+        ],
+        [
+          "0100",
+          "Madison Elementary"
+        ],
+        [
+          "0120",
+          "Marshfield High"
+        ],
+        [
+          "0130",
+          "Marshfield K4"
+        ],
+        [
+          "0110",
+          "Marshfield Middle"
+        ],
+        [
+          "0140",
+          "Nasonville Elementary"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ],
+        [
+          "0180",
+          "Washington Elementary"
+        ]
+      ]
     },
     {
       "dpi_code": "3906",
@@ -2329,7 +3279,33 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Alexander Middle"
+        ],
+        [
+          "0100",
+          "Central Wisconsin STEM Academy"
+        ],
+        [
+          "0040",
+          "Humke Elementary"
+        ],
+        [
+          "0400",
+          "Nekoosa Academy"
+        ],
+        [
+          "0060",
+          "Nekoosa High"
+        ],
+        [
+          "0800",
+          "WISE Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "4368",
@@ -2382,7 +3358,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0020",
+          "Pittsville Elementary"
+        ],
+        [
+          "0040",
+          "Pittsville High"
+        ],
+        [
+          "9100",
+          "Rural Virtual Academy"
+        ]
+      ]
     },
     {
       "dpi_code": "4508",
@@ -2435,7 +3425,21 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0040",
+          "John Edwards High"
+        ],
+        [
+          "0080",
+          "John Edwards Middle"
+        ],
+        [
+          "0060",
+          "Port Edwards Ed Heuer Elementary School"
+        ]
+      ]
     },
     {
       "dpi_code": "6685",
@@ -2488,7 +3492,57 @@
             "suppressed": false
           }
         }
-      }
+      },
+      "schools": [
+        [
+          "0190",
+          "Central Oaks Academy"
+        ],
+        [
+          "0060",
+          "Grant Elementary"
+        ],
+        [
+          "0080",
+          "Grove Elementary"
+        ],
+        [
+          "0120",
+          "Howe Elementary"
+        ],
+        [
+          "0160",
+          "Lincoln High"
+        ],
+        [
+          "0170",
+          "Mead Elementary"
+        ],
+        [
+          "0430",
+          "River Cities High"
+        ],
+        [
+          "0220",
+          "THINK Academy-Together Helping INspire Kids"
+        ],
+        [
+          "0140",
+          "WRPS / Pitsch Early Learning"
+        ],
+        [
+          "0280",
+          "Washington Elementary"
+        ],
+        [
+          "0290",
+          "Wisconsin Rapids Area Middle"
+        ],
+        [
+          "0300",
+          "Woodside Elementary"
+        ]
+      ]
     }
   ]
 }
