@@ -1,5 +1,5 @@
 import { ACCENTS, LOGOS } from '../lib/logos'
-import { COLORS, TOPICS } from '../lib/meta'
+import { COLORS, TOPICS, fmtValue, fmtYear } from '../lib/meta'
 import ReferendaSection from './ReferendaSection'
 import SnapshotGrid from './SnapshotGrid'
 import TopicSection from './TopicSection'
@@ -37,6 +37,7 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
   const newestYear = schools.map(([, s]) => s.last_year).sort().at(-1)
   const openSchools = schools.filter(([, s]) => s.last_year === newestYear)
   const closedSchools = schools.filter(([, s]) => s.last_year < newestYear)
+  const enrollment = entry.summary.latest.total_enrollment
 
   // Peer selection lives in the hash (#/6223?peers=4970,0196) so a specific
   // comparison is shareable and embeddable. Assigning location.hash fires
@@ -67,6 +68,14 @@ export default function DistrictPage({ code, peers, index, state, docs }) {
         )}
         <h2 className="district-title">{entry.label} School District</h2>
       </div>
+      {/* Orientation: where this is and how big, before any numbers. */}
+      <p className="district-meta">
+        {entry.county} County
+        {enrollment && !enrollment.suppressed && (
+          <> · {fmtValue(enrollment.value, 'count')} students ({fmtYear(enrollment.year)})</>
+        )}
+        {openSchools.length > 0 && <> · {openSchools.length} school{openSchools.length === 1 ? '' : 's'}</>}
+      </p>
       <SnapshotGrid topics={visibleTopics} doc={doc} compareDoc={state} compareLabel="Wis." />
       <div className="peer-select">
         <span className="peer-select-label">Compare with {entry.county} County:</span>
