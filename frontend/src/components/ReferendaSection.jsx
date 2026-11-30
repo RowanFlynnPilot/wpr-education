@@ -87,7 +87,18 @@ export default function ReferendaSection({ code, districtLabel }) {
       </section>
     )
   }
-  if (!doc || !doc.referenda.length) return null
+  if (!doc) return null
+  // Loaded and empty is a finding, not a gap: say so.
+  if (!doc.referenda.length) {
+    return (
+      <section className="topic-section" id="referenda">
+        <div className="topic-head"><div><h3>Referenda</h3></div></div>
+        <p className="chart-empty">
+          DPI's records show no school-funding ballot questions for {districtLabel} since 1990.
+        </p>
+      </section>
+    )
+  }
   const events = [...doc.referenda].reverse() // newest first
   const asOf = today()
   const upcoming = doc.referenda.filter((e) => e.status === 'Before the Vote Date' && e.vote_date > asOf)

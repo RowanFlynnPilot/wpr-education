@@ -5,6 +5,19 @@
 // onFocus (story embeds, KPI modal) entries are plain labels. The first
 // entry is the district or school being viewed and is emphasized.
 import { useState } from 'react'
+import { seriesStatus } from '../lib/chartData'
+
+// A legend entry with no line behind it says why.
+function Label({ s }) {
+  const status = s.cells ? seriesStatus(s.cells) : 'ok'
+  if (status === 'ok') return s.label
+  return (
+    <>
+      {s.label}
+      <span className="legend-none"> ({status === 'suppressed' ? 'suppressed' : 'no data'})</span>
+    </>
+  )
+}
 
 function Swatch({ s }) {
   return (
@@ -30,7 +43,7 @@ export default function ChartLegend({ series, onFocus }) {
         {series.map((s, i) => (
           <span key={s.key} className={`legend-item${i === 0 ? ' primary' : ''}`}>
             <Swatch s={s} />
-            {s.label}
+            <Label s={s} />
           </span>
         ))}
       </div>
@@ -57,7 +70,7 @@ export default function ChartLegend({ series, onFocus }) {
           onBlur={() => onFocus(pin)}
         >
           <Swatch s={s} />
-          {s.label}
+          <Label s={s} />
         </button>
       ))}
     </div>

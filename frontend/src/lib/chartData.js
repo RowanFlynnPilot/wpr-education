@@ -99,3 +99,24 @@ export function suppressedYears(cells) {
     .map(([year]) => year)
     .sort()
 }
+
+// Whether a series has anything to draw: 'ok' (at least one real value),
+// 'suppressed' (cells exist but every one is redacted) or 'none' (DPI
+// reports nothing). A chart must say which — a missing line with no
+// explanation reads as a bug, and "no data" is not the same claim as
+// "withheld for privacy".
+export function seriesStatus(cells) {
+  const all = Object.values(cells)
+  if (!all.length) return 'none'
+  return all.some((c) => !c.suppressed) ? 'ok' : 'suppressed'
+}
+
+// The sentence shown when the page's own district or school has no line.
+export function emptySeriesText(status, metricLabel, name, othersDrawn) {
+  const why = status === 'suppressed'
+    ? `Every “${metricLabel}” figure for ${name} is suppressed for student privacy`
+    : `DPI reports no “${metricLabel}” figures for ${name}`
+  return othersDrawn
+    ? `${why}, so ${name} has no line here. The other lines are shown for context.`
+    : `${why}, so there is no chart to draw.`
+}

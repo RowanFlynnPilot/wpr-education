@@ -89,3 +89,18 @@ describe('suppressedYears', () => {
       .toEqual(['2009-10', '2012-13'])
   })
 })
+
+import { emptySeriesText, seriesStatus } from '../chartData'
+
+describe('seriesStatus', () => {
+  const c = (value) => ({ value, suppressed: value == null })
+  it('separates no data from all-suppressed from drawable', () => {
+    expect(seriesStatus({})).toBe('none')
+    expect(seriesStatus({ '2023-24': c(null), '2024-25': c(null) })).toBe('suppressed')
+    expect(seriesStatus({ '2023-24': c(null), '2024-25': c(0) })).toBe('ok')
+  })
+  it('never calls a redaction missing data', () => {
+    expect(emptySeriesText('suppressed', 'Students tested', 'Edgar', false)).toMatch(/suppressed for student privacy.*no chart/)
+    expect(emptySeriesText('none', '5-year rate', 'Edgar', true)).toMatch(/reports no .*no line here/)
+  })
+})

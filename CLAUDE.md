@@ -292,6 +292,17 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   ones — pressed and pulsing (`.pending`, `aria-busy`) until the line
   draws, so quick successive clicks can't drop a selection. Unmounted
   chart slots read "Chart loading…" (CSS `:empty`, hidden in print).
+- Empty states: `seriesStatus` (`lib/chartData.js`) classes a series as
+  drawable, all-suppressed or no-data — never conflating a redaction
+  with missing data. When the page's own line has nothing to draw
+  (Edgar AP is the reference case: every year suppressed) the chart
+  carries a note saying why; if no other line draws either, a
+  `.chart-empty` box replaces the chart (district, school and embed).
+  Legend entries without a line read "(suppressed)" / "(no data)".
+  School pages list topics DPI doesn't report for the school and point
+  to the district for finance, open enrollment and referenda; a district
+  with no referenda on record says so. (All 47 districts currently carry
+  all ten topics and at least one referendum.)
 - Error states (`components/ErrorPanel.jsx`, `lib/errors.js`): three
   failure tiers — index/state missing is fatal (masthead still renders);
   a district file failing breaks that page only and clears on

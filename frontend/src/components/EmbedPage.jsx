@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import wprBadge from '../assets/wpr-typewriter-badge.png'
 import { loadSchools } from '../lib/data'
-import { suppressedYears } from '../lib/chartData'
+import { emptySeriesText, seriesStatus, suppressedYears } from '../lib/chartData'
 import { ACCENTS } from '../lib/logos'
 import { COLORS, TOPICS, breaksFor, fmtYear, sourceFor } from '../lib/meta'
 import { buildSeriesList } from '../lib/series'
@@ -77,6 +77,9 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
     .map((s) => (s.key === 'district' && accent ? { ...s, color: accent } : s))
   const supYears = suppressedYears(seriesList[seriesList.length - 1].cells)
   const topicBreaks = breaksFor(topic.id)
+  const ownStatus = seriesStatus(seriesList[seriesList.length - 1].cells)
+  const othersDrawn = seriesList.slice(0, -1).some((sr) => seriesStatus(sr.cells) === 'ok')
+  const emptyText = emptySeriesText(ownStatus, meta.label, subjectLabel, othersDrawn)
 
   return (
     <main className="embed-page">
@@ -93,17 +96,24 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
         </p>
       </div>
 
-      <TrendChart
-        topicId={topic.id}
-        kind={meta.kind}
-        seriesList={seriesList}
-        size="large"
-        ariaLabel={`${topic.label} — ${meta.label} trend for ${subjectLabel}`}
-      />
+      {ownStatus !== 'ok' && !othersDrawn ? (
+        <p className="chart-empty" role="status">{emptyText}</p>
+      ) : (
+        <>
+          {ownStatus !== 'ok' && <p className="suppression-note">{emptyText}</p>}
+          <TrendChart
+            topicId={topic.id}
+            kind={meta.kind}
+            seriesList={seriesList}
+            size="large"
+            ariaLabel={`${topic.label} — ${meta.label} trend for ${subjectLabel}`}
+          />
+        </>
+      )}
 
       <ChartLegend series={[...seriesList].reverse()} />
 
-      {supYears.length > 0 && (
+      {supYears.length > 0 && ownStatus === 'ok' && (
         <p className="suppression-note">
           {subjectLabel} data for {supYears.join(', ')}: <strong>suppressed for student privacy</strong>.
         </p>

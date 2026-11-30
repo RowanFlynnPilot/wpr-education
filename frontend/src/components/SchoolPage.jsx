@@ -60,6 +60,10 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
   const peerDocs = [{ doc: districtDoc, label: `${entry.label} (district)` }]
   const peerColorOf = () => COLORS.peers[0]
   const visibleTopics = TOPICS.filter((t) => Object.keys(school.topics[t.id] ?? {}).length > 0)
+  // Finance and open enrollment are district-only by nature; the rest are
+  // absent because of the grades this school serves.
+  const DISTRICT_ONLY = ['finance', 'open_enrollment']
+  const missingTopics = TOPICS.filter((t) => !visibleTopics.includes(t) && !DISTRICT_ONLY.includes(t.id))
 
   // Sibling schools, for switching without a trip back to the district
   // page. A school whose data ends before the district's newest year has
@@ -118,6 +122,17 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
         Each chart shows {school.name} with the {entry.label} district-wide line
         for context (raw counts show the school alone); rate and score charts add Wisconsin. School-level groups
         are small, so expect more privacy suppression than district views.
+      </p>
+      <p className="overlay-note missing-topics">
+        {missingTopics.length > 0 && (
+          <>
+            <strong>Not shown for this school:</strong>{' '}
+            {missingTopics.map((t) => t.label).join(', ')} — DPI publishes no
+            figures here, usually because of the grades the school serves.{' '}
+          </>
+        )}
+        Spending, open enrollment and referenda are reported for the district
+        as a whole — see <a href={`#/${districtCode}`}>{entry.label} School District</a>.
       </p>
 
       {visibleTopics.map((topic) => (

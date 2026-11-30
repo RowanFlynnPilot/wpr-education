@@ -1382,6 +1382,24 @@ main:focus {
 .app-embed > .loading {
   min-height: 420px;
 }
+/* Nothing to draw: say why, in the chart's place. */
+.chart-empty {
+  margin: 10px 0 14px;
+  padding: 34px 22px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.legend-none {
+  color: var(--muted);
+  font-style: italic;
+}
+.missing-topics {
+  margin-top: -6px;
+}
 /* A chart that hasn't mounted yet says so instead of leaving a blank. */
 .chart-slot:empty {
   display: flex;

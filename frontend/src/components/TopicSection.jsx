@@ -3,7 +3,7 @@
 // district page (primary = district, peers selectable) and the school
 // page (primary = school, the district itself rides as the one "peer").
 import { useEffect, useRef, useState } from 'react'
-import { suppressedYears } from '../lib/chartData'
+import { emptySeriesText, seriesStatus, suppressedYears } from '../lib/chartData'
 import { chartCSV, downloadCSV, slugify } from '../lib/csv'
 import { loadSubgroups } from '../lib/data'
 import { embedSnippet, embedUrl } from '../lib/embed'
@@ -136,6 +136,16 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
   const districtCells = groupMode ? {} : seriesList[seriesList.length - 1].cells
 
   const supYears = suppressedYears(districtCells)
+  // Empty states: the page's own line may have nothing to draw (metric
+  // never reported, or every year redacted) while comparison lines do.
+  const ownStatus = groupMode ? 'ok' : seriesStatus(districtCells)
+  const othersDrawn = seriesList.slice(0, -1).some((sr) => seriesStatus(sr.cells) === 'ok')
+  const nothingDrawn = groupMode
+    ? !seriesList.some((sr) => seriesStatus(sr.cells) === 'ok')
+    : ownStatus !== 'ok' && !othersDrawn
+  const emptyText = groupMode
+    ? `DPI reports no “${meta.label}” figures by student group for ${doc.district.dpi_name}, or every one is suppressed for student privacy.`
+    : emptySeriesText(ownStatus, meta.label, doc.district.dpi_name, othersDrawn)
   const groupSuppression = groupMode
     ? seriesList
         .map((s) => ({ label: s.label, years: suppressedYears(s.cells) }))
@@ -224,8 +234,14 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         </p>
       )}
 
+      {ownStatus !== 'ok' && !nothingDrawn && (
+        <p className="suppression-note">{emptyText}</p>
+      )}
+
       {dimension && !subDoc ? (
         <Loading inline label="Loading student groups…" />
+      ) : nothingDrawn ? (
+        <p className="chart-empty" role="status">{emptyText}</p>
       ) : (
         <LazyMount>
           <TrendChart
@@ -253,9 +269,11 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
       <div className="chart-foot">
         <ChartLegend series={legendList} onFocus={setFocusKey} />
         <div className="chart-actions">
-          <button className="csv-button" onClick={() => setExpanded(true)} aria-haspopup="dialog">
-            ⤢ Expand
-          </button>
+          {!nothingDrawn && (
+            <button className="csv-button" onClick={() => setExpanded(true)} aria-haspopup="dialog">
+              ⤢ Expand
+            </button>
+          )}
           <button className="csv-button" onClick={exportCSV}>
             ↓ CSV
           </button>
@@ -352,7 +370,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         </p>
       )}
 
-      {!groupMode && supYears.length > 0 && (
+      {!groupMode && ownStatus === 'ok' && supYears.length > 0 && (
         <p className="suppression-note">
           {doc.district.dpi_name} {metric === topic.defaultMetric ? '' : `${meta.label.toLowerCase()} `}
           data for {supYears.join(', ')}: <strong>suppressed for student privacy</strong>{' '}

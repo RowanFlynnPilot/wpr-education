@@ -34,6 +34,7 @@ export default function DistrictPage({ code, peers, requestedPeers = peers, fail
   // Only topics this district has data for: many small districts offer no
   // AP exams, and K-8 districts have no PreACT/graduation rows at all.
   const visibleTopics = TOPICS.filter((t) => Object.keys(doc.topics[t.id] ?? {}).length > 0)
+  const missingTopics = TOPICS.filter((t) => !visibleTopics.includes(t))
 
   // Schools nav renders from the roster embedded in the district doc —
   // no extra fetch; the full per-school metrics load only on school pages.
@@ -210,6 +211,16 @@ export default function DistrictPage({ code, peers, requestedPeers = peers, fail
         </details>
       )}
       <p className="overlay-note">Rate and score charts show Wisconsin statewide as a dashed line; raw-count charts stay district-scale.</p>
+      {missingTopics.length > 0 && (
+        // A section that is simply absent reads as an oversight: say that
+        // DPI has nothing, and for which topics.
+        <p className="overlay-note missing-topics">
+          <strong>Not shown for {entry.label}:</strong>{' '}
+          {missingTopics.map((t) => t.label).join(', ')}. DPI publishes no
+          figures for {missingTopics.length === 1 ? 'this topic' : 'these topics'} here
+          — usually grades the district doesn't serve or exams it doesn't offer.
+        </p>
+      )}
 
       {visibleTopics.map((topic) => (
         <TopicSection
