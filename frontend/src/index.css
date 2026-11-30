@@ -1372,6 +1372,43 @@ main:focus {
 .loading-page {
   min-height: 1200px;
 }
+.loading-slow {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--body);
+  font-size: 13px;
+}
+/* Story embeds: hold roughly a chart's height so the article doesn't jump. */
+.app-embed > .loading {
+  min-height: 420px;
+}
+/* A chart that hasn't mounted yet says so instead of leaving a blank. */
+.chart-slot:empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.chart-slot:empty::before {
+  content: 'Chart loading…';
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+/* Selected, file still downloading: pressed at once, pulsing until the line draws. */
+.peer-pill.pending {
+  animation: pending-pulse 1s ease-in-out infinite alternate;
+  cursor: progress;
+}
+@keyframes pending-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peer-pill.pending { animation: none; opacity: 0.7; }
+}
+@media print {
+  .chart-slot:empty::before { content: none; }
+}
 /* Chart slot reserved before a below-the-fold chart mounts. */
 .chart-slot {
   min-height: 290px;

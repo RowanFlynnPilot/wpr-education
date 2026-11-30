@@ -7,6 +7,7 @@ import { COLORS, TOPICS, breaksFor, fmtYear, sourceFor } from '../lib/meta'
 import { buildSeriesList } from '../lib/series'
 import ChartLegend from './ChartLegend'
 import ErrorPanel, { NotFoundPanel } from './ErrorPanel'
+import Loading from './Loading'
 import TrendChart from './TrendChart'
 
 // Story mode: one district, one topic, one chart, minimal chrome — made to
@@ -31,7 +32,7 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
   const school = schoolCode ? schoolsDoc?.schools?.[schoolCode] : null
   const toolHref = `${window.location.pathname}#/${code}`
   if (schoolCode && schoolError) return <ErrorPanel error={schoolError} title="Couldn't load the school data" />
-  if (schoolCode && !schoolsDoc) return <div className="loading" role="status">Loading school data…</div>
+  if (schoolCode && !schoolsDoc) return <Loading label="Loading chart…" />
   if (schoolCode && !school) {
     return (
       <NotFoundPanel title="School not found" href={toolHref} linkLabel={`Open ${entry.label} in the full tool`} newTab>

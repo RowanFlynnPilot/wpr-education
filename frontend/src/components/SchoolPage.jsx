@@ -7,6 +7,7 @@ import { loadSchools } from '../lib/data'
 import { ACCENTS } from '../lib/logos'
 import { COLORS, TOPICS, fmtYear } from '../lib/meta'
 import ErrorPanel from './ErrorPanel'
+import Loading from './Loading'
 import SnapshotGrid from './SnapshotGrid'
 import TopicSection from './TopicSection'
 
@@ -38,7 +39,7 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
   }, [school, schoolsDoc, entry.label])
 
   if (error) return <ErrorPanel error={error} title="Couldn't load the school data" />
-  if (!schoolsDoc) return <div className="loading loading-page" role="status">Loading school data…</div>
+  if (!schoolsDoc) return <Loading page label={`Loading ${entry.label} schools…`} />
   if (!school) {
     return (
       <div className="error-panel" role="alert">

@@ -23,7 +23,17 @@
     <title>Central Wisconsin School Data — Wausau Pilot &amp; Review</title>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Shown until the app boots (replaced on mount), so a slow first
+         load is a spinner on cream, not a blank frame. -->
+    <div id="root"><div class="loading loading-page" role="status">Loading school data…</div></div>
+    <noscript>
+      <style>#root { display: none; }</style>
+      <p style="max-width: 460px; margin: 40px auto; padding: 0 16px; font-family: Georgia, serif;">
+        Central Wisconsin School Data is an interactive tool and needs
+        JavaScript to run. Please turn JavaScript on in your browser, or
+        visit <a href="https://wausaupilotandreview.com/">Wausau Pilot &amp; Review</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

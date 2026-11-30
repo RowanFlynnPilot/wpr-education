@@ -22,7 +22,12 @@ const typeRank = (t) => {
   return i === -1 ? TYPE_ORDER.length : i
 }
 
-export default function DistrictPage({ code, peers, failedPeerLabels = [], onRetryPeers, index, state, docs }) {
+// `peers` are the comparison districts whose files have arrived (they
+// draw lines); `requestedPeers` is everything the URL asks for, including
+// ones still downloading. Selection state follows the request, so a click
+// registers at once on a slow connection and a second click can't drop
+// the first.
+export default function DistrictPage({ code, peers, requestedPeers = peers, failedPeerLabels = [], onRetryPeers, index, state, docs }) {
   const doc = docs[code]
   const entry = index.districts.find((d) => d.dpi_code === code)
   const others = index.districts.filter((d) => d.dpi_code !== code)
@@ -48,13 +53,15 @@ export default function DistrictPage({ code, peers, failedPeerLabels = [], onRet
     window.location.hash = `#/${code}${list.length ? `?peers=${list.join(',')}` : ''}`
   }
   const togglePeer = (peerCode) =>
-    setPeers(peers.includes(peerCode) ? peers.filter((x) => x !== peerCode) : [...peers, peerCode])
+    setPeers(requestedPeers.includes(peerCode)
+      ? requestedPeers.filter((x) => x !== peerCode)
+      : [...requestedPeers, peerCode])
 
   // Each district has a preferred color (stable regardless of toggle
   // order), but 46 districts share 7 colors: when two selected peers
   // would collide, the later-selected one takes the next free color.
   const peerColors = {}
-  for (const p of peers) {
+  for (const p of requestedPeers) {
     const taken = new Set(Object.values(peerColors))
     let i = others.findIndex((d) => d.dpi_code === p) % COLORS.peers.length
     for (let n = 0; n < COLORS.peers.length && taken.has(COLORS.peers[i]); n++) {
@@ -64,7 +71,7 @@ export default function DistrictPage({ code, peers, failedPeerLabels = [], onRet
   }
   const peerColorOf = (peerCode) => peerColors[peerCode]
   // One line per palette color: past that the chart is unreadable anyway.
-  const atCap = peers.length >= MAX_PEERS
+  const atCap = requestedPeers.length >= MAX_PEERS
 
   // Districts closest in enrollment from the rest of the region — the
   // comparison most readers want and the hardest to find by name.
@@ -75,22 +82,24 @@ export default function DistrictPage({ code, peers, failedPeerLabels = [], onRet
       .sort((a, b) => Math.abs(sizeOf(a) - enrollment.value) - Math.abs(sizeOf(b) - enrollment.value))
       .slice(0, 4)
     : []
-  const regionSelected = peers.filter(
+  const regionSelected = requestedPeers.filter(
     (p) => index.districts.find((d) => d.dpi_code === p).county !== entry.county).length
 
   // Open the full region list when a selected peer is only findable
   // there — not for picks made from the similar-size row above it.
-  const regionOpen = peers.some((p) =>
+  const regionOpen = requestedPeers.some((p) =>
     index.districts.find((d) => d.dpi_code === p).county !== entry.county
     && !similar.some((d) => d.dpi_code === p))
 
   const peerPill = (d, label = d.label) => {
-    const on = peers.includes(d.dpi_code)
+    const on = requestedPeers.includes(d.dpi_code)
+    const pending = on && !peers.includes(d.dpi_code) && !failedPeerLabels.includes(d.label)
     return (
       <button
         key={d.dpi_code}
-        className={`pill peer-pill${on ? ' active' : ''}`}
+        className={`pill peer-pill${on ? ' active' : ''}${pending ? ' pending' : ''}`}
         aria-pressed={on}
+        aria-busy={pending || undefined}
         disabled={!on && atCap}
         style={on ? peerPillStyle(peerColorOf(d.dpi_code)) : undefined}
         onClick={() => togglePeer(d.dpi_code)}
@@ -128,9 +137,9 @@ export default function DistrictPage({ code, peers, failedPeerLabels = [], onRet
       <div className="peer-select">
         <span className="peer-select-label">Compare with {entry.county} County:</span>
         {others.filter((d) => d.county === entry.county).map((d) => peerPill(d))}
-        {peers.length > 0 && (
+        {requestedPeers.length > 0 && (
           <button className="peer-clear" onClick={() => setPeers([])}>
-            Clear {peers.length === 1 ? 'comparison' : `all ${peers.length}`}
+            Clear {requestedPeers.length === 1 ? 'comparison' : `all ${requestedPeers.length}`}
           </button>
         )}
       </div>

@@ -12,6 +12,7 @@ import { DIMENSIONS, breaksFor, fmtTableValue, fmtValue, fmtYear, sourceFor } fr
 import { buildGroupSeriesList, buildSeriesList } from '../lib/series'
 import ChartLegend from './ChartLegend'
 import ChartModal from './ChartModal'
+import Loading from './Loading'
 import TrendChart from './TrendChart'
 
 // Mount children once the slot nears the viewport — or, failing that, a
@@ -224,7 +225,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
       )}
 
       {dimension && !subDoc ? (
-        <div className="loading loading-inline" role="status">Loading student groups…</div>
+        <Loading inline label="Loading student groups…" />
       ) : (
         <LazyMount>
           <TrendChart

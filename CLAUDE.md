@@ -284,6 +284,14 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   visible; the break list, definitions, U.S.-line, open enrollment and
   finance notes sit in `<details>` (1,625px -> 563px tall). They are
   opened on `beforeprint` so the printed report still carries them all.
+- Loading states (`components/Loading.jsx`): one indicator that names
+  what is loading ("Loading Edgar…") and admits a slow wait after 6s.
+  `index.html` ships a static spinner + `<noscript>` message inside
+  `#root`; the masthead renders while index/state load. Peer pills
+  follow the URL's requested peers (`requestedPeers`), not just loaded
+  ones — pressed and pulsing (`.pending`, `aria-busy`) until the line
+  draws, so quick successive clicks can't drop a selection. Unmounted
+  chart slots read "Chart loading…" (CSS `:empty`, hidden in print).
 - Error states (`components/ErrorPanel.jsx`, `lib/errors.js`): three
   failure tiers — index/state missing is fatal (masthead still renders);
   a district file failing breaks that page only and clears on

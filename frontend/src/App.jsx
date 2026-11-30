@@ -3,6 +3,7 @@ import wprBadge from './assets/wpr-typewriter-badge.png'
 import wprWordmark from './assets/wpr-logo.png'
 import ErrorPanel, { ErrorBoundary, NotFoundPanel } from './components/ErrorPanel'
 import Landing from './components/Landing'
+import Loading from './components/Loading'
 import MethodologyFooter from './components/MethodologyFooter'
 import { loadCore, loadDocs } from './lib/data'
 import { TOPICS } from './lib/meta'
@@ -66,15 +67,10 @@ function useHeightReporter() {
   }, [])
 }
 
-const Loading = () => <div className="loading" role="status">Loading district data…</div>
-
-// Fallback while a lazy page chunk loads inside <main>: tall enough to keep
+// Page-level loading inside <main> uses <Loading page>: tall enough to keep
 // the footer below the fold, so it doesn't render in view and then get
 // shoved down when the page arrives (was a 0.50 layout shift). A fixed
 // height, not vh — in the auto-sized iframe vh tracks content height.
-const PageLoading = () => (
-  <div className="loading loading-page" role="status">Loading district data…</div>
-)
 
 // WPR's flag. Rendered even when the data fails to load, so an error
 // never looks like a blank or broken embed.
@@ -209,13 +205,26 @@ export default function App() {
       </div>
     )
   }
-  if (!core) return <Loading />
+  // The route is known before any data is: show the real masthead (or the
+  // bare embed frame) while index/state load, so nothing jumps when they land.
+  if (!core) {
+    return isEmbed ? (
+      <div className="app app-embed"><Loading label="Loading chart…" /></div>
+    ) : (
+      <div className="app">
+        <Masthead />
+        <p className="dateline"><span>&nbsp;</span></p>
+        <main><Loading page /></main>
+      </div>
+    )
+  }
 
   const { index, state } = core
   const validPeers = neededPeers.filter((p) => docs[p])
   const labelOf = (code) => index.districts.find((d) => d.dpi_code === code).label
   const failedPeerLabels = failedPeers.filter((p) => neededPeers.includes(p)).map(labelOf)
   const retryPeers = () => setPeerRetry((n) => n + 1)
+  const pageLoading = <Loading page label={entry ? `Loading ${entry.label}…` : undefined} />
 
   if (isEmbed) {
     return (
@@ -233,10 +242,10 @@ export default function App() {
         ) : pageError ? (
           <ErrorPanel error={pageError} title="Couldn't load this chart" />
         ) : !docReady ? (
-          <Loading />
+          <Loading label="Loading chart…" />
         ) : (
           <ErrorBoundary key={route.path}>
-            <Suspense fallback={<Loading />}>
+            <Suspense fallback={<Loading label="Loading chart…" />}>
               <EmbedPage
                 code={districtCode}
                 topicId={segments[2]}
@@ -282,11 +291,11 @@ export default function App() {
         ) : pageError ? (
           <ErrorPanel error={pageError} title={`Couldn't load ${entry.label}`} />
         ) : !docReady ? (
-          <PageLoading />
+          pageLoading
         ) : (
           <ErrorBoundary key={route.path}>
             {isSchoolPage ? (
-              <Suspense fallback={<PageLoading />}>
+              <Suspense fallback={pageLoading}>
                 <SchoolPage
                   districtCode={districtCode}
                   schoolCode={segments[2]}
@@ -296,10 +305,11 @@ export default function App() {
                 />
               </Suspense>
             ) : isDistrict ? (
-              <Suspense fallback={<PageLoading />}>
+              <Suspense fallback={pageLoading}>
                 <DistrictPage
                   code={districtCode}
                   peers={validPeers}
+                  requestedPeers={neededPeers}
                   failedPeerLabels={failedPeerLabels}
                   onRetryPeers={retryPeers}
                   index={index}

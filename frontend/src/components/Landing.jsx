@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
+import Loading from './Loading'
 import { loadDocs } from '../lib/data'
 import { searchIndex } from '../lib/search'
 import { COLORS, TOPICS, fmtValue, fmtYear } from '../lib/meta'
@@ -263,7 +264,7 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
       <p className="spark-note">Small lines show the statewide trend (regional total for enrollment) — tap a card for the full chart.</p>
 
       {expanded && (
-        <Suspense fallback={<div className="loading" role="status">Loading chart…</div>}>
+        <Suspense fallback={<Loading label="Loading chart…" />}>
           <KpiModal {...expanded} onClose={() => setExpanded(null)} />
         </Suspense>
       )}
