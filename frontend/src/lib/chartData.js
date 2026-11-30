@@ -47,8 +47,8 @@ function segmentIndex(year, breakYears) {
 // The x-axis year domain is the union of all data years AND every break /
 // annotation year for the topic, so annotations for years with no data yet
 // (e.g. the 2025-26 Enhanced ACT notes) still render.
-export function buildChart(topicId, seriesList) {
-  return buildChartWithBreaks(breaksFor(topicId), seriesList)
+export function buildChart(topicId, seriesList, metric) {
+  return buildChartWithBreaks(breaksFor(topicId, metric), seriesList)
 }
 
 // Split out so the segmentation mechanism stays testable even when no

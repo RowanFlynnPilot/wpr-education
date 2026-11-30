@@ -353,6 +353,17 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   rules as the scorecard: silent across a gap, a redaction or a hard
   break); dashed lines get dashed swatches; narrower on phones. On
   phones the legend sits on its own row above the chart buttons.
+- Break annotations can be scoped to measures: an entry in
+  `config/breaks.json` may list `metrics` (metric ids), and
+  `breaksFor(topicId, metric)` then keeps it off that topic's other
+  charts, tables, CSV rows, tooltips and year-change figures. Scoped
+  2026-11-29: `compcost-recalc-2023-24` -> cost_per_member only (it was
+  also marking the revenue-limit chart); `oe-redaction-2019-20` -> the
+  three pupil-count measures (aid dollars are never redacted). Under
+  each chart, a hard comparability break prints in full; context
+  annotations show their headline with the paragraph behind a
+  disclosure (opened for print); a marker on a year DPI hasn't published
+  yet says "{year} results are not yet published."
 - Chart modal ("Expand", and landing KPI cards): a native modal
   `<dialog>` (`components/ChartModal.jsx`) — focus trapped, page behind
   inert, Esc/backdrop/✕ close, focus returns to the opener. Inside the

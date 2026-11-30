@@ -106,3 +106,19 @@ describe('fmtTableValue', () => {
     expect(fmtTableValue(7590, 'count')).toBe('7,590')
   })
 })
+
+import { breaksFor as breaksForMetric } from '../meta'
+
+describe('breaksFor with a metric', () => {
+  const ids = (list) => list.map((b) => b.id)
+  it('keeps metric-scoped entries off the charts they do not describe', () => {
+    expect(ids(breaksForMetric('finance', 'cost_per_member'))).toContain('compcost-recalc-2023-24')
+    expect(ids(breaksForMetric('finance', 'revenue_limit_per_member'))).not.toContain('compcost-recalc-2023-24')
+    expect(ids(breaksForMetric('open_enrollment', 'net_pupils'))).toContain('oe-redaction-2019-20')
+    expect(ids(breaksForMetric('open_enrollment', 'net_aid'))).not.toContain('oe-redaction-2019-20')
+  })
+  it('returns everything for the topic when no metric is given, and unscoped entries always', () => {
+    expect(ids(breaksForMetric('finance'))).toContain('compcost-recalc-2023-24')
+    expect(ids(breaksForMetric('forward', 'math_prof_pct'))).toEqual(ids(breaksForMetric('forward')))
+  })
+})

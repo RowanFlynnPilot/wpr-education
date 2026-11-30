@@ -196,11 +196,18 @@ export function fmtTableValue(value, kind) {
   return fmtValue(value, kind)
 }
 
-export function breaksFor(topicId) {
+export function breaksFor(topicId, metric) {
   // Chronological, so the numbered chart markers read 1, 2, 3 left to
   // right regardless of the order entries were added to breaks.json.
-  return BREAKS.filter((b) => b.topics.includes(topicId))
-    .sort((a, b) => a.school_year.localeCompare(b.school_year))
+  // An entry may name the `metrics` it applies to; given a metric, only
+  // matching entries come back (a derived view answers for the measure it
+  // is computed from). Without a metric, everything for the topic.
+  const topic = TOPICS.find((t) => t.id === topicId)
+  const baseMetric = metric ? (topic?.metrics[metric]?.derivedFrom ?? metric) : null
+  return BREAKS
+    .filter((b) => b.topics.includes(topicId))
+    .filter((b) => !b.metrics || !baseMetric || b.metrics.includes(baseMetric))
+    .sort((x, y) => x.school_year.localeCompare(y.school_year))
 }
 
 // Colors: WPR design system.

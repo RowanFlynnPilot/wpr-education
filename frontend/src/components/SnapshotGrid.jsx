@@ -38,7 +38,7 @@ export default function SnapshotGrid({ topics, doc, compareDoc, compareLabel, st
           && !other.cell.suppressed && meta.kind !== 'count'
         // One-year change, only where the two years are honestly comparable
         // (see lib/snapshot.js); a topic no longer reported gets none.
-        const change = stale ? null : yearChange(doc, t.id, t.defaultMetric, meta.kind, breaksFor(t.id))
+        const change = stale ? null : yearChange(doc, t.id, t.defaultMetric, meta.kind, breaksFor(t.id, t.defaultMetric))
         // Hidden separators give the stacked spans sentence breaks for
         // screen readers while the accessible name stays the visible text
         // (an aria-label that rewords it breaks voice control).

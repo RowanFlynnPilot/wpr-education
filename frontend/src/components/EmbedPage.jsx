@@ -76,7 +76,7 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
   const seriesList = buildSeriesList({ topic, metric: chosenMetric, doc, stateDoc: state, peerDocs, peerColorOf })
     .map((s) => (s.key === 'district' && accent ? { ...s, color: accent } : s))
   const supYears = suppressedYears(seriesList[seriesList.length - 1].cells)
-  const topicBreaks = breaksFor(topic.id)
+  const topicBreaks = breaksFor(topic.id, chosenMetric)
   const ownStatus = seriesStatus(seriesList[seriesList.length - 1].cells)
   const othersDrawn = seriesList.slice(0, -1).some((sr) => seriesStatus(sr.cells) === 'ok')
   const emptyText = emptySeriesText(ownStatus, meta.label, subjectLabel, othersDrawn)
@@ -103,6 +103,7 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
           {ownStatus !== 'ok' && <p className="suppression-note">{emptyText}</p>}
           <TrendChart
             topicId={topic.id}
+            metric={chosenMetric}
             kind={meta.kind}
             seriesList={seriesList}
             size="large"

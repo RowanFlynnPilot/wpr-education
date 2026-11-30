@@ -3,6 +3,7 @@ import wprBadge from '../assets/wpr-typewriter-badge.png'
 import { BREAKS, TOPICS } from '../lib/meta'
 
 const topicLabel = (id) => TOPICS.find((t) => t.id === id)?.label ?? id
+const metricLabel = (topicId, m) => TOPICS.find((t) => t.id === topicId)?.metrics[m]?.label ?? m
 
 export default function MethodologyFooter({ generated }) {
   const refreshed = new Date(generated).toLocaleDateString('en-US', {
@@ -15,7 +16,8 @@ export default function MethodologyFooter({ generated }) {
   useEffect(() => {
     let closed = []
     const open = () => {
-      closed = [...ref.current.querySelectorAll('details:not([open])')]
+      // ...and the chart notes' collapsed paragraphs, which live outside the footer.
+      closed = [...document.querySelectorAll('.methodology details:not([open]), details.break-detail:not([open])')]
       closed.forEach((d) => { d.open = true })
     }
     const restore = () => {
@@ -62,7 +64,7 @@ export default function MethodologyFooter({ generated }) {
           {breaks.map((b) => (
             <li key={b.id}>
               <strong>{b.school_year} — {b.label}</strong>{' '}
-              <span className="break-topic">({b.topics.map(topicLabel).join(', ')} charts)</span>.{' '}
+              <span className="break-topic">({b.topics.map(topicLabel).join(', ')} charts{b.metrics ? `: ${b.metrics.map((m) => metricLabel(b.topics[0], m)).join(', ')}` : ''})</span>.{' '}
               {b.detail}
             </li>
           ))}

@@ -153,8 +153,8 @@ function shortNum(v, kind) {
 // no data exists for that year yet.
 // size 'large' (the expanded modal / story embeds) adds value labels on the
 // primary series and roomier type; 'normal' labels only the latest point.
-export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size = 'normal', showLabels = true, focusKey = null }) {
-  const { rows, seriesKeys, topicBreaks } = buildChart(topicId, seriesList)
+export default function TrendChart({ topicId, metric, kind, seriesList, ariaLabel, size = 'normal', showLabels = true, focusKey = null }) {
+  const { rows, seriesKeys, topicBreaks } = buildChart(topicId, seriesList, metric)
   const large = size === 'large'
 
   // Every plotted value, for axis decisions below.

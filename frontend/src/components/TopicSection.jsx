@@ -159,7 +159,10 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         .map((s) => ({ label: s.label, years: suppressedYears(s.cells) }))
         .filter((g) => g.years.length)
     : []
-  const topicBreaks = breaksFor(topic.id)
+  const topicBreaks = breaksFor(topic.id, metric)
+  // A marker can sit on a year DPI hasn't published yet (2025-26 ACT):
+  // its note says so rather than reading as if the data were here.
+  const newestYear = seriesList.flatMap((sr) => Object.keys(sr.cells)).sort().at(-1) ?? ''
   const rowYears = tableYears(seriesList, groupMode ? [] : topicBreaks)
   const tableHasGap = rowYears.some((y) => seriesList.some((sr) => !sr.cells[y]))
   const tableHasSuppressed = seriesList.some((sr) => Object.values(sr.cells).some((c) => c.suppressed))
@@ -268,6 +271,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         <LazyMount>
           <TrendChart
             topicId={topic.id}
+            metric={metric}
             kind={meta.kind}
             seriesList={seriesList}
             showLabels={!groupMode}
@@ -323,6 +327,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         >
           <TrendChart
             topicId={topic.id}
+            metric={metric}
             kind={meta.kind}
             seriesList={seriesList}
             size="large"
@@ -474,17 +479,35 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
 
       {topicBreaks.length > 0 && (
         <ul className="break-notes">
-          {topicBreaks.map((b, i) => (
-            <li key={b.id} className={`break-note ${b.type}`}>
-              <span className="break-badge">{i + 1}</span>
-              <span>
-                <strong>{b.school_year}: {b.label}.</strong> {b.detail.split(' Extend topics')[0]}
-                {b.type === 'comparability_break' && (
-                  <em> Values on either side of this line are not directly comparable, so the trend line breaks.</em>
+          {topicBreaks.map((b, i) => {
+            const head = (
+              <>
+                <strong>{fmtYear(b.school_year)}: {b.label}.</strong>
+                {b.school_year > newestYear && (
+                  <span className="break-pending"> {fmtYear(b.school_year)} results are not yet published.</span>
                 )}
-              </span>
-            </li>
-          ))}
+              </>
+            )
+            return (
+              <li key={b.id} className={`break-note ${b.type}`}>
+                <span className="break-badge">{i + 1}</span>
+                {b.type === 'comparability_break' ? (
+                  // A hard break is the one note nobody should have to open.
+                  <span>
+                    {head} {b.detail}
+                    <em> Values on either side of this line are not directly comparable, so the trend line breaks.</em>
+                  </span>
+                ) : (
+                  // Context notes: the headline stays visible, the paragraph
+                  // opens on demand (and for print — see MethodologyFooter).
+                  <details className="break-detail">
+                    <summary>{head}</summary>
+                    <p>{b.detail}</p>
+                  </details>
+                )}
+              </li>
+            )
+          })}
         </ul>
       )}
     </section>

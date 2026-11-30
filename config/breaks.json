@@ -1,5 +1,5 @@
 {
-  "_comment": "Methodology breaks and annotations, rendered on every trend chart whose topic matches. label and detail are READER-FACING (charts, embeds and the footer print them verbatim) — maintainer reminders belong in CLAUDE.md, not here. type 'comparability_break' = values before/after are not directly comparable (chart draws a hard visual break). type 'annotation' = context the reader needs but the series continues. Classify against the metrics actually charted: the 2023-24 cut-score change is TWO entries because it lands differently per topic — an annotation for ACT (we chart score averages, comparable across a cut-score change) but a hard comparability_break for Forward (we chart proficiency-category rates, which the cut scores define). Add an entry every time DPI changes a definition, cut score, or vendor — check the About the Data pages and master errata before each refresh.",
+  "_comment": "Methodology breaks and annotations, rendered on every trend chart whose topic matches — or, when an entry lists 'metrics' (metric ids from frontend/src/lib/meta.js), only on that topic's charts of those measures (the cost-per-member recalculation says nothing about revenue limits; aid dollars are never redacted). label and detail are READER-FACING (charts, embeds and the footer print them verbatim) — maintainer reminders belong in CLAUDE.md, not here. type 'comparability_break' = values before/after are not directly comparable (chart draws a hard visual break). type 'annotation' = context the reader needs but the series continues. Classify against the metrics actually charted: the 2023-24 cut-score change is TWO entries because it lands differently per topic — an annotation for ACT (we chart score averages, comparable across a cut-score change) but a hard comparability_break for Forward (we chart proficiency-category rates, which the cut scores define). Add an entry every time DPI changes a definition, cut score, or vendor — check the About the Data pages and master errata before each refresh.",
   "breaks": [
     {
       "id": "cutscores-2023-24",
@@ -29,6 +29,7 @@
       "id": "compcost-recalc-2023-24",
       "school_year": "2023-24",
       "topics": ["finance"],
+      "metrics": ["cost_per_member"],
       "type": "annotation",
       "label": "DPI revised the cost-per-member calculation",
       "detail": "For 2023-24 and later annual reports, DPI recalculated how spending is split into cost categories. The total cost per member charted here remains broadly comparable, but be careful comparing spending growth across this line — part of any change can reflect the recalculation, and pandemic-era federal aid (ESSER) also inflates 2021-22 through 2023-24 spending."
@@ -37,6 +38,7 @@
       "id": "oe-redaction-2019-20",
       "school_year": "2019-20",
       "topics": ["open_enrollment"],
+      "metrics": ["net_pupils", "pupils_in", "pupils_out"],
       "type": "annotation",
       "label": "DPI began redacting small transfer counts",
       "detail": "Starting with 2019-20 (and systematically from 2020-21), DPI redacts open enrollment pupil counts under 20 for privacy. Earlier files published exact small counts. Redacted values show as suppressed; the aid-dollar figures are never redacted."

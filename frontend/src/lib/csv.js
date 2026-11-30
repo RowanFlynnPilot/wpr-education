@@ -91,9 +91,9 @@ export function allDataCSV({ doc, name, compare, topics, breaksFor, sourceFor, a
   const rows = []
   for (const topic of topics) {
     const years = doc.topics[topic.id] ?? {}
-    const breaks = breaksFor(topic.id)
     for (const [metricId, meta] of Object.entries(topic.metrics)) {
       if (meta.derivedFrom) continue
+      const breaks = breaksFor(topic.id, metricId)
       for (const year of Object.keys(years).sort()) {
         if (!(metricId in years[year])) continue
         rows.push([

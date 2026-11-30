@@ -1118,6 +1118,24 @@ a {
 .break-note em {
   color: var(--rust);
 }
+.break-detail {
+  min-width: 0;
+}
+.break-detail summary {
+  cursor: pointer;
+  list-style-position: outside;
+  margin-left: 14px;
+}
+.break-detail summary strong {
+  font-weight: 600;
+}
+.break-detail p {
+  margin: 3px 0 2px 14px;
+}
+.break-pending {
+  color: var(--muted);
+  font-style: italic;
+}
 .break-badge {
   flex: none;
   display: inline-flex;
