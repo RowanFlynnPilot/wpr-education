@@ -54,3 +54,16 @@ describe('slugify', () => {
     expect(slugify('D.C. Everest Area — East High')).toBe('d-c-everest-area-east-high')
   })
 })
+
+import { referendaCSV } from '../csv'
+
+describe('referendaCSV', () => {
+  it('keeps vote counts and never turns a missing amount into 0', () => {
+    const csv = referendaCSV([
+      { vote_date: '2025-04-01', type: 'Non-Recurring Referendum', brief: 'To exceed, by x', amount: 0, status: 'Failed', yes_votes: 10, no_votes: null },
+    ], 'Wausau', 'DPI')
+    const [head, row] = csv.trimEnd().split('\n')
+    expect(head).toBe('vote_date,district,type,question,amount_usd,status,yes_votes,no_votes,source')
+    expect(row).toBe('2025-04-01,Wausau,Non-Recurring Referendum,"To exceed, by x",,Failed,10,,DPI')
+  })
+})

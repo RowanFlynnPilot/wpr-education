@@ -120,3 +120,19 @@ export function emptySeriesText(status, metricLabel, name, othersDrawn) {
     ? `${why}, so ${name} has no line here. The other lines are shown for context.`
     : `${why}, so there is no chart to draw.`
 }
+
+// Row years for a chart's number table, newest first: every year any
+// series reports, plus methodology-marker years that fall inside that span
+// with no data of their own (Forward's cancelled 2019-20) — otherwise the
+// table skips from 2020-21 to 2018-19 without a word.
+export function tableYears(seriesList, breaks = []) {
+  const years = new Set(seriesList.flatMap((s) => Object.keys(s.cells)))
+  if (!years.size) return []
+  const sorted = [...years].sort()
+  const first = sorted[0]
+  const last = sorted[sorted.length - 1]
+  for (const b of breaks) {
+    if (b.school_year > first && b.school_year < last) years.add(b.school_year)
+  }
+  return [...years].sort().reverse()
+}

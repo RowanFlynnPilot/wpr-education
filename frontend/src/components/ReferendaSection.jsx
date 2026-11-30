@@ -5,6 +5,7 @@
 // section's place (a silently missing section reads as "no referenda").
 import { useEffect, useState } from 'react'
 import { loadReferenda } from '../lib/data'
+import { downloadCSV, referendaCSV, slugify } from '../lib/csv'
 import { fmtValue } from '../lib/meta'
 
 const TYPE_LABELS = {
@@ -59,6 +60,28 @@ const today = () => {
   const d = new Date()
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
+
+// The ballot question in DPI's words. Long ones are clamped to two lines;
+// a tap, click or Enter opens the full text (it used to be hover-only,
+// which touch and keyboard readers could never reach).
+function Brief({ text }) {
+  const [open, setOpen] = useState(false)
+  const shown = tidy(text)
+  if (shown.length <= 110) return <span className="ref-brief">{shown}</span>
+  return (
+    <button
+      type="button"
+      className={`ref-brief ref-brief-toggle${open ? ' open' : ''}`}
+      aria-expanded={open}
+      onClick={() => setOpen(!open)}
+    >
+      {shown}
+      <span className="ref-brief-more">{open ? ' Show less' : ' Show full question'}</span>
+    </button>
+  )
+}
+
+const SOURCE = 'Wisconsin DPI, School Finance Referenda database (WiSFPR)'
 
 export default function ReferendaSection({ code, districtLabel }) {
   const [doc, setDoc] = useState(null)
@@ -115,6 +138,17 @@ export default function ReferendaSection({ code, districtLabel }) {
             {upcoming.length > 0 && ` · next vote ${fmtDate(upcoming[0].vote_date)}`}
           </p>
         </div>
+        <div className="chart-actions">
+          <button
+            className="csv-button"
+            onClick={() => downloadCSV(
+              `wpr-${slugify(districtLabel)}-referenda.csv`,
+              referendaCSV(doc.referenda, districtLabel, SOURCE),
+            )}
+          >
+            ↓ CSV
+          </button>
+        </div>
       </div>
       <div className="data-table-scroll">
         <table className="referenda-table">
@@ -137,13 +171,13 @@ export default function ReferendaSection({ code, districtLabel }) {
                   {/* Phones hide the Type column; the type rides under the date. */}
                   <span className="ref-type-inline">
                     {TYPE_LABELS[e.type_code] ?? e.type}
-                    {e.brief && <span className="ref-brief" title={e.brief}>{tidy(e.brief)}</span>}
+                    {e.brief && <Brief text={e.brief} />}
                   </span>
                 </td>
                 <td>
                   {TYPE_LABELS[e.type_code] ?? e.type}
                   {/* What the question asked, in DPI's words; clamped, full text on hover. */}
-                  {e.brief && <span className="ref-brief" title={e.brief}>{tidy(e.brief)}</span>}
+                  {e.brief && <Brief text={e.brief} />}
                 </td>
                 {/* 0 means DPI has no amount on file, not a $0 question. */}
                 <td className="mono">{e.amount ? fmtValue(e.amount, 'dollars') : '—'}</td>

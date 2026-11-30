@@ -53,6 +53,19 @@ export function chartCSV(seriesList, { breaks = [], metric, kind, source } = {})
   return [header, ...rows].map((r) => r.map(esc).join(',')).join('\n') + '\n'
 }
 
+// Referenda export: one row per ballot question, oldest first. Blank
+// amount = DPI has none on file (not a $0 question); blank votes = not
+// filed. The table on the page shows only the yes share — the CSV carries
+// the counts behind it.
+export function referendaCSV(events, district, source) {
+  const header = ['vote_date', 'district', 'type', 'question', 'amount_usd', 'status', 'yes_votes', 'no_votes', 'source']
+  const rows = events.map((e) => [
+    e.vote_date, district, e.type, e.brief ?? '', e.amount || '', e.status,
+    e.yes_votes ?? '', e.no_votes ?? '', source,
+  ])
+  return [header, ...rows].map((r) => r.map(esc).join(',')).join('\n') + '\n'
+}
+
 // Lowercase, hyphenated, ASCII-only file name piece.
 export const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 

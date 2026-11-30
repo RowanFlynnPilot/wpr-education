@@ -104,3 +104,16 @@ describe('seriesStatus', () => {
     expect(emptySeriesText('none', '5-year rate', 'Edgar', true)).toMatch(/reports no .*no line here/)
   })
 })
+
+import { tableYears } from '../chartData'
+
+describe('tableYears', () => {
+  const s = [{ cells: { '2018-19': cell(1), '2020-21': cell(2) } }]
+  it('lists newest first and fills an in-span marker year that has no data', () => {
+    expect(tableYears(s, [{ school_year: '2019-20' }])).toEqual(['2020-21', '2019-20', '2018-19'])
+  })
+  it('does not extend the table past the data', () => {
+    expect(tableYears(s, [{ school_year: '2025-26' }, { school_year: '2010-11' }])).toEqual(['2020-21', '2018-19'])
+    expect(tableYears([{ cells: {} }], [{ school_year: '2019-20' }])).toEqual([])
+  })
+})

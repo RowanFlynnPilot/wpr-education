@@ -292,6 +292,16 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   ones — pressed and pulsing (`.pending`, `aria-busy`) until the line
   draws, so quick successive clicks can't drop a selection. Unmounted
   chart slots read "Chart loading…" (CSS `:empty`, hidden in print).
+- Data tables ("View the numbers" under each chart): newest year first;
+  rows come from `tableYears` (`lib/chartData.js`), which also fills an
+  in-span marker year with no data (Forward's 2019-20) so the table
+  never skips a year silently. A hard break rules the table off AND says
+  "not comparable with the years below" in a row of its own. Column
+  heads carry the line's color; the page's own column is bold; the year
+  column is sticky; the scroll box is keyboard-focusable; a key explains
+  "—" and "Suppressed" when either appears. Referenda table: long ballot
+  questions expand on tap/click/Enter (was hover-only), and a CSV button
+  exports every question with yes/no vote counts (`referendaCSV`).
 - Empty states: `seriesStatus` (`lib/chartData.js`) classes a series as
   drawable, all-suppressed or no-data — never conflating a redaction
   with missing data. When the page's own line has nothing to draw

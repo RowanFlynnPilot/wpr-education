@@ -1239,6 +1239,72 @@ a {
 .data-table tr.row-break td {
   border-bottom: 2px dashed var(--rust);
 }
+/* Year column stays put when a many-district table scrolls sideways. */
+.data-table tbody th,
+.data-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+}
+.data-table thead th:first-child {
+  background: var(--cream);
+  z-index: 2;
+}
+.data-table tbody tr:hover th,
+.data-table tbody tr:hover td {
+  background: var(--cream);
+}
+.data-table-scroll:focus-visible {
+  outline: 2px solid var(--teal-dark);
+  outline-offset: 2px;
+}
+/* The page's own district or school: the column the reader came for. */
+.data-table .col-primary {
+  color: var(--ink);
+  font-weight: 600;
+}
+.table-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 2px;
+}
+.data-table tr.row-break-note td {
+  text-align: left;
+  padding: 3px 10px;
+  font-family: var(--body);
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--rust);
+  white-space: normal;
+}
+.data-table tr.row-break-note td span {
+  position: sticky;
+  left: 10px;
+}
+.table-key {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.ref-brief-toggle {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.ref-brief-toggle.open {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+.ref-brief-more {
+  color: var(--teal-dark);
+  text-decoration: underline;
+}
 .cell-suppressed {
   font-family: var(--body);
   font-style: italic;

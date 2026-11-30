@@ -2,8 +2,8 @@
 // modal, CSV export, data table, suppression + break notes. Shared by the
 // district page (primary = district, peers selectable) and the school
 // page (primary = school, the district itself rides as the one "peer").
-import { useEffect, useRef, useState } from 'react'
-import { emptySeriesText, seriesStatus, suppressedYears } from '../lib/chartData'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import { emptySeriesText, seriesStatus, suppressedYears, tableYears } from '../lib/chartData'
 import { chartCSV, downloadCSV, slugify } from '../lib/csv'
 import { loadSubgroups } from '../lib/data'
 import { embedSnippet, embedUrl } from '../lib/embed'
@@ -152,6 +152,9 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         .filter((g) => g.years.length)
     : []
   const topicBreaks = breaksFor(topic.id)
+  const rowYears = tableYears(seriesList, groupMode ? [] : topicBreaks)
+  const tableHasGap = rowYears.some((y) => seriesList.some((sr) => !sr.cells[y]))
+  const tableHasSuppressed = seriesList.some((sr) => Object.values(sr.cells).some((c) => c.suppressed))
   const districtStat = latestCell(doc, topic.id, topic.defaultMetric)
   const stateStat = latestCell(stateDoc, topic.id, topic.defaultMetric)
   const defaultMeta = topic.metrics[topic.defaultMetric]
@@ -315,7 +318,13 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
 
       <details className="data-table">
         <summary>View the numbers</summary>
-        <div className="data-table-scroll">
+        {/* Focusable so keyboard users can scroll a wide or tall table. */}
+        <div
+          className="data-table-scroll"
+          tabIndex={0}
+          role="region"
+          aria-label={`${topic.label} — ${meta.label}, table of numbers`}
+        >
           <table>
             <caption className="visually-hidden">
               {topic.label} — {meta.label} by school year
@@ -323,41 +332,67 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
             <thead>
               <tr>
                 <th scope="col">School year</th>
-                {legendList.map((s) => (
-                  <th key={s.key} scope="col">{s.label}</th>
+                {legendList.map((s, i) => (
+                  <th key={s.key} scope="col" className={i === 0 && !groupMode ? 'col-primary' : undefined}>
+                    {/* The line's color, so a column can be matched to the chart. */}
+                    <span
+                      className="table-swatch"
+                      style={s.dash ? { borderTop: `2px dashed ${s.color}`, height: 0, background: 'none' } : { background: s.color }}
+                    />
+                    {s.label}
+                  </th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {/* Newest year first. A year carrying a methodology marker shows
-                  its chart number; a hard break also rules the table off,
-                  since a table has no dashed line to stop a comparison. */}
-              {[...new Set(seriesList.flatMap((s) => Object.keys(s.cells)))].sort().reverse().map((year) => (
-                <tr
-                  key={year}
-                  className={topicBreaks.some((b) => b.school_year === year && b.type === 'comparability_break') ? 'row-break' : undefined}
-                >
-                  <th scope="row">
-                    {topicBreaks.map((b, i) => b.school_year === year && (
-                      <span key={b.id} className="break-badge" title={b.label}>
-                        {i + 1}<span className="visually-hidden"> {b.label}.</span>
-                      </span>
-                    ))}
-                    {fmtYear(year)}
-                  </th>
-                  {legendList.map((s) => {
-                    const cell = s.cells[year]
-                    return (
-                      <td key={s.key} className={cell?.suppressed ? 'cell-suppressed' : ''}>
-                        {!cell ? '—' : cell.suppressed ? 'Suppressed' : fmtTableValue(cell.value, meta.kind)}
-                      </td>
-                    )
-                  })}
-                </tr>
-              ))}
+                  its chart number; a hard break also rules the table off and
+                  says so in words, since a table has no dashed line to stop a
+                  comparison. */}
+              {rowYears.map((year) => {
+                const hard = topicBreaks.find((b) => b.school_year === year && b.type === 'comparability_break')
+                return (
+                  <Fragment key={year}>
+                    <tr className={hard ? 'row-break' : undefined}>
+                      <th scope="row">
+                        {topicBreaks.map((b, i) => b.school_year === year && (
+                          <span key={b.id} className="break-badge" title={b.label}>
+                            {i + 1}<span className="visually-hidden"> {b.label}.</span>
+                          </span>
+                        ))}
+                        {fmtYear(year)}
+                      </th>
+                      {legendList.map((s, i) => {
+                        const cell = s.cells[year]
+                        const cls = [cell?.suppressed && 'cell-suppressed', i === 0 && !groupMode && 'col-primary']
+                          .filter(Boolean).join(' ')
+                        return (
+                          <td key={s.key} className={cls || undefined}>
+                            {!cell ? '—' : cell.suppressed ? 'Suppressed' : fmtTableValue(cell.value, meta.kind)}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                    {hard && (
+                      <tr className="row-break-note">
+                        <td colSpan={legendList.length + 1}>
+                          <span>↑ {fmtYear(year)} and later are not comparable with the years below.</span>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
+                )
+              })}
             </tbody>
           </table>
         </div>
+        {(tableHasGap || tableHasSuppressed) && (
+          <p className="table-key">
+            {tableHasGap && <>— not reported for that year</>}
+            {tableHasGap && tableHasSuppressed && ' · '}
+            {tableHasSuppressed && <>Suppressed: withheld by DPI for student privacy — not zero</>}
+          </p>
+        )}
       </details>
 
       {meta.derivedFrom && (
