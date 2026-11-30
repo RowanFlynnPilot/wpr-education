@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { ACCENTS, LOGOS } from '../lib/logos'
 import { allDataCSV, downloadCSV, slugify } from '../lib/csv'
 import { COLORS, TOPICS, breaksFor, fmtValue, fmtYear, sourceFor } from '../lib/meta'
+import { scrollToEl } from '../lib/scroll'
 import ReferendaSection from './ReferendaSection'
 import SnapshotGrid from './SnapshotGrid'
 import TopicSection from './TopicSection'
@@ -30,6 +32,21 @@ const typeRank = (t) => {
 // the first.
 export default function DistrictPage({ code, peers, requestedPeers = peers, failedPeerLabels = [], onRetryPeers, index, state, docs }) {
   const doc = docs[code]
+  const [narrow] = useState(() => window.matchMedia('(max-width: 640px)').matches)
+  const [compareOpen, setCompareOpen] = useState(requestedPeers.length > 0)
+  const [linkCopied, setLinkCopied] = useState(false)
+  // Inside the WordPress iframe the address bar shows the article, not
+  // this view — so the shareable link has to be handed over explicitly.
+  const copyLink = async () => {
+    const url = window.location.href
+    try {
+      await navigator.clipboard.writeText(url)
+    } catch {
+      window.prompt('Copy this link:', url)
+    }
+    setLinkCopied(true)
+    setTimeout(() => setLinkCopied(false), 2500)
+  }
   const entry = index.districts.find((d) => d.dpi_code === code)
   const others = index.districts.filter((d) => d.dpi_code !== code)
   // Only topics this district has data for: many small districts offer no
@@ -116,6 +133,44 @@ export default function DistrictPage({ code, peers, requestedPeers = peers, fail
     label: index.districts.find((d) => d.dpi_code === p).label,
   }))
 
+  const compareControls = (
+    <>
+        <div className="peer-select">
+          <span className="peer-select-label">Compare with {entry.county} County:</span>
+          {others.filter((d) => d.county === entry.county).map((d) => peerPill(d))}
+          {requestedPeers.length > 0 && (
+            <button className="peer-clear" onClick={() => setPeers([])}>
+              Clear {requestedPeers.length === 1 ? 'comparison' : `all ${requestedPeers.length}`}
+            </button>
+          )}
+        </div>
+        {similar.length > 0 && (
+          <div className="peer-select">
+            <span className="peer-select-label">Similar size in the region:</span>
+            {similar.map((d) => peerPill(d, `${d.label} (${d.county})`))}
+          </div>
+        )}
+        {atCap && (
+          <p className="peer-cap" role="status">
+            {MAX_PEERS} comparisons is the limit — remove one to add another.
+          </p>
+        )}
+        <details className="peer-more" open={regionOpen}>
+          <summary>
+            Compare across the region{regionSelected > 0 && ` (${regionSelected} selected)`}
+          </summary>
+          {[...new Set(others.filter((d) => d.county !== entry.county).map((d) => d.county))]
+            .sort()
+            .map((county) => (
+              <div key={county} className="peer-select peer-select-county">
+                <span className="peer-select-label">{county}:</span>
+                {others.filter((d) => d.county === county).map((d) => peerPill(d))}
+              </div>
+            ))}
+        </details>
+    </>
+  )
+
   return (
     <div className="district-page">
       <a className="back-link" href={`#/?county=${encodeURIComponent(entry.county)}`}>← All districts</a>
@@ -134,22 +189,33 @@ export default function DistrictPage({ code, peers, requestedPeers = peers, fail
           <> · {fmtValue(enrollment.value, 'count')} students ({fmtYear(enrollment.year)})</>
         )}
         {openSchools.length > 0 && <> · {openSchools.length} school{openSchools.length === 1 ? '' : 's'}</>}
+        {/* Referenda has no scorecard tile (it is a table, not a metric). */}
+        {' · '}
+        <a
+          href="#referenda"
+          onClick={(e) => { e.preventDefault(); scrollToEl(document.getElementById('referenda')) }}
+        >
+          Referenda history ↓
+        </a>
       </p>
       <SnapshotGrid topics={visibleTopics} doc={doc} compareDoc={state} compareLabel="Wis." />
-      <div className="peer-select">
-        <span className="peer-select-label">Compare with {entry.county} County:</span>
-        {others.filter((d) => d.county === entry.county).map((d) => peerPill(d))}
-        {requestedPeers.length > 0 && (
-          <button className="peer-clear" onClick={() => setPeers([])}>
-            Clear {requestedPeers.length === 1 ? 'comparison' : `all ${requestedPeers.length}`}
-          </button>
-        )}
-      </div>
-      {similar.length > 0 && (
-        <div className="peer-select">
-          <span className="peer-select-label">Similar size in the region:</span>
-          {similar.map((d) => peerPill(d, `${d.label} (${d.county})`))}
-        </div>
+      {narrow ? (
+        // Phones: the comparison controls ran to half a screen of pills
+        // ahead of the first chart. They fold away until wanted, and open
+        // by themselves when a shared link already carries a comparison.
+        <details
+          className="peer-more compare-box"
+          open={compareOpen}
+          onToggle={(e) => setCompareOpen(e.currentTarget.open)}
+        >
+          <summary>
+            Compare with other districts
+            {requestedPeers.length > 0 && ` (${requestedPeers.length} selected)`}
+          </summary>
+          {compareControls}
+        </details>
+      ) : (
+        compareControls
       )}
       {failedPeerLabels.length > 0 && (
         <p className="peer-cap peer-failed" role="alert">
@@ -157,24 +223,6 @@ export default function DistrictPage({ code, peers, requestedPeers = peers, fail
           <button className="peer-clear" onClick={onRetryPeers}>Try again</button>
         </p>
       )}
-      {atCap && (
-        <p className="peer-cap" role="status">
-          {MAX_PEERS} comparisons is the limit — remove one to add another.
-        </p>
-      )}
-      <details className="peer-more" open={regionOpen}>
-        <summary>
-          Compare across the region{regionSelected > 0 && ` (${regionSelected} selected)`}
-        </summary>
-        {[...new Set(others.filter((d) => d.county !== entry.county).map((d) => d.county))]
-          .sort()
-          .map((county) => (
-            <div key={county} className="peer-select peer-select-county">
-              <span className="peer-select-label">{county}:</span>
-              {others.filter((d) => d.county === county).map((d) => peerPill(d))}
-            </div>
-          ))}
-      </details>
       {schools.length > 0 && (
         // A disclosure, grouped by school type: big districts list 20+
         // schools, which pushed the first chart most of a screen down.
@@ -223,7 +271,10 @@ export default function DistrictPage({ code, peers, requestedPeers = peers, fail
         >
           ↓ All {entry.label} data (CSV)
         </button>
-        <span>Every topic, measure and year on this page in one file.</span>
+        <button className="csv-button" onClick={copyLink}>
+          {linkCopied ? '✓ Link copied' : '⧉ Copy link to this view'}
+        </button>
+        <span className="visually-hidden" role="status">{linkCopied ? 'Link copied.' : ''}</span>
       </p>
       {missingTopics.length > 0 && (
         // A section that is simply absent reads as an oversight: say that

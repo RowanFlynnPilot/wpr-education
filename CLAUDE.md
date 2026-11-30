@@ -267,6 +267,13 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   reached from a "Drill into a school" nav on the district page (closed
   schools dimmed, kept for history). TopicSection is shared between the
   two pages; subgroup pills stay district-only.
+- District page top (2026-11-29): on phones (<=640px) the comparison
+  pills fold into one "Compare with other districts" disclosure, open
+  when the link already carries peers (first chart 1,446px -> 1,138px
+  down); desktop is unchanged. The meta line links to Referenda (which
+  has no scorecard tile), and a "Copy link to this view" button sits
+  beside the all-data CSV — inside the WordPress iframe the address bar
+  never shows the view's own URL.
 - School-to-school comparison (2026-11-29): a "Compare with" row on
   school pages offers the district's other open schools of the SAME
   type (an elementary beside a high school shares almost no measures),

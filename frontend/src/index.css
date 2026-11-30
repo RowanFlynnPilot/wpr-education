@@ -767,6 +767,13 @@ a {
 .peer-select-county {
   margin: 6px 0;
 }
+.compare-box > summary {
+  font-size: 12.5px;
+  padding: 8px 0;
+}
+.district-meta a {
+  color: var(--teal-dark);
+}
 
 .pill-row {
   display: flex;
