@@ -347,6 +347,12 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   TopicSection so the chart's legend and its expanded dialog agree, and
   the highlight is dropped when its line disappears (removing a pinned
   peer used to leave every line dimmed).
+- Chart tooltip (`ChartTooltip` in TrendChart.jsx): heads with
+  "{year} school year"; under the page's own value it states the change
+  from the prior year (`cellChange` in `lib/snapshot.js` — the same
+  rules as the scorecard: silent across a gap, a redaction or a hard
+  break); dashed lines get dashed swatches; narrower on phones. On
+  phones the legend sits on its own row above the chart buttons.
 - Chart modal ("Expand", and landing KPI cards): a native modal
   `<dialog>` (`components/ChartModal.jsx`) — focus trapped, page behind
   inert, Esc/backdrop/✕ close, focus returns to the opener. Inside the

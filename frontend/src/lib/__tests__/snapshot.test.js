@@ -38,3 +38,20 @@ describe('yearChange', () => {
     expect(yearChange(d, 't', 'm', 'percent', soft).text).toBe('+11.2 pts')
   })
 })
+
+import { cellChange } from '../snapshot'
+
+describe('cellChange (any year, for the chart tooltip)', () => {
+  const cells = {
+    '2021-22': cell(39.2), '2022-23': cell(41.2), '2023-24': cell(52.4), '2024-25': cell(null),
+  }
+  it('reports the change into a mid-series year', () => {
+    expect(cellChange(cells, '2022-23', 'percent')).toEqual({ from: '2021-22', text: '+2 pts' })
+  })
+  it('is silent at the first year, across a hard break, and around a redaction', () => {
+    expect(cellChange(cells, '2021-22', 'percent')).toBeNull()
+    expect(cellChange(cells, '2023-24', 'percent', [{ type: 'comparability_break', school_year: '2023-24' }])).toBeNull()
+    expect(cellChange(cells, '2024-25', 'percent')).toBeNull()
+    expect(cellChange(cells, '2022-23', 'percent-change')).toBeNull()
+  })
+})

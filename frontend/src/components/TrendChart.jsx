@@ -13,7 +13,8 @@ import {
 import { viewHeight } from '../lib/modal'
 import { niceAxis } from '../lib/axis'
 import { buildChart, trendSummary } from '../lib/chartData'
-import { dollarShort, fmtValue } from '../lib/meta'
+import { dollarShort, fmtValue, fmtYear } from '../lib/meta'
+import { cellChange } from '../lib/snapshot'
 
 function BreakBadge({ viewBox, n, kind, stack }) {
   const x = viewBox?.x ?? 0
@@ -62,7 +63,7 @@ function SuppressedMark({ viewBox }) {
 // spelled out, so the numbered badge explains itself without scrolling;
 // that also gives a year with no data at all (Forward's canceled 2019-20)
 // something to say.
-function ChartTooltip({ active, label, payload, seriesMeta, kind, breaks = [] }) {
+function ChartTooltip({ active, label, payload, seriesMeta, kind, breaks = [], showChange = true }) {
   if (!active) return null
   const row = payload?.[0]?.payload ?? {}
   const items = []
@@ -78,14 +79,28 @@ function ChartTooltip({ active, label, payload, seriesMeta, kind, breaks = [] })
     .map((b, i) => ({ ...b, n: i + 1 }))
     .filter((b) => b.school_year === label)
   if (!items.length && !notes.length) return null
+  // How the page's own line moved into this year — only where the two
+  // years are honestly comparable (lib/snapshot.js: no gap, no redaction,
+  // no hard break between them).
+  const primary = seriesMeta[seriesMeta.length - 1]
+  const change = showChange && primary ? cellChange(primary.cells, label, kind, breaks) : null
   return (
     <div className="chart-tooltip">
-      <div className="chart-tooltip-year">{label}</div>
+      <div className="chart-tooltip-year">{fmtYear(label)} school year</div>
       {items.map((it, i) => (
-        <div key={it.key} className={`chart-tooltip-row${i === 0 ? ' primary' : ''}`}>
-          <span className="swatch" style={{ background: it.color }} />
+        <div key={it.key} className={`chart-tooltip-row${it.key === primary?.key && showChange ? ' primary' : ''}`}>
+          {/* Dashed lines get a dashed swatch, as in the legend. */}
+          <span
+            className="swatch"
+            style={it.dash
+              ? { background: 'none', height: 0, borderTop: `2px ${it.key === 'nation' ? 'dotted' : 'dashed'} ${it.color}`, borderRadius: 0, width: 12 }
+              : { background: it.color }}
+          />
           <span className="chart-tooltip-name">{it.label}</span>
           <span className={`chart-tooltip-value${it.muted ? ' muted' : ''}`}>{it.text}</span>
+          {it.key === primary?.key && change && (
+            <span className="chart-tooltip-change">{change.text} from {fmtYear(change.from)}</span>
+          )}
         </div>
       ))}
       {notes.map((b) => (
@@ -317,7 +332,7 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
             <ReferenceLine y={0} stroke="#8A8578" strokeWidth={1} />
           )}
           <Tooltip
-            content={<ChartTooltip seriesMeta={seriesList} kind={kind} breaks={topicBreaks} />}
+            content={<ChartTooltip seriesMeta={seriesList} kind={kind} breaks={topicBreaks} showChange={showLabels} />}
             // recharts hides the wrapper for a year with no data points; our
             // content still has something to say there (a canceled test year)
             // and renders nothing when inactive, so keep the wrapper visible.
