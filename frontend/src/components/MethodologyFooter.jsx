@@ -153,6 +153,10 @@ export default function MethodologyFooter({ generated }) {
           <a href="https://github.com/RowanFlynnPilot/wpr-education" target="_blank" rel="noreferrer">GitHub</a>.
         </span>
       </p>
+      {/* On paper the link back is the only way to find this view again. */}
+      <p className="print-only print-url">
+        Printed from {window.location.href} · data refreshed {refreshed}
+      </p>
     </footer>
   )
 }

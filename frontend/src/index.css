@@ -1478,6 +1478,85 @@ a {
     color: inherit;
     text-decoration: none;
   }
+
+  /* Charts are SVGs measured for the screen; a browser window is usually
+     wider than the printable page, and an 860px chart on a 720px page
+     loses its newest years off the right edge. Let each chart scale to
+     the page instead (the SVG carries a viewBox, so it shrinks whole). */
+  /* Heights are left alone: the chart keeps its box whether or not the
+     chart library re-measures during printing, and the drawing scales
+     down inside it (default preserveAspectRatio). */
+  /* The chart library parks its fixed-width wrapper inside a zero-width
+     div; both have to follow the page for the SVG to scale. */
+  .recharts-responsive-container > div,
+  .recharts-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .recharts-surface {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .recharts-tooltip-wrapper {
+    display: none !important;
+  }
+
+  /* Backgrounds are dropped on paper unless asked for: without this the
+     legend's color keys vanish and a hard break's number prints white on
+     white. */
+  .legend-swatch,
+  .table-swatch,
+  .swatch,
+  .break-badge,
+  .suppression-note,
+  .chart-empty {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* A legend entry pinned on screen must not print as a dimmed chart key. */
+  .legend-button {
+    border-color: transparent !important;
+    background: none !important;
+  }
+
+  /* Controls that slipped in since the report was first laid out. */
+  .peer-cap,
+  .error-detail,
+  .ref-brief-more,
+  .district-meta a,
+  .loading-slow {
+    display: none !important;
+  }
+  /* ...and things the screen hides or clamps that paper should carry. */
+  .overlay-note.missing-topics {
+    display: block !important;
+  }
+  .ref-brief {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+  .break-detail summary {
+    list-style: none;
+    margin-left: 0;
+  }
+  .break-detail summary::-webkit-details-marker {
+    display: none;
+  }
+  .break-detail p {
+    margin-left: 0;
+  }
+  .chart-foot {
+    margin-top: 4px;
+  }
+  .print-url {
+    font-family: var(--mono);
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+}
+@page {
+  margin: 14mm 12mm;
 }
 
 /* Methodology */

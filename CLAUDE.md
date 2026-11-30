@@ -402,6 +402,14 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   chart. An `ErrorBoundary` (keyed by route) catches render crashes and
   lazy-chunk failures; a chunk that vanished in a redeploy is reported
   as "needs a reload".
+- Print (2026-11-29 pass): charts scale to the page width (recharts 3
+  parks its fixed-px wrapper in a zero-width div — both get
+  `width: 100%` in print; heights are left alone so a re-measure during
+  printing can't blank a chart); legend swatches and break badges use
+  `print-color-adjust: exact` (backgrounds are otherwise dropped — a
+  hard break's number printed white on white); referendum questions
+  print in full; the footer adds a "Printed from {url}" line. Verified
+  only by simulation (print rules forced on screen), not a real PDF.
 - Print stylesheet produces a report: scorecard + first chart on page
   one, a "Showing: <metric>" line per chart, controls hidden.
 
