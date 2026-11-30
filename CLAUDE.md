@@ -331,6 +331,14 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   break at a missing year and keep each year's x position. A stat older
   than the footnote's year is tagged with its year. Hover lift only on
   real-hover devices.
+- Trend charts (`components/TrendChart.jsx`): y-axes use round ticks —
+  `percentAxis` (clamped 0-100) for percents, `lib/axis.js` `niceAxis`
+  (1/2/2.5/5 steps, whole steps for counts) for everything else; the
+  library's default split printed 18.2 / 18.9 / 19.6. A suppressed year
+  on the page's own line is marked with a hollow ⊖ on the baseline, so
+  the gap reads as withheld rather than missing. The chart's aria-label
+  carries a one-sentence summary per line (`trendSummary`: first,
+  latest, high, low, suppressed count).
 - Chart modal ("Expand", and landing KPI cards): a native modal
   `<dialog>` (`components/ChartModal.jsx`) — focus trapped, page behind
   inert, Esc/backdrop/✕ close, focus returns to the opener. Inside the

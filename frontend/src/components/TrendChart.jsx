@@ -11,7 +11,8 @@ import {
   YAxis,
 } from 'recharts'
 import { viewHeight } from '../lib/modal'
-import { buildChart } from '../lib/chartData'
+import { niceAxis } from '../lib/axis'
+import { buildChart, trendSummary } from '../lib/chartData'
 import { dollarShort, fmtValue } from '../lib/meta'
 
 function BreakBadge({ viewBox, n, kind, stack }) {
@@ -39,6 +40,18 @@ function BreakBadge({ viewBox, n, kind, stack }) {
       >
         {n}
       </text>
+    </g>
+  )
+}
+
+// Hollow marker on the x-axis baseline at a suppressed year.
+function SuppressedMark({ viewBox }) {
+  if (!viewBox) return null
+  const cy = viewBox.y + viewBox.height
+  return (
+    <g>
+      <circle cx={viewBox.x} cy={cy} r={4} fill="#FDFBF6" stroke="#6B675C" strokeWidth={1.4} />
+      <line x1={viewBox.x - 2} y1={cy} x2={viewBox.x + 2} y2={cy} stroke="#6B675C" strokeWidth={1.4} />
     </g>
   )
 }
@@ -132,7 +145,8 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
   // Every plotted value, for axis decisions below.
   const allValues = seriesList.flatMap((sr) =>
     Object.values(sr.cells).filter((c) => !c.suppressed).map((c) => c.value))
-  const pctAxis = kind === 'percent' ? percentAxis(allValues) : null
+  // Percent charts clamp to 0-100; everything else gets round ticks too.
+  const axis = kind === 'percent' ? percentAxis(allValues) : niceAxis(allValues, { integer: kind === 'count' })
   // Net transfers and percent-change views swing through zero; mark it.
   const crossesZero = allValues.some((v) => v < 0) && allValues.some((v) => v > 0)
 
@@ -143,6 +157,10 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
   const height = (large ? Math.max(340, Math.min(560, viewHeight() * 0.55)) : 260) + topMargin - 26
 
   const primaryKey = seriesList[seriesList.length - 1]?.key
+  const supYears = rows.filter((r) => r[`${primaryKey}__sup`]).map((r) => r.year)
+  // What the picture shows, in words, for screen readers: the page's own
+  // series first, then each comparison line.
+  const summary = [...seriesList].reverse().map((sr) => trendSummary(sr, kind)).join(' ')
   const lastIdxOf = {}
   for (const s of seriesList) {
     for (let i = rows.length - 1; i >= 0; i--) {
@@ -260,7 +278,7 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
   }
 
   return (
-    <div className="trend-chart" role="img" aria-label={ariaLabel}>
+    <div className="trend-chart" role="img" aria-label={`${ariaLabel}. ${summary}`}>
       <ResponsiveContainer width="100%" height={height}>
         <ComposedChart
           data={rows}
@@ -292,8 +310,8 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
             tickFormatter={fmtTick}
             tickLine={false}
             axisLine={false}
-            domain={pctAxis ? pctAxis.domain : ['auto', 'auto']}
-            ticks={pctAxis?.ticks}
+            domain={axis ? axis.domain : ['auto', 'auto']}
+            ticks={axis?.ticks}
           />
           {crossesZero && (
             <ReferenceLine y={0} stroke="#8A8578" strokeWidth={1} />
@@ -315,6 +333,11 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
               strokeDasharray={b.type === 'comparability_break' ? '6 4' : '2 4'}
               label={<BreakBadge n={i + 1} kind={b.type} stack={stackOf[i]} />}
             />
+          ))}
+          {/* A year withheld for privacy leaves a gap in the line; mark where,
+              on the baseline, so the gap reads as "suppressed", not "missing". */}
+          {showLabels && supYears.map((year) => (
+            <ReferenceLine key={`sup-${year}`} x={year} stroke="none" label={<SuppressedMark />} />
           ))}
           {showLabels && primaryKey && seriesKeys[primaryKey]?.map((dataKey) => (
             <Area

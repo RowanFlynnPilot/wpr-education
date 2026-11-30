@@ -1,4 +1,4 @@
-import { breaksFor } from './meta'
+import { breaksFor, fmtValue } from './meta'
 
 // A "series" is one line on a trend chart: a district doc (or the state
 // doc) reduced to {year: cell} for one topic+metric.
@@ -135,4 +135,21 @@ export function tableYears(seriesList, breaks = []) {
     if (b.school_year > first && b.school_year < last) years.add(b.school_year)
   }
   return [...years].sort().reverse()
+}
+
+// One sentence a screen reader can say in place of the picture: where the
+// series started, where it is now, its high and low, and how many years
+// are withheld. The full numbers are in the table under each chart.
+export function trendSummary(series, kind) {
+  const years = Object.keys(series.cells).sort()
+  if (!years.length) return `${series.label}: no data.`
+  const real = years.filter((y) => !series.cells[y].suppressed)
+  const hidden = years.length - real.length
+  if (!real.length) return `${series.label}: every year suppressed for student privacy.`
+  const at = (y) => `${fmtValue(series.cells[y].value, kind)} in ${y}`
+  const byValue = [...real].sort((a, b) => series.cells[a].value - series.cells[b].value)
+  const parts = [real.length > 1 ? `${at(real[0])}, ${at(real.at(-1))}` : at(real[0])]
+  if (real.length > 2) parts.push(`highest ${at(byValue.at(-1))}, lowest ${at(byValue[0])}`)
+  if (hidden) parts.push(`${hidden} year${hidden === 1 ? '' : 's'} suppressed for student privacy`)
+  return `${series.label}: ${parts.join('; ')}.`
 }

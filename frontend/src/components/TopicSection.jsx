@@ -447,7 +447,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         <p className="suppression-note">
           {doc.district.dpi_name} {metric === topic.defaultMetric ? '' : `${meta.label.toLowerCase()} `}
           data for {supYears.join(', ')}: <strong>suppressed for student privacy</strong>{' '}
-          (DPI redacts results for very small student groups).
+          (DPI redacts results for very small student groups) — marked ⊖ on the chart's baseline.
         </p>
       )}
 
