@@ -6,6 +6,7 @@ import { COLORS, TOPICS, fmtValue, fmtYear } from '../lib/meta'
 import { ACCENTS, LOGOS } from '../lib/logos'
 import { NATIONAL_DOC, metricSeries } from '../lib/series'
 import { seriesFromDoc } from '../lib/chartData'
+import { indexedTrends } from '../lib/spark'
 import Sparkline from './Sparkline'
 
 // Pulls the recharts chunk — loaded only when a KPI card is opened.
@@ -18,6 +19,14 @@ function fmtLatest(latest, kind) {
   if (!latest) return '—'
   if (latest.suppressed) return 'Suppressed'
   return fmtValue(latest.value, kind)
+}
+
+// The footnote under the cards names one year per stat. A district whose
+// newest figure is older than that says so on the card, rather than
+// passing an old number off as current.
+function older(latest, year) {
+  if (!latest || !year || latest.year === year) return null
+  return <span className="stat-older"> ’{latest.year.slice(2, 4)}–{latest.year.slice(5)}</span>
 }
 
 // {year,value,suppressed} latests across districts -> min-max at the newest
@@ -174,6 +183,13 @@ export default function Landing({ index, state, county }) {
     ? `${fmtValue(Math.round((regionCells[regionYears.at(-1)].value / regionCells[regionYears[0]].value - 1) * 1000) / 10, 'percent-change')} since ${fmtYear(regionYears[0])}`
     : ''
 
+  // Every card's enrollment line on one scale: percent of the district's
+  // own first year, with a vertical range shared by the whole roster — so a
+  // 1% dip looks like a 1% dip and a 35% drop looks like one. (Scaled to
+  // its own range, every line filled its box and looked equally steep.)
+  const trends = indexedTrends(districts.map((d) => d.summary.enrollment_trend))
+  const trendOf = (d) => trends.series[districts.indexOf(d)]
+
   const act = regionRange(districts, 'composite_avg')
   const grad = regionRange(districts, 'grad_rate_4yr')
   const abs = regionRange(districts, 'chronic_absenteeism_rate')
@@ -272,7 +288,6 @@ export default function Landing({ index, state, county }) {
             <div className="district-grid">
               {local.map((d) => {
                 const s = d.summary
-                const trend = Object.keys(s.enrollment_trend).sort().map((y) => s.enrollment_trend[y])
                 // Say what the sparkline shows: the change from the first
                 // reported year to the newest (suppressed years skipped).
                 const trendYears = Object.keys(s.enrollment_trend).sort()
@@ -302,12 +317,12 @@ export default function Landing({ index, state, county }) {
                       <div className="district-card-name">{d.label}</div>
                     </div>
                     <dl className="district-card-stats">
-                      <div><dt>Enrollment</dt><dd>{fmtLatest(s.latest.total_enrollment, 'count')}</dd></div>
-                      <div><dt>ACT</dt><dd>{fmtLatest(s.latest.composite_avg, 'score')}</dd></div>
-                      <div><dt>Grad rate</dt><dd>{fmtLatest(s.latest.grad_rate_4yr, 'percent')}</dd></div>
+                      <div><dt>Enrollment</dt><dd>{fmtLatest(s.latest.total_enrollment, 'count')}{older(s.latest.total_enrollment, enrollYear)}</dd></div>
+                      <div><dt>ACT</dt><dd>{fmtLatest(s.latest.composite_avg, 'score')}{older(s.latest.composite_avg, act?.year)}</dd></div>
+                      <div><dt>Grad rate</dt><dd>{fmtLatest(s.latest.grad_rate_4yr, 'percent')}{older(s.latest.grad_rate_4yr, grad?.year)}</dd></div>
                     </dl>
                     <div className="district-card-spark">
-                      <Sparkline values={trend} color={ACCENTS[d.dpi_code] ?? '#3A867C'} />
+                      <Sparkline values={trendOf(d)} domain={trends.domain} height={40} color={ACCENTS[d.dpi_code] ?? '#3A867C'} />
                       <span className="spark-caption">
                         {change ? <>enrollment<br /><strong>{change}</strong> since {since}</> : `enrollment since ${since}`}
                       </span>
@@ -320,7 +335,7 @@ export default function Landing({ index, state, county }) {
               Enrollment is {fmtYear(enrollYear)}
               {act && <>; ACT {fmtYear(act.year)}</>}
               {grad && <>; graduation rate {fmtYear(grad.year)}</>}
-              .
+              . Enrollment trend lines share one scale, so steeper means a bigger change.
               {(wiAct || wiGrad) && (
                 <>
                   {' '}Wisconsin, for comparison:

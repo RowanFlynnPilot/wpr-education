@@ -309,6 +309,13 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   Search shows "Showing 8 of N" when capped and says Enter opens the top
   hit; the card footnote gives Wisconsin's ACT and graduation rate;
   county/district counts in copy are derived from the roster.
+- District cards: the enrollment sparkline is indexed to each district's
+  own first year and drawn on ONE vertical scale shared by the whole
+  roster (`lib/spark.js` `indexedTrends`), so slopes compare across
+  cards; scaled to its own range every line looked equally steep. Lines
+  break at a missing year and keep each year's x position. A stat older
+  than the footnote's year is tagged with its year. Hover lift only on
+  real-hover devices.
 - Chart modal ("Expand", and landing KPI cards): a native modal
   `<dialog>` (`components/ChartModal.jsx`) — focus trapped, page behind
   inert, Esc/backdrop/✕ close, focus returns to the opener. Inside the
@@ -456,6 +463,12 @@ in memory at once.
 
 Known state of the data:
 
+- Marathon City (3304) 2017-18 enrollment is 324 in DPI's certified
+  file (districtwide row; Marathon High and Venture Academy listed at 0)
+  between 717 and 731 — a source anomaly, ingested faithfully, found
+  2026-11-29. Not annotated yet: an entry in `config/breaks.json` is an
+  editorial call. It also sets the low end of the cards' shared
+  sparkline scale.
 - Small new districts (White Lake, Tigerton, Bowler, Gresham…) carry real
   all-students suppression in some years — the UI's suppression handling
   now shows up outside subgroup views too. Subgroup views ("Break out by"

@@ -615,10 +615,27 @@ a {
   box-shadow: 0 1px 2px rgba(38, 36, 30, 0.04);
   transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
-.district-card:hover {
+/* Lift only where there is a real hover: on touch the :hover state sticks
+   to the last-tapped card after coming back from a district page. */
+@media (hover: hover) {
+  .district-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(38, 36, 30, 0.1);
+  }
+}
+.district-card:active {
   border-color: var(--teal);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(38, 36, 30, 0.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .district-card { transition: none; }
+  .district-card:hover { transform: none; }
+}
+.stat-older {
+  font-family: var(--body);
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--muted);
 }
 .district-card-head {
   display: flex;
