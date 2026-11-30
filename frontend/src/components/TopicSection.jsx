@@ -79,7 +79,12 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
                                        subgroupCode, modalSubtitle, isSchool = false, fileLabel, embed }) {
   const [metric, setMetric] = useState(topic.defaultMetric)
   const [expanded, setExpanded] = useState(false)
-  const [focusKey, setFocusKey] = useState(null)
+  // Which line the legend is highlighting (hover or pin) and which is
+  // pinned. Both are checked against the lines actually drawn below: a
+  // pinned comparison district that is then removed must not leave every
+  // remaining line dimmed.
+  const [rawFocusKey, setFocusKey] = useState(null)
+  const [pinnedKey, setPinnedKey] = useState(null)
   const [copied, setCopied] = useState(false)
   const copyEmbed = async () => {
     const base = `${window.location.origin}${window.location.pathname}`
@@ -135,6 +140,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
   // Compare-districts mode draws state -> peers -> district, so the legend
   // reverses to read district-first; group mode is already in display order.
   const legendList = groupMode ? seriesList : [...seriesList].reverse()
+  const focusKey = seriesList.some((sr) => sr.key === rawFocusKey) ? rawFocusKey : null
   const districtCells = groupMode ? {} : seriesList[seriesList.length - 1].cells
 
   const supYears = suppressedYears(districtCells)
@@ -283,7 +289,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
       )}
 
       <div className="chart-foot">
-        <ChartLegend series={legendList} onFocus={setFocusKey} />
+        <ChartLegend series={legendList} onFocus={setFocusKey} kind={meta.kind} pinned={pinnedKey} onPin={setPinnedKey} />
         <div className="chart-actions">
           {!nothingDrawn && (
             <button className="csv-button" onClick={() => setExpanded(true)} aria-haspopup="dialog">
@@ -324,7 +330,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
             focusKey={focusKey}
             ariaLabel={`${topic.label} — ${meta.label} trend for ${doc.district.dpi_name}, expanded`}
           />
-          <ChartLegend series={legendList} onFocus={setFocusKey} />
+          <ChartLegend series={legendList} onFocus={setFocusKey} kind={meta.kind} pinned={pinnedKey} onPin={setPinnedKey} />
           {/* The page behind is covered: carry what the chart's markers and
               gaps mean into the dialog. */}
           {ownStatus !== 'ok' && <p className="suppression-note">{emptyText}</p>}

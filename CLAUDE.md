@@ -339,6 +339,14 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   the gap reads as withheld rather than missing. The chart's aria-label
   carries a one-sentence summary per line (`trendSummary`: first,
   latest, high, low, suppressed count).
+- Chart legend (`components/ChartLegend.jsx`): each entry states its
+  line's newest figure ("D.C. Everest Area 20.16"), with the year when
+  it differs from the page's own line ("United States 87% (2021-22)");
+  a suppressed newest year reads "suppressed", never an older number
+  (`legendValue`). Click/tap/Enter pins a line; the pin is owned by
+  TopicSection so the chart's legend and its expanded dialog agree, and
+  the highlight is dropped when its line disappears (removing a pinned
+  peer used to leave every line dimmed).
 - Chart modal ("Expand", and landing KPI cards): a native modal
   `<dialog>` (`components/ChartModal.jsx`) — focus trapped, page behind
   inert, Esc/backdrop/✕ close, focus returns to the opener. Inside the

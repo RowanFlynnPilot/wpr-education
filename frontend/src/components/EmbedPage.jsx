@@ -111,7 +111,7 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
         </>
       )}
 
-      <ChartLegend series={[...seriesList].reverse()} />
+      <ChartLegend series={[...seriesList].reverse()} kind={meta.kind} />
 
       {supYears.length > 0 && ownStatus === 'ok' && (
         <p className="suppression-note">

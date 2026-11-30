@@ -1043,10 +1043,26 @@ a {
   margin: -3px -8px;
   cursor: pointer;
 }
+.legend-button:hover {
+  background: var(--cream);
+}
 .legend-button.pinned {
-  border-color: var(--line);
+  border-color: var(--muted);
   background: var(--cream);
   color: var(--ink);
+}
+/* The line's newest figure: the number is the point, so it reads darker
+   than the name beside it. */
+.legend-value {
+  color: var(--ink);
+  font-weight: 600;
+}
+.legend-year {
+  font-weight: 400;
+  color: var(--muted);
+}
+.legend-item.primary .legend-swatch {
+  height: 4px;
 }
 @media (pointer: coarse), (max-width: 560px) {
   .legend-button {

@@ -153,3 +153,11 @@ export function trendSummary(series, kind) {
   if (hidden) parts.push(`${hidden} year${hidden === 1 ? '' : 's'} suppressed for student privacy`)
   return `${series.label}: ${parts.join('; ')}.`
 }
+
+// The newest cell of a series, for the legend: {year, value, suppressed}.
+// The newest YEAR, whatever it holds — a suppressed latest year is
+// reported as suppressed, never skipped back to an older real number.
+export function legendValue(cells) {
+  const year = Object.keys(cells).sort().at(-1)
+  return year ? { year, ...cells[year] } : null
+}

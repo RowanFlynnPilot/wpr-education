@@ -16,7 +16,7 @@ export default function KpiModal({ title, subtitle, topicId, kind, seriesList, e
         size="large"
         ariaLabel={`${title} — trend, expanded`}
       />
-      <ChartLegend series={[...seriesList].reverse()} />
+      <ChartLegend series={[...seriesList].reverse()} kind={kind} />
       {/* Who sits at each end of the card's regional range — the chart itself
           is the statewide trend. */}
       {extremes && (

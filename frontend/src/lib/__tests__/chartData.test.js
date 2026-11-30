@@ -117,3 +117,13 @@ describe('tableYears', () => {
     expect(tableYears([{ cells: {} }], [{ school_year: '2019-20' }])).toEqual([])
   })
 })
+
+import { legendValue } from '../chartData'
+
+describe('legendValue', () => {
+  it('reports the newest year even when it is suppressed', () => {
+    expect(legendValue({ '2023-24': cell(19.1), '2024-25': SUP })).toEqual({ year: '2024-25', value: null, suppressed: true })
+    expect(legendValue({ '2023-24': cell(19.1) })).toEqual({ year: '2023-24', value: 19.1, suppressed: false })
+    expect(legendValue({})).toBeNull()
+  })
+})
