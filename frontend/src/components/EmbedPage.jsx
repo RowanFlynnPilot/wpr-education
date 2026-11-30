@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import wprBadge from '../assets/wpr-typewriter-badge.png'
+import { assignPeerColors } from '../lib/colors'
 import { loadSchools } from '../lib/data'
 import { emptySeriesText, seriesStatus, suppressedYears } from '../lib/chartData'
 import { ACCENTS } from '../lib/logos'
@@ -15,7 +16,7 @@ import TrendChart from './TrendChart'
 // Route: #/embed/{dpi_code}/{topic}?metric=...&peers=...
 // With ?school={school_code} the chart is that school's, with its district
 // as the comparison line (same rules as the school page).
-export default function EmbedPage({ code, topicId, metric, schoolCode, peers, failedPeerLabels = [], index, state, docs }) {
+export default function EmbedPage({ code, topicId, metric, schoolCode, peers, failedPeerLabels = [], frameHeight = window.innerHeight, index, state, docs }) {
   const [schoolsDoc, setSchoolsDoc] = useState(null)
   const [schoolError, setSchoolError] = useState(null)
   useEffect(() => {
@@ -24,6 +25,42 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
     loadSchools(code).then((d) => alive && setSchoolsDoc(d), (e) => alive && setSchoolError(e))
     return () => { alive = false }
   }, [code, schoolCode])
+
+  // Fit the frame. Most story embeds sit in a fixed-height iframe (the
+  // copied snippet is 750px) with no resize script beside them, so
+  // anything taller than the frame grew an inner scrollbar in the middle
+  // of an article — three break notes or a phone-width legend was enough.
+  // The chart gives up height instead: it takes whatever the rest of the
+  // embed leaves, never more than its normal size, never under 240px.
+  const mainRef = useRef(null)
+  // `frameHeight` is the frame's height as the page set it, read at
+  // startup (App.jsx) before anything is reported back. A page that auto-sizes the frame to our content will
+  // resize it afterwards (first to the loading state, which is short);
+  // fitting to those later heights would chase our own tail and shrink
+  // the chart to its minimum, so only the starting height counts.
+  const [room, setRoom] = useState(null)
+  useLayoutEffect(() => {
+    const measure = () => {
+      const main = mainRef.current
+      const chart = main?.querySelector('.trend-chart')
+      if (!chart) return
+      const frame = main.parentElement.getBoundingClientRect()
+      const rest = frame.height + frame.top * 2 - chart.offsetHeight
+      const next = Math.max(240, Math.floor(frameHeight - rest - 4))
+      setRoom((prev) => (prev === next ? prev : next))
+    }
+    measure()
+    // Re-measure when anything around the chart reflows (fonts arriving,
+    // the legend wrapping, the lazy chart mounting) — not just on resize.
+    // The chart's own height is excluded from `rest`, so this settles.
+    const ro = new ResizeObserver(measure)
+    if (mainRef.current) ro.observe(mainRef.current)
+    window.addEventListener('resize', measure)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  })
 
   const topic = TOPICS.find((t) => t.id === topicId) ?? TOPICS[0]
   const chosenMetric = metric && topic.metrics[metric] ? metric : topic.defaultMetric
@@ -55,9 +92,13 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
     )
   }
 
+  // Peer colors: distinct from each other and from the accent the
+  // primary line wears in an embed (lib/colors.js).
+  const accent = ACCENTS[code]
   const others = index.districts.filter((d) => d.dpi_code !== code)
-  const peerColorOf = (peerCode) =>
-    COLORS.peers[others.findIndex((d) => d.dpi_code === peerCode) % COLORS.peers.length]
+  const peerColors = assignPeerColors(
+    school ? [code] : peers, others.map((d) => d.dpi_code).concat(code), COLORS.peers, accent ? [accent] : [])
+  const peerColorOf = (peerCode) => peerColors[peerCode] ?? COLORS.peers[0]
   // A school is compared with its own district (except on raw counts,
   // where the district's scale would flatten it); a district with the
   // peers named in the URL.
@@ -72,7 +113,6 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
   // fill with the district's own accent (page-chrome colors stay WPR teal
   // inside the full tool, where series colors must mean the same thing on
   // every page; an embed stands alone).
-  const accent = ACCENTS[code]
   const seriesList = buildSeriesList({ topic, metric: chosenMetric, doc, stateDoc: state, peerDocs, peerColorOf })
     .map((s) => (s.key === 'district' && accent ? { ...s, color: accent } : s))
   const supYears = suppressedYears(seriesList[seriesList.length - 1].cells)
@@ -82,7 +122,7 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
   const emptyText = emptySeriesText(ownStatus, meta.label, subjectLabel, othersDrawn)
 
   return (
-    <main className="embed-page">
+    <main className="embed-page" ref={mainRef}>
       <div className="embed-head" style={accent ? { borderBottomColor: accent } : undefined}>
         <div className="embed-brand">
           <img className="embed-badge" src={wprBadge} alt="" />
@@ -107,6 +147,7 @@ export default function EmbedPage({ code, topicId, metric, schoolCode, peers, fa
             kind={meta.kind}
             seriesList={seriesList}
             size="large"
+            maxHeight={room ?? undefined}
             ariaLabel={`${topic.label} — ${meta.label} trend for ${subjectLabel}`}
           />
         </>

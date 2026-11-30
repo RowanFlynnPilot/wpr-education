@@ -10,6 +10,11 @@ import { TOPICS } from './lib/meta'
 
 // The chart-bearing pages pull in recharts (~2/3 of the bundle); loading
 // them lazily keeps the landing page on the small chunk.
+// The frame's height as the embedding page set it, read at startup —
+// before this app reports any height back and a page that auto-sizes the
+// frame starts resizing it. Story embeds fit their chart to this.
+const INITIAL_FRAME_HEIGHT = window.innerHeight
+
 const DistrictPage = lazy(() => import('./components/DistrictPage'))
 const SchoolPage = lazy(() => import('./components/SchoolPage'))
 const EmbedPage = lazy(() => import('./components/EmbedPage'))
@@ -57,13 +62,18 @@ function useHashRoute() {
 function useHeightReporter() {
   useEffect(() => {
     if (window.parent === window) return
+    // Measure the content (body), not the document: inside an iframe the
+    // document is never shorter than the frame itself, so reporting its
+    // scrollHeight could make the frame grow but never shrink — going
+    // from an 8,000px district page back to the landing page left
+    // thousands of pixels of blank frame.
     const post = () =>
       window.parent.postMessage(
-        { type: 'wpr-education:height', height: document.documentElement.scrollHeight },
+        { type: 'wpr-education:height', height: Math.ceil(document.body.getBoundingClientRect().height) },
         '*',
       )
     const ro = new ResizeObserver(post)
-    ro.observe(document.documentElement)
+    ro.observe(document.body)
     post()
     return () => ro.disconnect()
   }, [])
@@ -253,6 +263,7 @@ export default function App() {
                 topicId={segments[2]}
                 metric={route.metric}
                 schoolCode={route.school}
+                frameHeight={INITIAL_FRAME_HEIGHT}
                 peers={validPeers}
                 failedPeerLabels={failedPeerLabels}
                 index={index}

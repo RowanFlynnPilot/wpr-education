@@ -153,7 +153,7 @@ function shortNum(v, kind) {
 // no data exists for that year yet.
 // size 'large' (the expanded modal / story embeds) adds value labels on the
 // primary series and roomier type; 'normal' labels only the latest point.
-export default function TrendChart({ topicId, metric, kind, seriesList, ariaLabel, size = 'normal', showLabels = true, focusKey = null }) {
+export default function TrendChart({ topicId, metric, kind, seriesList, ariaLabel, maxHeight, size = 'normal', showLabels = true, focusKey = null }) {
   const { rows, seriesKeys, topicBreaks } = buildChart(topicId, seriesList, metric)
   const large = size === 'large'
 
@@ -169,7 +169,9 @@ export default function TrendChart({ topicId, metric, kind, seriesList, ariaLabe
     topicBreaks.slice(0, i).filter((o) => o.school_year === b.school_year).length,
   )
   const topMargin = 26 + Math.max(0, ...stackOf) * 20
-  const height = (large ? Math.max(340, Math.min(560, viewHeight() * 0.55)) : 260) + topMargin - 26
+  const natural = (large ? Math.max(340, Math.min(560, viewHeight() * 0.55)) : 260) + topMargin - 26
+  // maxHeight: a story embed fitting its frame (never taller than natural).
+  const height = maxHeight ? Math.min(natural, maxHeight) : natural
 
   const primaryKey = seriesList[seriesList.length - 1]?.key
   const supYears = rows.filter((r) => r[`${primaryKey}__sup`]).map((r) => r.year)

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ACCENTS, LOGOS } from '../lib/logos'
+import { assignPeerColors } from '../lib/colors'
 import { allDataCSV, downloadCSV, slugify } from '../lib/csv'
 import { COLORS, TOPICS, breaksFor, fmtValue, fmtYear, sourceFor } from '../lib/meta'
 import { scrollToEl } from '../lib/scroll'
@@ -76,18 +77,8 @@ export default function DistrictPage({ code, peers, requestedPeers = peers, fail
       ? requestedPeers.filter((x) => x !== peerCode)
       : [...requestedPeers, peerCode])
 
-  // Each district has a preferred color (stable regardless of toggle
-  // order), but 46 districts share 7 colors: when two selected peers
-  // would collide, the later-selected one takes the next free color.
-  const peerColors = {}
-  for (const p of requestedPeers) {
-    const taken = new Set(Object.values(peerColors))
-    let i = others.findIndex((d) => d.dpi_code === p) % COLORS.peers.length
-    for (let n = 0; n < COLORS.peers.length && taken.has(COLORS.peers[i]); n++) {
-      i = (i + 1) % COLORS.peers.length
-    }
-    peerColors[p] = COLORS.peers[i]
-  }
+  // One color per selected peer, never two alike (lib/colors.js).
+  const peerColors = assignPeerColors(requestedPeers, others.map((d) => d.dpi_code), COLORS.peers)
   const peerColorOf = (peerCode) => peerColors[peerCode]
   // One line per palette color: past that the chart is unreadable anyway.
   const atCap = requestedPeers.length >= MAX_PEERS

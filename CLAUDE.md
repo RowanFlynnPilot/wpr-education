@@ -476,6 +476,21 @@ same height postMessage; static fallback ~750px. They render the chart
 with full year labels and per-point values, plus break notes and a
 source line linking back to the full tool.
 
+Story embeds fit a fixed frame (2026-11-29): the chart gives up height
+(down to 240px) so the whole embed fits the iframe's starting height —
+the copied snippet is a bare 750px iframe with no resize script, and
+three break notes or a phone-width legend used to produce an inner
+scrollbar. Only the STARTING height counts (`INITIAL_FRAME_HEIGHT` in
+App.jsx): fitting to later heights would chase an auto-sizing parent
+down to the minimum. Peer line colors come from `lib/colors.js`
+(`assignPeerColors`): distinct from each other and from the district
+accent the primary line wears in an embed.
+
+The height the app posts to the parent is the BODY's height, not the
+document's — inside an iframe the document is never shorter than the
+frame, so the old measure could grow the frame but never shrink it
+(district page -> landing left thousands of px of blank frame).
+
 A share-card image for social previews lives at `/og-image.png`
 (1200x630, generated with PIL — regenerate via the script in the Phase 9
 commit message if the branding changes).
