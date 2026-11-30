@@ -128,7 +128,9 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
     ? buildGroupSeriesList({ topic, metric, subDoc, dimension })
     : buildSeriesList({
         topic, metric, doc, stateDoc, peerColorOf,
-        peerDocs: isSchool && meta.kind === 'count' ? [] : peerDocs,
+        // A school's own district dwarfs it on raw counts; sibling
+        // schools are the same scale and stay.
+        peerDocs: meta.kind === 'count' ? peerDocs.filter((p) => !p.parent) : peerDocs,
       })
   // Compare-districts mode draws state -> peers -> district, so the legend
   // reverses to read district-first; group mode is already in display order.
@@ -158,6 +160,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
   const districtStat = latestCell(doc, topic.id, topic.defaultMetric)
   const stateStat = latestCell(stateDoc, topic.id, topic.defaultMetric)
   const defaultMeta = topic.metrics[topic.defaultMetric]
+  const parentPeer = peerDocs.find((p) => p.parent)
   const dimLabel = DIMENSIONS.find((d) => d.id === dimension)?.label
 
   const exportCSV = () => {
@@ -187,6 +190,15 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         </div>
         <div className="topic-stats">
           <StatBlock title={doc.district.dpi_name} stat={districtStat} kind={defaultMeta.kind} />
+          {/* School pages: the district figure sits between school and state,
+              matching the scorecard above (never for raw counts). */}
+          {parentPeer && defaultMeta.kind !== 'count' && (
+            <StatBlock
+              title={parentPeer.label}
+              stat={latestCell(parentPeer.doc, topic.id, topic.defaultMetric)}
+              kind={defaultMeta.kind}
+            />
+          )}
           {!(isSchool && defaultMeta.kind === 'count') && (
             <StatBlock title="Wisconsin" stat={stateStat} kind={defaultMeta.kind} />
           )}

@@ -267,6 +267,14 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   reached from a "Drill into a school" nav on the district page (closed
   schools dimmed, kept for history). TopicSection is shared between the
   two pages; subgroup pills stay district-only.
+- School-to-school comparison (2026-11-29): a "Compare with" row on
+  school pages offers the district's other open schools of the SAME
+  type (an elementary beside a high school shares almost no measures),
+  up to 4, kept in the hash as `?vs={school_code},{school_code}` so it
+  is shareable. Sibling schools stay on raw-count charts; the district
+  line is dropped there (`parent: true` peer). Each section header on a
+  school page shows school, district and Wisconsin figures; an
+  orientation line gives district, county and enrollment.
 - Break annotations from `config/breaks.json` rendered on every applicable
   chart (vertical rule + short label; detail on hover/tap).
 - Subgroup views (race/ethnicity, economic status, disability, EL) are

@@ -6,13 +6,22 @@ import { useEffect, useState } from 'react'
 import { loadSchools } from '../lib/data'
 import { ACCENTS } from '../lib/logos'
 import { allDataCSV, downloadCSV, slugify } from '../lib/csv'
-import { COLORS, TOPICS, breaksFor, fmtYear, sourceFor } from '../lib/meta'
+import { COLORS, TOPICS, breaksFor, fmtValue, fmtYear, sourceFor } from '../lib/meta'
 import ErrorPanel from './ErrorPanel'
 import Loading from './Loading'
 import SnapshotGrid from './SnapshotGrid'
-import TopicSection from './TopicSection'
+import TopicSection, { latestCell } from './TopicSection'
 
-export default function SchoolPage({ districtCode, schoolCode, index, state, docs }) {
+// Same darkened fill as the district page's active peer pills (white
+// text needs it for contrast).
+const peerPillStyle = (color) => {
+  const fill = `color-mix(in srgb, ${color} 76%, #000)`
+  return { background: fill, borderColor: fill }
+}
+
+const MAX_VS = 4
+
+export default function SchoolPage({ districtCode, schoolCode, vs = [], index, state, docs }) {
   const entry = index.districts.find((d) => d.dpi_code === districtCode)
   const districtDoc = docs[districtCode]
   const [schoolsDoc, setSchoolsDoc] = useState(null)
@@ -58,8 +67,24 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
     district: { dpi_code: schoolCode, dpi_name: school.name },
     topics: school.topics,
   }
-  const peerDocs = [{ doc: districtDoc, label: `${entry.label} (district)` }]
-  const peerColorOf = () => COLORS.peers[0]
+  // Comparison lines: the district always, plus sibling schools named in
+  // the URL (#/6223/school/0360?vs=0380) — shareable like district peers.
+  // Only schools of the same type are offered: an elementary beside a
+  // high school shares almost no measures.
+  const selectedVs = vs.filter((c) => c !== schoolCode && schoolsDoc.schools[c]).slice(0, MAX_VS)
+  const setVs = (list) => {
+    window.location.hash = `#/${districtCode}/school/${schoolCode}${list.length ? `?vs=${list.join(',')}` : ''}`
+  }
+  const toggleVs = (c) => setVs(selectedVs.includes(c) ? selectedVs.filter((x) => x !== c) : [...selectedVs, c])
+  const peerDocs = [
+    { doc: districtDoc, label: `${entry.label} (district)`, parent: true },
+    ...selectedVs.map((c) => ({
+      doc: { district: { dpi_code: c, dpi_name: schoolsDoc.schools[c].name }, topics: schoolsDoc.schools[c].topics },
+      label: schoolsDoc.schools[c].name,
+    })),
+  ]
+  // District keeps the first palette color; siblings take the next ones.
+  const peerColorOf = (key) => COLORS.peers[(selectedVs.indexOf(key) + 1) % COLORS.peers.length]
   const visibleTopics = TOPICS.filter((t) => Object.keys(school.topics[t.id] ?? {}).length > 0)
   // Finance and open enrollment are district-only by nature; the rest are
   // absent because of the grades this school serves.
@@ -79,6 +104,9 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
   const closedThrough = lastYearOf(school) < newestYear ? lastYearOf(school) : null
   const openSiblings = siblings.filter((x) => x.last === newestYear)
   const closedSiblings = siblings.filter((x) => x.last < newestYear)
+  const sameType = openSiblings.filter((x) =>
+    x.scode !== schoolCode && schoolsDoc.schools[x.scode].type === school.type)
+  const schoolEnroll = latestCell(doc, 'enrollment', 'total_enrollment')
 
   return (
     <div className="district-page">
@@ -118,10 +146,42 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
           </select>
         </div>
       )}
+      {/* Orientation, as on the district page: where this is and how big. */}
+      <p className="district-meta">
+        {entry.label} School District · {entry.county} County
+        {schoolEnroll && !schoolEnroll.cell.suppressed && (
+          <> · {fmtValue(schoolEnroll.cell.value, 'count')} students ({fmtYear(schoolEnroll.year)})</>
+        )}
+      </p>
       <SnapshotGrid topics={visibleTopics} doc={doc} compareDoc={districtDoc} compareLabel="District" stackCompare />
+      {sameType.length > 0 && (
+        <div className="peer-select">
+          <span className="peer-select-label">Compare with:</span>
+          {sameType.map((x) => {
+            const on = selectedVs.includes(x.scode)
+            return (
+              <button
+                key={x.scode}
+                className={`pill peer-pill${on ? ' active' : ''}`}
+                aria-pressed={on}
+                disabled={!on && selectedVs.length >= MAX_VS}
+                style={on ? peerPillStyle(peerColorOf(x.scode)) : undefined}
+                onClick={() => toggleVs(x.scode)}
+              >
+                {x.name}
+              </button>
+            )
+          })}
+          {selectedVs.length > 0 && (
+            <button className="peer-clear" onClick={() => setVs([])}>
+              Clear {selectedVs.length === 1 ? 'comparison' : `all ${selectedVs.length}`}
+            </button>
+          )}
+        </div>
+      )}
       <p className="overlay-note">
         Each chart shows {school.name} with the {entry.label} district-wide line
-        for context (raw counts show the school alone); rate and score charts add Wisconsin. School-level groups
+        for context (raw counts leave the district out); rate and score charts add Wisconsin. School-level groups
         are small, so expect more privacy suppression than district views.
       </p>
       <p className="overlay-note missing-topics">

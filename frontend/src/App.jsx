@@ -17,7 +17,7 @@ const EmbedPage = lazy(() => import('./components/EmbedPage'))
 // Routes:
 //   #/?county=Wood                  landing focused on one county ("all" = every county)
 //   #/6223?peers=4970,0196          district page, peers preselected
-//   #/6223/school/0400              one school within a district
+//   #/6223/school/0400?vs=0380      one school within a district (vs = sibling schools compared)
 //   #/embed/6223/act?metric=...     story mode: one chart, minimal chrome
 //   #/embed/6223/act?school=0360    story mode for one school
 function parseHash() {
@@ -29,6 +29,8 @@ function parseHash() {
     metric: params.get('metric') || '',
     county: params.get('county') || '',
     school: params.get('school') || '',
+    // School pages: other schools of the same district to compare with.
+    vs: (params.get('vs') || '').split(',').filter(Boolean),
   }
 }
 
@@ -299,6 +301,7 @@ export default function App() {
                 <SchoolPage
                   districtCode={districtCode}
                   schoolCode={segments[2]}
+                  vs={route.vs}
                   index={index}
                   state={state}
                   docs={docs}
