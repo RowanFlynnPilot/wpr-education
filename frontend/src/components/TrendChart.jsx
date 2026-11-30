@@ -10,6 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { viewHeight } from '../lib/modal'
 import { buildChart } from '../lib/chartData'
 import { dollarShort, fmtValue } from '../lib/meta'
 
@@ -139,7 +140,7 @@ export default function TrendChart({ topicId, kind, seriesList, ariaLabel, size 
     topicBreaks.slice(0, i).filter((o) => o.school_year === b.school_year).length,
   )
   const topMargin = 26 + Math.max(0, ...stackOf) * 20
-  const height = (large ? Math.max(340, Math.min(560, window.innerHeight * 0.55)) : 260) + topMargin - 26
+  const height = (large ? Math.max(340, Math.min(560, viewHeight() * 0.55)) : 260) + topMargin - 26
 
   const primaryKey = seriesList[seriesList.length - 1]?.key
   const lastIdxOf = {}

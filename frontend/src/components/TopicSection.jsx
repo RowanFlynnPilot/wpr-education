@@ -313,7 +313,32 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
             ariaLabel={`${topic.label} — ${meta.label} trend for ${doc.district.dpi_name}, expanded`}
           />
           <ChartLegend series={legendList} onFocus={setFocusKey} />
-          <p className="chart-modal-source">Source: {sourceFor(topic)}</p>
+          {/* The page behind is covered: carry what the chart's markers and
+              gaps mean into the dialog. */}
+          {ownStatus !== 'ok' && <p className="suppression-note">{emptyText}</p>}
+          {!groupMode && ownStatus === 'ok' && supYears.length > 0 && (
+            <p className="suppression-note">
+              {doc.district.dpi_name} data for {supYears.join(', ')}:{' '}
+              <strong>suppressed for student privacy</strong>.
+            </p>
+          )}
+          {topicBreaks.length > 0 && (
+            <ul className="break-notes">
+              {topicBreaks.map((b, i) => (
+                <li key={b.id} className={`break-note ${b.type}`}>
+                  <span className="break-badge">{i + 1}</span>
+                  <span>
+                    <strong>{fmtYear(b.school_year)}:</strong> {b.label}.
+                    {b.type === 'comparability_break' && ' Results before and after this line are not comparable.'}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="chart-modal-source">
+            Source: {sourceFor(topic)} Data as of{' '}
+            {new Date(stateDoc.generated).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}.
+          </p>
         </ChartModal>
       )}
 

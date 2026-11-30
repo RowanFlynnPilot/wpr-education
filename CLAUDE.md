@@ -302,6 +302,14 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   "—" and "Suppressed" when either appears. Referenda table: long ballot
   questions expand on tap/click/Enter (was hover-only), and a CSV button
   exports every question with yes/no vote counts (`referendaCSV`).
+- Chart modal ("Expand", and landing KPI cards): a native modal
+  `<dialog>` (`components/ChartModal.jsx`) — focus trapped, page behind
+  inert, Esc/backdrop/✕ close, focus returns to the opener. Inside the
+  auto-sized WordPress iframe a centered dialog would open thousands of
+  pixels from the reader, so there it opens over the clicked button
+  (`lib/modal.js` `modalTop`); large charts size to the screen, not the
+  iframe (`viewHeight`). The dialog carries the break notes, suppression
+  / empty-line note and "Data as of" with the source.
 - CSV exports (`lib/csv.js`): per-chart (`chartCSV`), referenda
   (`referendaCSV`) and a whole-page tidy file (`allDataCSV` — the
   "All {name} data (CSV)" button on district and school pages: one row
