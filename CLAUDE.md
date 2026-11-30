@@ -302,6 +302,13 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   "—" and "Suppressed" when either appears. Referenda table: long ballot
   questions expand on tap/click/Enter (was hover-only), and a CSV button
   exports every question with yes/no vote counts (`referendaCSV`).
+- Landing order (2026-11-29): lede, then "Pick a district" (county
+  select + search) and the county's district cards, THEN the four
+  regional KPI cards under "The region at a glance" — on a phone the KPI
+  cards used to push the picker a full screen down (832px -> 388px).
+  Search shows "Showing 8 of N" when capped and says Enter opens the top
+  hit; the card footnote gives Wisconsin's ACT and graduation rate;
+  county/district counts in copy are derived from the roster.
 - Chart modal ("Expand", and landing KPI cards): a native modal
   `<dialog>` (`components/ChartModal.jsx`) — focus trapped, page behind
   inert, Esc/backdrop/✕ close, focus returns to the opener. Inside the

@@ -99,6 +99,7 @@ function HeadlineCard({ title, big, sub, spark, onExpand }) {
 // lands on Wood County next time. An explicit ?county= in the URL always
 // wins. Storage can be blocked inside a third-party iframe — then the
 // picker simply doesn't remember.
+const SEARCH_LIMIT = 8
 const COUNTY_KEY = 'wpr-education:county'
 const storedCounty = () => {
   try { return window.localStorage.getItem(COUNTY_KEY) ?? '' } catch { return '' }
@@ -139,7 +140,8 @@ export default function Landing({ index, state, county }) {
   const warmDistrict = (code) => () => { loadDocs([code]).catch(() => {}) }
 
   const q = query.trim()
-  const matches = searchIndex(districts, q)
+  const allMatches = searchIndex(districts, q, Infinity)
+  const matches = allMatches.slice(0, SEARCH_LIMIT)
 
   const wiSeries = (topicId, metric) => ({
     key: 'state',
@@ -175,6 +177,8 @@ export default function Landing({ index, state, county }) {
   const act = regionRange(districts, 'composite_avg')
   const grad = regionRange(districts, 'grad_rate_4yr')
   const abs = regionRange(districts, 'chronic_absenteeism_rate')
+  const wiAct = stateLatest(state, 'act', 'composite_avg')
+  const wiGrad = stateLatest(state, 'graduation', 'grad_rate_4yr')
 
   return (
     <div className="landing">
@@ -182,92 +186,10 @@ export default function Landing({ index, state, county }) {
         How are central Wisconsin's public schools doing? Explore test scores
         from third grade through the ACT, graduation, attendance, enrollment,
         spending and referendum history for {districts.length} districts — and
-        their individual schools — across Marathon County and its eight
-        neighbors. Every number comes from Wisconsin DPI data, set against the
+        their individual schools — across {counties.length} central Wisconsin
+        counties. Every number comes from Wisconsin DPI data, set against the
         statewide picture.
       </p>
-
-      <div className="headline-grid">
-        <HeadlineCard
-          title={`Students enrolled (${fmtYear(enrollYear)})`}
-          big={combined.toLocaleString('en-US')}
-          sub={`across ${districts.length} districts in 9 counties
-${enrollChange}`}
-          spark={cellValues(regionEnrollmentCells(districts))}
-          onExpand={() => setExpanded({
-            title: 'Students enrolled — regional total',
-            subtitle: `Combined enrollment across all ${districts.length} districts`,
-            topicId: 'enrollment',
-            kind: 'count',
-            seriesList: [{
-              key: 'region', label: `Region (${districts.length} districts)`,
-              color: COLORS.district, width: 2.8,
-              cells: regionEnrollmentCells(districts),
-            }],
-          })}
-        />
-        {act && (
-          <HeadlineCard
-            title={`ACT composite (${fmtYear(act.year)})`}
-            big={`${fmtValue(act.min, 'score')}–${fmtValue(act.max, 'score')}`}
-            sub={`range · median ${fmtValue(Math.round(act.median * 10) / 10, 'score')}
-Wisconsin ${fmtLatest(stateLatest(state, 'act', 'composite_avg'), 'score')}`}
-            spark={stateTrend(state, 'act', 'composite_avg')}
-            onExpand={() => setExpanded({
-              title: 'ACT composite — Wisconsin',
-              subtitle: 'Statewide average, grade-11 census ACT',
-              topicId: 'act',
-              kind: 'score',
-              extremes: { range: act, kind: 'score' },
-              seriesList: [wiSeries('act', 'composite_avg')],
-            })}
-          />
-        )}
-        {grad && (
-          <HeadlineCard
-            title={`4-year graduation (${fmtYear(grad.year)})`}
-            big={`${fmtValue(grad.min, 'percent')}–${fmtValue(grad.max, 'percent')}`}
-            sub={`range · median ${fmtValue(Math.round(grad.median * 10) / 10, 'percent')}
-Wisconsin ${fmtLatest(stateLatest(state, 'graduation', 'grad_rate_4yr'), 'percent')}`}
-            spark={stateTrend(state, 'graduation', 'grad_rate_4yr')}
-            onExpand={() => setExpanded({
-              title: '4-year graduation — Wisconsin & U.S.',
-              subtitle: 'Regular diploma, 4-year adjusted cohort rate',
-              topicId: 'graduation',
-              kind: 'percent',
-              extremes: { range: grad, kind: 'percent' },
-              seriesList: [
-                { key: 'nation', label: 'United States', color: '#55524A', dash: '2 4', width: 1.5, cells: nationCells },
-                wiSeries('graduation', 'grad_rate_4yr'),
-              ],
-            })}
-          />
-        )}
-        {abs && (
-          <HeadlineCard
-            title={`Chronically absent (${fmtYear(abs.year)})`}
-            big={`${fmtValue(abs.min, 'percent')}–${fmtValue(abs.max, 'percent')}`}
-            sub={`range · median ${fmtValue(Math.round(abs.median * 10) / 10, 'percent')}
-Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rate'), 'percent')}`}
-            spark={stateTrend(state, 'absenteeism', 'chronic_absenteeism_rate')}
-            onExpand={() => setExpanded({
-              title: 'Chronic absenteeism — Wisconsin',
-              subtitle: 'Students absent more than 10% of enrolled days',
-              topicId: 'absenteeism',
-              kind: 'percent',
-              extremes: { range: abs, kind: 'percent' },
-              seriesList: [wiSeries('absenteeism', 'chronic_absenteeism_rate')],
-            })}
-          />
-        )}
-      </div>
-      <p className="spark-note">Small lines show the statewide trend (regional total for enrollment) — tap a card for the full chart.</p>
-
-      {expanded && (
-        <Suspense fallback={<Loading label="Loading chart…" />}>
-          <KpiModal {...expanded} onClose={() => setExpanded(null)} />
-        </Suspense>
-      )}
 
       <h2 className="section-heading">Pick a district</h2>
       <div className="picker-row">
@@ -301,7 +223,7 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
         />
       </div>
       <p className="visually-hidden" role="status">
-        {q ? `${matches.length} result${matches.length === 1 ? '' : 's'}${matches.length ? `. Press Enter to open ${matches[0].label}.` : ''}` : ''}
+        {q ? `${allMatches.length} result${allMatches.length === 1 ? '' : 's'}${matches.length ? `. Press Enter to open ${matches[0].label}.` : ''}` : ''}
       </p>
       {q && (
         <div className="search-results" role="list">
@@ -310,6 +232,14 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
               {h.label} <span className="search-hit-county">{h.kind === 'school' ? `school · ${h.sub}` : h.sub}</span>
             </a>
           ))}
+          {matches.length > 0 && (
+            <span className="search-empty">
+              {allMatches.length > matches.length
+                ? `Showing ${matches.length} of ${allMatches.length} — keep typing to narrow. `
+                : ''}
+              Enter opens {matches[0].label}.
+            </span>
+          )}
           {!matches.length && (
             <span className="search-empty">
               No district or school matches "{q}" — try fewer letters, or a county name.
@@ -390,11 +320,107 @@ Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rat
               Enrollment is {fmtYear(enrollYear)}
               {act && <>; ACT {fmtYear(act.year)}</>}
               {grad && <>; graduation rate {fmtYear(grad.year)}</>}
-              . A dash means the district has no such data (a K–8 district has no ACT).
+              .
+              {(wiAct || wiGrad) && (
+                <>
+                  {' '}Wisconsin, for comparison:
+                  {wiAct && !wiAct.suppressed && <> ACT {fmtValue(wiAct.value, 'score')}</>}
+                  {wiAct && wiGrad && ','}
+                  {wiGrad && !wiGrad.suppressed && <> graduation rate {fmtValue(wiGrad.value, 'percent')}</>}.
+                </>
+              )}
+              {local.some((d) => !d.summary.latest.composite_avg || !d.summary.latest.grad_rate_4yr)
+                && ' A dash means the district has no such data (a K–8 district has no ACT).'}
             </p>
           </section>
         )
       })}
+      {/* Regional context comes after the reader's own district: most
+          people arrive looking for one place, and on a phone these four
+          cards used to push the picker a full screen down. */}
+      <h2 className="section-heading region-heading">The region at a glance</h2>
+      <div className="headline-grid">
+        <HeadlineCard
+          title={`Students enrolled (${fmtYear(enrollYear)})`}
+          big={combined.toLocaleString('en-US')}
+          sub={`across ${districts.length} districts in ${counties.length} counties
+${enrollChange}`}
+          spark={cellValues(regionEnrollmentCells(districts))}
+          onExpand={() => setExpanded({
+            title: 'Students enrolled — regional total',
+            subtitle: `Combined enrollment across all ${districts.length} districts`,
+            topicId: 'enrollment',
+            kind: 'count',
+            seriesList: [{
+              key: 'region', label: `Region (${districts.length} districts)`,
+              color: COLORS.district, width: 2.8,
+              cells: regionEnrollmentCells(districts),
+            }],
+          })}
+        />
+        {act && (
+          <HeadlineCard
+            title={`ACT composite (${fmtYear(act.year)})`}
+            big={`${fmtValue(act.min, 'score')}–${fmtValue(act.max, 'score')}`}
+            sub={`range · median ${fmtValue(Math.round(act.median * 10) / 10, 'score')}
+Wisconsin ${fmtLatest(stateLatest(state, 'act', 'composite_avg'), 'score')}`}
+            spark={stateTrend(state, 'act', 'composite_avg')}
+            onExpand={() => setExpanded({
+              title: 'ACT composite — Wisconsin',
+              subtitle: 'Statewide average, grade-11 census ACT',
+              topicId: 'act',
+              kind: 'score',
+              extremes: { range: act, kind: 'score' },
+              seriesList: [wiSeries('act', 'composite_avg')],
+            })}
+          />
+        )}
+        {grad && (
+          <HeadlineCard
+            title={`4-year graduation (${fmtYear(grad.year)})`}
+            big={`${fmtValue(grad.min, 'percent')}–${fmtValue(grad.max, 'percent')}`}
+            sub={`range · median ${fmtValue(Math.round(grad.median * 10) / 10, 'percent')}
+Wisconsin ${fmtLatest(stateLatest(state, 'graduation', 'grad_rate_4yr'), 'percent')}`}
+            spark={stateTrend(state, 'graduation', 'grad_rate_4yr')}
+            onExpand={() => setExpanded({
+              title: '4-year graduation — Wisconsin & U.S.',
+              subtitle: 'Regular diploma, 4-year adjusted cohort rate',
+              topicId: 'graduation',
+              kind: 'percent',
+              extremes: { range: grad, kind: 'percent' },
+              seriesList: [
+                { key: 'nation', label: 'United States', color: '#55524A', dash: '2 4', width: 1.5, cells: nationCells },
+                wiSeries('graduation', 'grad_rate_4yr'),
+              ],
+            })}
+          />
+        )}
+        {abs && (
+          <HeadlineCard
+            title={`Chronically absent (${fmtYear(abs.year)})`}
+            big={`${fmtValue(abs.min, 'percent')}–${fmtValue(abs.max, 'percent')}`}
+            sub={`range · median ${fmtValue(Math.round(abs.median * 10) / 10, 'percent')}
+Wisconsin ${fmtLatest(stateLatest(state, 'absenteeism', 'chronic_absenteeism_rate'), 'percent')}`}
+            spark={stateTrend(state, 'absenteeism', 'chronic_absenteeism_rate')}
+            onExpand={() => setExpanded({
+              title: 'Chronic absenteeism — Wisconsin',
+              subtitle: 'Students absent more than 10% of enrolled days',
+              topicId: 'absenteeism',
+              kind: 'percent',
+              extremes: { range: abs, kind: 'percent' },
+              seriesList: [wiSeries('absenteeism', 'chronic_absenteeism_rate')],
+            })}
+          />
+        )}
+      </div>
+      <p className="spark-note">Small lines show the statewide trend (regional total for enrollment) — tap a card for the full chart.</p>
+
+      {expanded && (
+        <Suspense fallback={<Loading label="Loading chart…" />}>
+          <KpiModal {...expanded} onClose={() => setExpanded(null)} />
+        </Suspense>
+      )}
+
     </div>
   )
 }

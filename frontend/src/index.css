@@ -328,6 +328,11 @@ a {
   font-weight: 600;
   margin: 0 0 12px;
 }
+.region-heading {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
 .picker-row {
   display: flex;
   flex-wrap: wrap;
