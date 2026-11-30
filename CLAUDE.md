@@ -302,6 +302,15 @@ React + Vite in `frontend/`, deployed to GitHub Pages, embedded via iframe.
   "—" and "Suppressed" when either appears. Referenda table: long ballot
   questions expand on tap/click/Enter (was hover-only), and a CSV button
   exports every question with yes/no vote counts (`referendaCSV`).
+- CSV exports (`lib/csv.js`): per-chart (`chartCSV`), referenda
+  (`referendaCSV`) and a whole-page tidy file (`allDataCSV` — the
+  "All {name} data (CSV)" button on district and school pages: one row
+  per topic x metric x year, reported metrics only, with the Wisconsin
+  or district figure alongside). Every file carries `data_as_of` (the
+  refresh date) and `source`; suppressed is the word "suppressed",
+  missing is blank; marker years with no data keep their row and note;
+  text that a spreadsheet would run as a formula is defused with a
+  leading apostrophe.
 - Empty states: `seriesStatus` (`lib/chartData.js`) classes a series as
   drawable, all-suppressed or no-data — never conflating a redaction
   with missing data. When the page's own line has nothing to draw

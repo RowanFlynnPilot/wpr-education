@@ -63,7 +63,51 @@ describe('referendaCSV', () => {
       { vote_date: '2025-04-01', type: 'Non-Recurring Referendum', brief: 'To exceed, by x', amount: 0, status: 'Failed', yes_votes: 10, no_votes: null },
     ], 'Wausau', 'DPI')
     const [head, row] = csv.trimEnd().split('\n')
-    expect(head).toBe('vote_date,district,type,question,amount_usd,status,yes_votes,no_votes,source')
-    expect(row).toBe('2025-04-01,Wausau,Non-Recurring Referendum,"To exceed, by x",,Failed,10,,DPI')
+    expect(head).toBe('vote_date,district,type_code,type,question,amount_usd,status,yes_votes,no_votes,source')
+    expect(row).toBe('2025-04-01,Wausau,,Non-Recurring Referendum,"To exceed, by x",,Failed,10,,DPI')
+  })
+})
+
+import { allDataCSV } from '../csv'
+
+describe('csv hardening and completeness', () => {
+  const c = (value) => ({ value, suppressed: value == null })
+
+  it('keeps a marker year that has no data, so its note survives', () => {
+    const csv = chartCSV(
+      [{ label: 'Wausau', cells: { '2018-19': c(44.3), '2020-21': c(34.1) } }],
+      { breaks: [{ school_year: '2019-20', type: 'annotation', label: 'No 2019-20 test (COVID-19)' }], asOf: '2026-11-29' },
+    )
+    const lines = csv.trimEnd().split('\n')
+    expect(lines[0]).toBe('school_year,Wausau,methodology_note,data_as_of')
+    expect(lines[2]).toBe('2019-20,,No 2019-20 test (COVID-19),2026-11-29')
+  })
+
+  it('defuses spreadsheet formulas in text but leaves negative numbers alone', () => {
+    const csv = referendaCSV([
+      { vote_date: '2020-04-07', type_code: 'RR', type: 'Recurring', brief: '=HYPERLINK("x")', amount: 5, status: 'Passed', yes_votes: 1, no_votes: 2 },
+    ], 'Wausau', 'DPI')
+    expect(csv).toContain(`"'=HYPERLINK(""x"")"`)
+    expect(chartCSV([{ label: 'Wausau', cells: { '2024-25': c(-4) } }]).trimEnd().split('\n')[1]).toBe('2024-25,-4')
+  })
+
+  it('exports a whole page tidy, suppressed as a word, derived metrics left out', () => {
+    const topics = [{ id: 't', label: 'Topic', metrics: {
+      m: { label: 'Rate', kind: 'percent' },
+      m_change: { label: 'Change', kind: 'percent-change', derivedFrom: 'm' },
+    } }]
+    const csv = allDataCSV({
+      doc: { topics: { t: { '2023-24': { m: c(null) }, '2024-25': { m: c(90.5) } } } },
+      name: 'Wausau',
+      compare: { label: 'Wisconsin', doc: { topics: { t: { '2024-25': { m: c(92) } } } } },
+      topics,
+      breaksFor: () => [{ school_year: '2024-25', type: 'comparability_break', label: 'New rules' }],
+      sourceFor: () => 'DPI',
+      asOf: '2026-11-29',
+    })
+    const lines = csv.trimEnd().split('\n')
+    expect(lines).toHaveLength(3)
+    expect(lines[1]).toBe('Wausau,Topic,Rate,m,percent,2023-24,suppressed,,,DPI,2026-11-29')
+    expect(lines[2]).toBe('Wausau,Topic,Rate,m,percent,2024-25,90.5,92,New rules - NOT COMPARABLE with earlier years,DPI,2026-11-29')
   })
 })

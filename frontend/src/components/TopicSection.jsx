@@ -168,6 +168,7 @@ export default function TopicSection({ topic, doc, stateDoc, peerDocs, peerColor
         breaks: groupMode ? [] : topicBreaks,
         metric: `${topic.label}: ${meta.label}`,
         kind: meta.kind,
+        asOf: stateDoc.generated.slice(0, 10),
         // The U.S. column, when present, is NCES data, not DPI's.
         source: sourceFor(topic) + (legendList.some((sr) => sr.key === 'nation')
           ? ' United States: NCES Digest of Education Statistics.' : ''),

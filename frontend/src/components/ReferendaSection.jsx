@@ -143,7 +143,7 @@ export default function ReferendaSection({ code, districtLabel }) {
             className="csv-button"
             onClick={() => downloadCSV(
               `wpr-${slugify(districtLabel)}-referenda.csv`,
-              referendaCSV(doc.referenda, districtLabel, SOURCE),
+              referendaCSV(doc.referenda, districtLabel, SOURCE, doc.generated.slice(0, 10)),
             )}
           >
             ↓ CSV

@@ -1,5 +1,6 @@
 import { ACCENTS, LOGOS } from '../lib/logos'
-import { COLORS, TOPICS, fmtValue, fmtYear } from '../lib/meta'
+import { allDataCSV, downloadCSV, slugify } from '../lib/csv'
+import { COLORS, TOPICS, breaksFor, fmtValue, fmtYear, sourceFor } from '../lib/meta'
 import ReferendaSection from './ReferendaSection'
 import SnapshotGrid from './SnapshotGrid'
 import TopicSection from './TopicSection'
@@ -211,6 +212,19 @@ export default function DistrictPage({ code, peers, requestedPeers = peers, fail
         </details>
       )}
       <p className="overlay-note">Rate and score charts show Wisconsin statewide as a dashed line; raw-count charts stay district-scale.</p>
+      {/* Every chart has its own CSV; this is all of them at once. */}
+      <p className="download-all">
+        <button
+          className="csv-button"
+          onClick={() => downloadCSV(`wpr-${slugify(entry.label)}-all-data.csv`, allDataCSV({
+            doc, name: entry.label, compare: { label: 'Wisconsin', doc: state },
+            topics: visibleTopics, breaksFor, sourceFor, asOf: state.generated.slice(0, 10),
+          }))}
+        >
+          ↓ All {entry.label} data (CSV)
+        </button>
+        <span>Every topic, measure and year on this page in one file.</span>
+      </p>
       {missingTopics.length > 0 && (
         // A section that is simply absent reads as an oversight: say that
         // DPI has nothing, and for which topics.

@@ -1448,6 +1448,18 @@ main:focus {
 .app-embed > .loading {
   min-height: 420px;
 }
+.download-all {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+@media print {
+  .download-all { display: none; }
+}
 /* Nothing to draw: say why, in the chart's place. */
 .chart-empty {
   margin: 10px 0 14px;

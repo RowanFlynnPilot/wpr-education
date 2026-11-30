@@ -5,7 +5,8 @@
 import { useEffect, useState } from 'react'
 import { loadSchools } from '../lib/data'
 import { ACCENTS } from '../lib/logos'
-import { COLORS, TOPICS, fmtYear } from '../lib/meta'
+import { allDataCSV, downloadCSV, slugify } from '../lib/csv'
+import { COLORS, TOPICS, breaksFor, fmtYear, sourceFor } from '../lib/meta'
 import ErrorPanel from './ErrorPanel'
 import Loading from './Loading'
 import SnapshotGrid from './SnapshotGrid'
@@ -133,6 +134,18 @@ export default function SchoolPage({ districtCode, schoolCode, index, state, doc
         )}
         Spending, open enrollment and referenda are reported for the district
         as a whole — see <a href={`#/${districtCode}`}>{entry.label} School District</a>.
+      </p>
+      <p className="download-all">
+        <button
+          className="csv-button"
+          onClick={() => downloadCSV(`wpr-${slugify(`${entry.label} ${school.name}`)}-all-data.csv`, allDataCSV({
+            doc, name: school.name, compare: { label: `${entry.label} (district)`, doc: districtDoc },
+            topics: visibleTopics, breaksFor, sourceFor, asOf: state.generated.slice(0, 10),
+          }))}
+        >
+          ↓ All {school.name} data (CSV)
+        </button>
+        <span>Every topic, measure and year on this page in one file.</span>
       </p>
 
       {visibleTopics.map((topic) => (
